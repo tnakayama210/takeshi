@@ -372,28 +372,36 @@ function apiErrorMessage(status, detail) {
   else if (status === 401 || status === 403) msg = 'APIキーが無効か、Gemini APIの利用が許可されていません。';
   else if (status === 404) msg = 'Geminiモデルが見つかりません。設定画面でモデル名を確認してください。';
   else if (status === 429) msg = '無料枠の利用上限に達したか、短時間に呼び出しすぎました。しばらく待ってから再度お試しください。';
-  else if (status >= 500) msg = 'Gemini側が混雑しているか一時的なエラーです。少し待ってから再度お試しください。';
+  else if (status >= 500) msg = 'Gemini側が混雑しているか一時的なエラーです（自動で再試行しましたが失敗しました）。少し待ってから再度お試しいただくか、設定画面でモデルを「gemini-flash-lite-latest」などに変えてお試しください。';
   else msg = 'Gemini APIでエラーが発生しました（' + status + '）。';
   return detail ? msg + '\n詳細: ' + detail : msg;
 }
 
-async function callGemini(prompt, schema) {
+async function callGemini(prompt, schema, onRetry) {
   const key = getApiKey();
   if (!key) throw new Error('APIキーが未設定です。右上の「⚙ 設定」で入力してください。');
   const model = (state.settings.model || DEFAULT_MODEL).trim().replace(/^models\//, '');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  const body = JSON.stringify({
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 },
+  });
+  // 混雑などの一時的なエラー（5xx）は少し待って自動で再試行する
+  const waits = [2000, 5000, 10000];
   let res;
-  try {
-    res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 },
-      }),
-    });
-  } catch (e) {
-    throw new Error('通信に失敗しました。ネットワーク接続を確認してください。');
+  for (let attempt = 0; ; attempt++) {
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body,
+      });
+    } catch (e) {
+      throw new Error('通信に失敗しました。ネットワーク接続を確認してください。');
+    }
+    if (res.status < 500 || attempt >= waits.length) break;
+    if (onRetry) onRetry(attempt + 1, waits.length);
+    await new Promise((r) => setTimeout(r, waits[attempt]));
   }
   if (!res.ok) {
     let detail = '';
@@ -473,7 +481,9 @@ $('btnCreate').addEventListener('click', async () => {
   btn.disabled = true;
   $('addStatus').textContent = 'Geminiで練習を作成中です…（数秒〜数十秒かかります）';
   try {
-    const data = await callGemini(buildL12Prompt(text), L12_SCHEMA);
+    const data = await callGemini(buildL12Prompt(text), L12_SCHEMA, (n, max) => {
+      $('addStatus').textContent = 'Geminiが混雑しているため再試行しています…（' + n + '/' + max + '回目）';
+    });
     if (!validateL12(data)) throw new Error('Geminiの出力形式が想定と違いました。もう一度お試しください。');
     const sentences = data.sentences.map((s) => ({
       chunks: s.chunks.map((c) => ({ en: c.en.trim(), ja: c.ja.trim(), stress: c.stress.filter((w) => typeof w === 'string') })),
