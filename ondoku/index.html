@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5レベル音読練習</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --stress: #d9480f;
+    --danger: #b91c1c;
+    --ok: #15803d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    flex: 1; margin: 0; font-size: 17px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 14px 12px 120px; }
+  section[hidden] { display: none !important; }
+  button {
+    font: inherit; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 10px; padding: 10px 14px; min-height: 44px;
+  }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  button.primary:active { background: var(--primary-dark); }
+  button.danger { color: var(--danger); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.icon { padding: 6px 10px; min-height: 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .notice { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .error { color: var(--danger); font-size: 14px; white-space: pre-wrap; }
+  .success { color: var(--ok); font-size: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: none; }
+  .list button {
+    width: 100%; text-align: left; border: none; border-radius: 0; padding: 10px 2px;
+    display: flex; flex-direction: column; gap: 2px; background: transparent;
+  }
+  .list .t { font-weight: 600; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .full { width: 100%; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 6px; }
+  input[type=text], input[type=password], textarea, select {
+    width: 100%; font: inherit; font-size: 16px;
+    padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text);
+  }
+  textarea { min-height: 200px; resize: vertical; }
+
+  /* tabs */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
+  .tabs button { flex: 1 0 auto; padding: 8px 10px; min-height: 40px; font-size: 14px; }
+  .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .level-title { font-size: 16px; margin: 0 0 4px; }
+
+  /* L1 slash reading */
+  .sentence { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .sentence:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .chunks { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 10px; }
+  .chunk { display: flex; flex-direction: column; }
+  .chunk .en { font-size: 18px; }
+  .chunk .ja { font-size: 13px; color: var(--muted); }
+  .slash { font-size: 18px; color: var(--primary); padding: 0 6px; font-weight: 700; }
+
+  /* L2 shadowing */
+  .l2-text { font-size: 19px; line-height: 1.9; }
+  .l2-text p { margin: 0 0 10px; }
+  .stress { color: var(--stress); font-weight: 700; }
+  .speed button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .speed button { min-width: 56px; }
+
+  /* footer bar on practice view */
+  .readbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .readbar .inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+  .readbar .stats { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .readbar .stats b { color: var(--text); }
+  .toast {
+    position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
+    background: #111827; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px;
+    opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20;
+  }
+  .toast.show { opacity: .92; }
+</style>
+</head>
+<body>
+
+<header>
+  <button id="btnBack" class="icon" hidden>← ホーム</button>
+  <h1 id="headerTitle">5レベル音読練習</h1>
+  <button id="btnSettings" class="icon" aria-label="設定">⚙ 設定</button>
+</header>
+
+<main>
+  <!-- ===== ホーム ===== -->
+  <section id="view-home">
+    <div id="homeKeyNotice" class="notice" hidden>
+      最初に右上の「⚙ 設定」で Gemini APIキーを入力してください。
+    </div>
+    <div id="homeContinue" class="card" hidden>
+      <h2>続きから</h2>
+      <button id="btnContinue" class="primary full"></button>
+    </div>
+    <div class="card">
+      <h2>今日の復習</h2>
+      <ul id="reviewList" class="list"></ul>
+      <p id="reviewEmpty" class="muted" hidden>今日復習する英文はありません。</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
+        <h2 style="margin:0;">保存した英文</h2>
+        <button id="btnAdd" class="primary">＋ 新しい英文</button>
+      </div>
+      <ul id="textList" class="list"></ul>
+      <p id="textEmpty" class="muted" hidden>まだ英文がありません。「＋ 新しい英文」から追加してください。</p>
+    </div>
+  </section>
+
+  <!-- ===== 英文追加 ===== -->
+  <section id="view-add" hidden>
+    <div class="card">
+      <h2>新しい英文を追加</h2>
+      <label for="addTitle">タイトル（省略可）</label>
+      <input id="addTitle" type="text" placeholder="例：自己紹介">
+      <label for="addText">英文</label>
+      <textarea id="addText" placeholder="ここに英文を貼り付けてください"></textarea>
+      <div class="muted" id="addCount"></div>
+      <div style="margin-top: 12px;">
+        <button id="btnCreate" class="primary full">練習を作成（Geminiで生成）</button>
+      </div>
+      <p id="addStatus" class="muted"></p>
+      <p id="addError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ===== 練習画面 ===== -->
+  <section id="view-practice" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="mismatchNotice" class="notice" hidden>
+      区切り結果が貼り付けた原文と一部一致していません（Geminiが語句を変えた可能性があります）。
+    </div>
+    <div class="card" id="levelBody"></div>
+  </section>
+
+  <!-- ===== 設定 ===== -->
+  <section id="view-settings" hidden>
+    <div class="card">
+      <h2>Gemini APIキー</h2>
+      <p class="muted">
+        Google AI Studio（https://aistudio.google.com/apikey）で無料で発行できます。
+        キーはこの端末のブラウザ内にだけ保存され、Gemini API への送信以外には使いません。<br>
+        ※キーを発行した Google Cloud プロジェクトで課金を有効にしていると、無料枠を超えた分が請求されることがあります。
+      </p>
+      <label for="setKey">APIキー</label>
+      <input id="setKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="未設定">
+      <div class="row" style="margin-top: 10px;">
+        <button id="btnSaveKey" class="primary">保存</button>
+        <button id="btnDeleteKey" class="danger">キーを削除</button>
+      </div>
+      <p id="keyStatus" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>Gemini モデル</h2>
+      <p class="muted">通常は変更不要です。モデルが見つからないエラーが出た場合に変更してください。</p>
+      <input id="setModel" type="text" autocapitalize="off" spellcheck="false">
+      <div class="row" style="margin-top: 10px;">
+        <button id="btnSaveModel">保存</button>
+        <button id="btnResetModel">初期値に戻す</button>
+      </div>
+      <p id="modelStatus" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>お手本音声</h2>
+      <label for="setVoice">英語の音声</label>
+      <select id="setVoice"></select>
+      <div class="row" style="margin-top: 10px;">
+        <button id="btnTestVoice">試し聞き</button>
+      </div>
+      <p id="voiceStatus" class="muted"></p>
+    </div>
+  </section>
+</main>
+
+<div class="readbar" id="readbar" hidden>
+  <div class="inner">
+    <div class="stats" id="readStats"></div>
+    <button id="btnRead" class="primary">読んだ ＋1</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* ================= 定数・保存 ================= */
+const STORE_KEY = 'ondoku.v1';
+const API_KEY_KEY = 'ondoku.apiKey';
+const DEFAULT_MODEL = 'gemini-flash-latest';
+const REVIEW_INTERVALS = [1, 3, 7, 14, 30]; // 日
+const MAX_CHARS = 1200;
+const RATES = [0.5, 0.75, 1.0, 1.25];
+const LEVELS = [
+  { n: 1, name: 'スラッシュ', ready: true },
+  { n: 2, name: 'モノマネ', ready: true },
+  { n: 3, name: '思い出し', ready: false },
+  { n: 4, name: 'アフレコ', ready: false },
+  { n: 5, name: 'ロールプレイ', ready: false },
+];
+
+function defaultState() {
+  return { texts: [], last: null, settings: { model: DEFAULT_MODEL, voiceURI: '', rate: 1.0 } };
+}
+function loadState() {
+  const d = defaultState();
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && Array.isArray(s.texts)) {
+      return { texts: s.texts, last: s.last || null, settings: Object.assign(d.settings, s.settings || {}) };
+    }
+  } catch (e) { /* 壊れたデータは無視して初期化 */ }
+  return d;
+}
+let state = loadState();
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  } catch (e) {
+    alert('保存に失敗しました（ブラウザの保存容量が不足している可能性があります）。');
+  }
+}
+function getApiKey() { return localStorage.getItem(API_KEY_KEY) || ''; }
+
+/* ================= ユーティリティ ================= */
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function dateStr(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function today() { return dateStr(new Date()); }
+function addDays(str, n) {
+  const [y, m, d] = str.split('-').map(Number);
+  return dateStr(new Date(y, m - 1, d + n));
+}
+function fmtDate(str) {
+  if (!str) return '';
+  const [, m, d] = str.split('-').map(Number);
+  return m + '/' + d;
+}
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+function findText(id) { return state.texts.find((t) => t.id === id); }
+
+/* ================= 画面切替 ================= */
+let currentView = 'home';
+let current = { textId: null, level: 1 };
+
+function show(view) {
+  currentView = view;
+  document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== 'view-' + view; });
+  $('btnBack').hidden = view === 'home';
+  $('btnSettings').hidden = view === 'settings';
+  $('readbar').hidden = view !== 'practice';
+  if (view !== 'practice') { stopSpeech(); $('headerTitle').textContent = '5レベル音読練習'; }
+  if (view === 'settings') $('headerTitle').textContent = '設定';
+  if (view === 'add') $('headerTitle').textContent = '英文を追加';
+  window.scrollTo(0, 0);
+}
+
+$('btnBack').addEventListener('click', () => { renderHome(); show('home'); });
+$('btnSettings').addEventListener('click', () => { renderSettings(); show('settings'); });
+$('btnAdd').addEventListener('click', () => {
+  $('addError').textContent = '';
+  $('addStatus').textContent = '';
+  updateAddCount();
+  show('add');
+});
+
+/* ================= ホーム ================= */
+function textItemHtml(t, sub) {
+  return '<li><button data-id="' + esc(t.id) + '"><span class="t">' + esc(t.title) + '</span>' +
+    '<span class="muted">' + sub + '</span></button></li>';
+}
+function reviewLabel(t) {
+  if (!t.nextReview) return '未練習';
+  return '次回復習 ' + fmtDate(t.nextReview);
+}
+function renderHome() {
+  $('homeKeyNotice').hidden = !!getApiKey();
+
+  const last = state.last && findText(state.last.textId);
+  $('homeContinue').hidden = !last;
+  if (last) {
+    const lv = LEVELS.find((l) => l.n === state.last.level) || LEVELS[0];
+    $('btnContinue').textContent = '「' + last.title + '」レベル' + lv.n + '（' + lv.name + '）から';
+  }
+
+  const td = today();
+  const due = state.texts.filter((t) => t.nextReview && t.nextReview <= td);
+  $('reviewList').innerHTML = due.map((t) => textItemHtml(t, '復習日 ' + fmtDate(t.nextReview) + '・読んだ回数 ' + (t.total || 0) + '回')).join('');
+  $('reviewEmpty').hidden = due.length > 0;
+
+  const sorted = state.texts.slice().sort((a, b) => b.createdAt - a.createdAt);
+  $('textList').innerHTML = sorted.map((t) => textItemHtml(t, '読んだ回数 ' + (t.total || 0) + '回・' + reviewLabel(t))).join('');
+  $('textEmpty').hidden = sorted.length > 0;
+}
+function onListClick(e) {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const t = findText(b.dataset.id);
+  if (t) openPractice(t.id, t.lastLevel || 1);
+}
+$('reviewList').addEventListener('click', onListClick);
+$('textList').addEventListener('click', onListClick);
+$('btnContinue').addEventListener('click', () => {
+  if (state.last && findText(state.last.textId)) openPractice(state.last.textId, state.last.level);
+});
+
+/* ================= 英文追加 & Gemini ================= */
+function updateAddCount() {
+  const n = $('addText').value.trim().length;
+  $('addCount').textContent = n + ' / ' + MAX_CHARS + ' 文字';
+  $('addCount').style.color = n > MAX_CHARS ? 'var(--danger)' : '';
+}
+$('addText').addEventListener('input', updateAddCount);
+
+function apiErrorMessage(status, detail) {
+  let msg;
+  if (status === 400) msg = 'リクエストが受け付けられませんでした。APIキーが正しいか確認してください。';
+  else if (status === 401 || status === 403) msg = 'APIキーが無効か、Gemini APIの利用が許可されていません。';
+  else if (status === 404) msg = 'Geminiモデルが見つかりません。設定画面でモデル名を確認してください。';
+  else if (status === 429) msg = '無料枠の利用上限に達したか、短時間に呼び出しすぎました。しばらく待ってから再度お試しください。';
+  else if (status >= 500) msg = 'Gemini側が混雑しているか一時的なエラーです。少し待ってから再度お試しください。';
+  else msg = 'Gemini APIでエラーが発生しました（' + status + '）。';
+  return detail ? msg + '\n詳細: ' + detail : msg;
+}
+
+async function callGemini(prompt, schema) {
+  const key = getApiKey();
+  if (!key) throw new Error('APIキーが未設定です。右上の「⚙ 設定」で入力してください。');
+  const model = (state.settings.model || DEFAULT_MODEL).trim().replace(/^models\//, '');
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 },
+      }),
+    });
+  } catch (e) {
+    throw new Error('通信に失敗しました。ネットワーク接続を確認してください。');
+  }
+  if (!res.ok) {
+    let detail = '';
+    try { const j = await res.json(); detail = (j.error && j.error.message) || ''; } catch (e) { /* ignore */ }
+    throw new Error(apiErrorMessage(res.status, detail));
+  }
+  const j = await res.json();
+  const parts = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+  const text = parts ? parts.map((p) => p.text || '').join('') : '';
+  if (!text) throw new Error('Geminiから結果が返りませんでした。英文を変えるか、時間をおいて再度お試しください。');
+  try { return JSON.parse(text); } catch (e) { throw new Error('Geminiの出力を読み取れませんでした。もう一度お試しください。'); }
+}
+
+const L12_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    sentences: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          chunks: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                en: { type: 'STRING' },
+                ja: { type: 'STRING' },
+                stress: { type: 'ARRAY', items: { type: 'STRING' } },
+              },
+              required: ['en', 'ja', 'stress'],
+            },
+          },
+        },
+        required: ['chunks'],
+      },
+    },
+  },
+  required: ['sentences'],
+};
+
+function buildL12Prompt(text) {
+  return [
+    'You are an English reading-aloud coach for Japanese learners.',
+    'Process the English text below for "slash reading" (区切り読み).',
+    '',
+    'Rules:',
+    '1. Split the text into sentences, and split each sentence into meaning chunks (sense groups) where a natural pause occurs when reading aloud.',
+    '   Typical chunk length is 2-6 words. Split before prepositional phrases, conjunctions, relative clauses, to-infinitives, and after long subjects.',
+    '2. Do NOT change, add, remove, or reorder any words or punctuation. Joining all chunks in order with single spaces must reproduce the original text exactly.',
+    '3. "ja": a short, natural Japanese meaning of that chunk alone, following the English word order (直読直解). Do not translate the whole sentence into each chunk.',
+    '4. "stress": the words in that chunk that receive stress when the sentence is read aloud naturally by a native speaker (mainly content words carrying key information).',
+    '   Copy each word exactly as it appears in the chunk, without punctuation. Use an empty array if no word is stressed.',
+    '',
+    'Text:',
+    '<<<',
+    text,
+    '>>>',
+  ].join('\n');
+}
+
+function validateL12(data) {
+  if (!data || !Array.isArray(data.sentences) || data.sentences.length === 0) return false;
+  return data.sentences.every((s) => Array.isArray(s.chunks) && s.chunks.length > 0 &&
+    s.chunks.every((c) => typeof c.en === 'string' && c.en.trim() && typeof c.ja === 'string' && Array.isArray(c.stress)));
+}
+function squash(s) { return s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ''); }
+
+$('btnCreate').addEventListener('click', async () => {
+  const text = $('addText').value.trim();
+  $('addError').textContent = '';
+  if (!getApiKey()) { $('addError').textContent = 'APIキーが未設定です。右上の「⚙ 設定」で入力してください。'; return; }
+  if (!text) { $('addError').textContent = '英文を入力してください。'; return; }
+  if (text.length > MAX_CHARS) { $('addError').textContent = '英文が長すぎます（' + MAX_CHARS + '文字以内にしてください）。'; return; }
+
+  const btn = $('btnCreate');
+  btn.disabled = true;
+  $('addStatus').textContent = 'Geminiで練習を作成中です…（数秒〜数十秒かかります）';
+  try {
+    const data = await callGemini(buildL12Prompt(text), L12_SCHEMA);
+    if (!validateL12(data)) throw new Error('Geminiの出力形式が想定と違いました。もう一度お試しください。');
+    const sentences = data.sentences.map((s) => ({
+      chunks: s.chunks.map((c) => ({ en: c.en.trim(), ja: c.ja.trim(), stress: c.stress.filter((w) => typeof w === 'string') })),
+    }));
+    const joined = sentences.map((s) => s.chunks.map((c) => c.en).join(' ')).join(' ');
+    const title = $('addTitle').value.trim() || (text.split(/\s+/).slice(0, 6).join(' ') + (text.split(/\s+/).length > 6 ? '…' : ''));
+    const t = {
+      id: newId(),
+      title,
+      original: text,
+      createdAt: Date.now(),
+      sentences,
+      mismatch: squash(joined) !== squash(text),
+      counts: {},
+      total: 0,
+      lastLevel: 1,
+      reviewStage: 0,
+      nextReview: null,
+      lastReadDate: null,
+    };
+    state.texts.push(t);
+    save();
+    $('addTitle').value = '';
+    $('addText').value = '';
+    $('addStatus').textContent = '';
+    openPractice(t.id, 1);
+  } catch (e) {
+    $('addStatus').textContent = '';
+    $('addError').textContent = e.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ================= 練習画面 ================= */
+function openPractice(id, level) {
+  const t = findText(id);
+  if (!t) return;
+  const lv = LEVELS.find((l) => l.n === level && l.ready) ? level : 1;
+  current = { textId: id, level: lv };
+  t.lastLevel = lv;
+  state.last = { textId: id, level: lv };
+  save();
+  $('headerTitle').textContent = t.title;
+  $('mismatchNotice').hidden = !t.mismatch;
+  renderTabs();
+  renderLevel();
+  renderReadStats();
+  show('practice');
+  $('headerTitle').textContent = t.title;
+}
+
+function renderTabs() {
+  $('tabs').innerHTML = LEVELS.map((l) =>
+    '<button data-level="' + l.n + '"' + (l.n === current.level ? ' class="active"' : '') + (l.ready ? '' : ' disabled title="次の手順で実装予定"') + '>' +
+    'L' + l.n + ' ' + esc(l.name) + '</button>').join('');
+}
+$('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-level]');
+  if (!b || b.disabled) return;
+  stopSpeech();
+  const lv = Number(b.dataset.level);
+  current.level = lv;
+  const t = findText(current.textId);
+  t.lastLevel = lv;
+  state.last = { textId: t.id, level: lv };
+  save();
+  renderTabs();
+  renderLevel();
+  renderReadStats();
+});
+
+function renderLevel() {
+  const t = findText(current.textId);
+  if (current.level === 1) renderL1(t);
+  else if (current.level === 2) renderL2(t);
+}
+
+/* ---- L1 スラッシュ音読 ---- */
+function renderL1(t) {
+  let html = '<h3 class="level-title">レベル1：スラッシュ音読</h3>' +
+    '<p class="muted">意味の塊（チャンク）ごとに区切って、意味を確認しながら音読しましょう。</p>';
+  html += t.sentences.map((s) => {
+    const parts = s.chunks.map((c) =>
+      '<div class="chunk"><span class="en">' + esc(c.en) + '</span><span class="ja">' + esc(c.ja) + '</span></div>');
+    return '<div class="sentence"><div class="chunks">' + parts.join('<span class="slash">/</span>') + '</div></div>';
+  }).join('');
+  $('levelBody').innerHTML = html;
+}
+
+/* ---- L2 モノマネ音読 ---- */
+function normWord(w) {
+  return w.replace(/[’‘]/g, "'").replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '').toLowerCase();
+}
+function chunkStressHtml(c) {
+  const pool = [];
+  c.stress.forEach((s) => s.split(/\s+/).forEach((w) => { const n = normWord(w); if (n) pool.push(n); }));
+  return c.en.split(/\s+/).map((tok) => {
+    const n = normWord(tok);
+    const i = n ? pool.indexOf(n) : -1;
+    if (i >= 0) { pool.splice(i, 1); return '<span class="stress">' + esc(tok) + '</span>'; }
+    return esc(tok);
+  }).join(' ');
+}
+function renderL2(t) {
+  const rate = state.settings.rate || 1.0;
+  let html = '<h3 class="level-title">レベル2：モノマネ音読</h3>' +
+    '<p class="muted">お手本を聞いて、リズムや強弱をまねして音読しましょう。<span class="stress">色付きの単語</span>は強く読む単語です。</p>';
+  html += '<div class="row" style="margin: 10px 0;">' +
+    '<button id="btnPlay" class="primary">▶ 再生</button>' +
+    '<button id="btnStop">■ 停止</button></div>';
+  html += '<div class="row speed" style="margin-bottom: 14px;"><span class="muted">速度</span>' +
+    RATES.map((r) => '<button data-rate="' + r + '"' + (r === rate ? ' class="active"' : '') + '>' + r + 'x</button>').join('') + '</div>';
+  html += '<div class="l2-text">' + t.sentences.map((s) => '<p>' + s.chunks.map(chunkStressHtml).join(' ') + '</p>').join('') + '</div>';
+  html += '<p id="ttsMsg" class="error"></p>';
+  $('levelBody').innerHTML = html;
+
+  $('btnPlay').addEventListener('click', () => playSentences(t.sentences.map((s) => s.chunks.map((c) => c.en).join(' '))));
+  $('btnStop').addEventListener('click', stopSpeech);
+  $('levelBody').querySelectorAll('button[data-rate]').forEach((b) => b.addEventListener('click', () => {
+    state.settings.rate = Number(b.dataset.rate);
+    save();
+    $('levelBody').querySelectorAll('button[data-rate]').forEach((x) => x.classList.toggle('active', x === b));
+    toast('速度 ' + b.dataset.rate + 'x（次の文から反映）');
+  }));
+  updatePlayButton();
+}
+
+/* ================= 音声合成 ================= */
+const tts = window.speechSynthesis;
+let enVoices = [];
+let playToken = 0;
+let playing = false;
+
+function loadVoices() {
+  if (!tts) return;
+  enVoices = tts.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+  if (currentView === 'settings') renderVoiceSelect();
+}
+if (tts) {
+  loadVoices();
+  if (tts.addEventListener) tts.addEventListener('voiceschanged', loadVoices);
+  else tts.onvoiceschanged = loadVoices;
+}
+function pickVoice() {
+  if (!enVoices.length) return null;
+  const saved = enVoices.find((v) => v.voiceURI === state.settings.voiceURI);
+  if (saved) return saved;
+  return enVoices.find((v) => /en[-_]US/i.test(v.lang) && v.localService) ||
+    enVoices.find((v) => /en[-_]US/i.test(v.lang)) || enVoices[0];
+}
+function updatePlayButton() {
+  const b = $('btnPlay');
+  if (b) { b.disabled = playing; b.textContent = playing ? '再生中…' : '▶ 再生'; }
+}
+function stopSpeech() {
+  playToken++;
+  playing = false;
+  if (tts) tts.cancel();
+  updatePlayButton();
+}
+function playSentences(list) {
+  if (!tts) { const m = $('ttsMsg'); if (m) m.textContent = 'このブラウザは音声合成に対応していません。'; return; }
+  stopSpeech();
+  const token = ++playToken;
+  const voice = pickVoice();
+  const msg = $('ttsMsg');
+  if (msg) msg.textContent = voice ? '' : '英語の音声が見つかりません。端末の設定で英語の音声（テキスト読み上げ）を追加すると改善する場合があります。';
+  let i = 0;
+  playing = true;
+  updatePlayButton();
+  // 長文が途中で止まるブラウザ対策として1文ずつ順に読み上げる
+  const next = () => {
+    if (token !== playToken) return;
+    if (i >= list.length) { playing = false; updatePlayButton(); return; }
+    const u = new SpeechSynthesisUtterance(list[i++]);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
+    u.rate = state.settings.rate || 1.0;
+    u.onend = next;
+    u.onerror = (e) => {
+      if (token !== playToken) return;
+      if (e.error !== 'interrupted' && e.error !== 'canceled') {
+        const m = $('ttsMsg'); if (m) m.textContent = '音声の再生に失敗しました（' + e.error + '）。';
+      }
+      playing = false; updatePlayButton();
+    };
+    tts.speak(u);
+  };
+  next();
+}
+
+/* ================= 読んだ回数・復習 ================= */
+function renderReadStats() {
+  const t = findText(current.textId);
+  if (!t) return;
+  const lvCount = (t.counts && t.counts[current.level]) || 0;
+  const review = t.nextReview ? '次回復習：' + fmtDate(t.nextReview) : '次回復習：「読んだ」を押すと決まります';
+  $('readStats').innerHTML = 'このレベル <b>' + lvCount + '</b> 回・合計 <b>' + (t.total || 0) + '</b> 回<br>' + esc(review);
+}
+$('btnRead').addEventListener('click', () => {
+  const t = findText(current.textId);
+  if (!t) return;
+  t.counts = t.counts || {};
+  t.counts[current.level] = (t.counts[current.level] || 0) + 1;
+  t.total = (t.total || 0) + 1;
+  const td = today();
+  if (!t.nextReview) {
+    // 初めて読んだ日：1日後に最初の復習
+    t.nextReview = addDays(td, REVIEW_INTERVALS[0]);
+    t.reviewStage = 1;
+  } else if (t.nextReview <= td) {
+    // 復習日以降に読んだ：次の間隔へ進める
+    const idx = Math.min(t.reviewStage || 0, REVIEW_INTERVALS.length - 1);
+    t.nextReview = addDays(td, REVIEW_INTERVALS[idx]);
+    t.reviewStage = Math.min((t.reviewStage || 0) + 1, REVIEW_INTERVALS.length);
+  }
+  t.lastReadDate = td;
+  save();
+  renderReadStats();
+  toast('読んだ回数 +1');
+});
+
+/* ================= 設定 ================= */
+function renderVoiceSelect() {
+  const sel = $('setVoice');
+  if (!tts) {
+    sel.innerHTML = '<option>（このブラウザは音声合成に非対応）</option>';
+    sel.disabled = true;
+    return;
+  }
+  if (!enVoices.length) {
+    sel.innerHTML = '<option value="">（英語の音声が見つかりません）</option>';
+    $('voiceStatus').textContent = '音声一覧の読み込みに時間がかかる場合があります。見つからない場合は端末の設定で英語の読み上げ音声を追加してください。';
+    return;
+  }
+  const chosen = pickVoice();
+  sel.innerHTML = enVoices.map((v) =>
+    '<option value="' + esc(v.voiceURI) + '"' + (chosen && v.voiceURI === chosen.voiceURI ? ' selected' : '') + '>' +
+    esc(v.name + '（' + v.lang + '）') + '</option>').join('');
+  $('voiceStatus').textContent = '';
+}
+function renderSettings() {
+  $('setKey').value = '';
+  $('keyStatus').textContent = getApiKey() ? '保存済みです（セキュリティのため表示しません）。変更する場合は新しいキーを入力して保存してください。' : '未設定です。';
+  $('setModel').value = state.settings.model || DEFAULT_MODEL;
+  $('modelStatus').textContent = '初期値：' + DEFAULT_MODEL;
+  loadVoices();
+  renderVoiceSelect();
+}
+$('btnSaveKey').addEventListener('click', () => {
+  const v = $('setKey').value.trim();
+  if (!v) { $('keyStatus').textContent = 'キーを入力してください。'; return; }
+  localStorage.setItem(API_KEY_KEY, v);
+  $('setKey').value = '';
+  $('keyStatus').textContent = '保存しました。';
+});
+$('btnDeleteKey').addEventListener('click', () => {
+  if (!confirm('保存されているAPIキーを削除しますか？')) return;
+  localStorage.removeItem(API_KEY_KEY);
+  $('setKey').value = '';
+  $('keyStatus').textContent = '削除しました。';
+});
+$('btnSaveModel').addEventListener('click', () => {
+  const v = $('setModel').value.trim().replace(/^models\//, '');
+  if (!v) { $('modelStatus').textContent = 'モデル名を入力してください。'; return; }
+  state.settings.model = v;
+  save();
+  $('modelStatus').textContent = '保存しました。';
+});
+$('btnResetModel').addEventListener('click', () => {
+  state.settings.model = DEFAULT_MODEL;
+  save();
+  $('setModel').value = DEFAULT_MODEL;
+  $('modelStatus').textContent = '初期値に戻しました。';
+});
+$('setVoice').addEventListener('change', (e) => {
+  state.settings.voiceURI = e.target.value;
+  save();
+});
+$('btnTestVoice').addEventListener('click', () => {
+  if (!tts) return;
+  tts.cancel();
+  const u = new SpeechSynthesisUtterance('Hello. This is a sample of the model voice.');
+  const v = pickVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = state.settings.rate || 1.0;
+  tts.speak(u);
+});
+
+/* ================= 起動 ================= */
+renderHome();
+show('home');
+</script>
+</body>
+</html>
