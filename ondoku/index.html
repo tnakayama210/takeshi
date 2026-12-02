@@ -98,6 +98,29 @@
   .speed button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .speed button { min-width: 56px; }
 
+  /* L3 / L4 */
+  .seg { display: flex; gap: 6px; margin: 10px 0 14px; }
+  .seg button { flex: 1; }
+  .seg button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .blank { display: inline-block; border-bottom: 2px solid var(--primary); height: 1.1em; vertical-align: baseline; }
+  .revealed { color: var(--primary); font-weight: 700; }
+  .qcard { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .qcard .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .chip { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 15px; }
+  .scene { font-size: 16px; }
+  .answer { font-size: 18px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .qcard button { margin-top: 8px; min-height: 38px; padding: 6px 12px; font-size: 14px; }
+
+  /* L5 role-play */
+  .chat { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+  .msg { max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 16px; }
+  .msg.ai { align-self: flex-start; background: #f1f5f9; border: 1px solid var(--line); }
+  .msg.me { align-self: flex-end; background: var(--primary); color: #fff; }
+  .msg .tools { display: flex; gap: 6px; margin-top: 6px; }
+  .msg .tools button { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+  .msg .hint { margin-top: 6px; font-size: 14px; color: #3730a3; }
+  .chat-input textarea { min-height: 80px; }
+
   /* footer bar on practice view */
   .readbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
@@ -236,9 +259,9 @@ const RATES = [0.5, 0.75, 1.0, 1.25];
 const LEVELS = [
   { n: 1, name: 'スラッシュ', ready: true },
   { n: 2, name: 'モノマネ', ready: true },
-  { n: 3, name: '思い出し', ready: false },
-  { n: 4, name: 'アフレコ', ready: false },
-  { n: 5, name: 'ロールプレイ', ready: false },
+  { n: 3, name: '思い出し', ready: true },
+  { n: 4, name: 'アフレコ', ready: true },
+  { n: 5, name: 'ロールプレイ', ready: true },
 ];
 
 function defaultState() {
@@ -377,15 +400,22 @@ function apiErrorMessage(status, detail) {
   return detail ? msg + '\n詳細: ' + detail : msg;
 }
 
-async function callGemini(prompt, schema, onRetry) {
+function callGemini(prompt, schema, onRetry) {
+  return callGeminiRaw({ contents: [{ role: 'user', parts: [{ text: prompt }] }], schema, temperature: 0.2 }, onRetry);
+}
+
+// req: { contents, schema, temperature, system }
+async function callGeminiRaw(req, onRetry) {
   const key = getApiKey();
   if (!key) throw new Error('APIキーが未設定です。右上の「⚙ 設定」で入力してください。');
   const model = (state.settings.model || DEFAULT_MODEL).trim().replace(/^models\//, '');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-  const body = JSON.stringify({
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.2 },
-  });
+  const payload = {
+    contents: req.contents,
+    generationConfig: { responseMimeType: 'application/json', responseSchema: req.schema, temperature: req.temperature },
+  };
+  if (req.system) payload.systemInstruction = { parts: [{ text: req.system }] };
+  const body = JSON.stringify(payload);
   // 混雑などの一時的なエラー（5xx）は少し待って自動で再試行する
   const waits = [2000, 5000, 10000];
   let res;
@@ -560,6 +590,9 @@ function renderLevel() {
   const t = findText(current.textId);
   if (current.level === 1) renderL1(t);
   else if (current.level === 2) renderL2(t);
+  else if (current.level === 3) renderL3(t);
+  else if (current.level === 4) renderL4(t);
+  else if (current.level === 5) renderL5(t);
 }
 
 /* ---- L1 スラッシュ音読 ---- */
@@ -610,6 +643,279 @@ function renderL2(t) {
     toast('速度 ' + b.dataset.rate + 'x（次の文から反映）');
   }));
   updatePlayButton();
+}
+
+/* ---- L3・L4 用の追加教材（初めて開いたときに1回だけ生成して保存） ---- */
+const EXTRA_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    sentences: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          chunks: {
+            type: 'ARRAY',
+            items: { type: 'OBJECT', properties: { blanks: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['blanks'] },
+          },
+          keywords: { type: 'ARRAY', items: { type: 'STRING' } },
+          scene: { type: 'STRING' },
+        },
+        required: ['chunks', 'keywords', 'scene'],
+      },
+    },
+  },
+  required: ['sentences'],
+};
+
+function buildExtraPrompt(t) {
+  const input = t.sentences.map((s, i) => ({ sentence: i + 1, chunks: s.chunks.map((c) => c.en) }));
+  return [
+    'You are an English reading-aloud coach for Japanese learners.',
+    'Below is an English text already split into sentences and chunks (JSON).',
+    'For EACH sentence, in the same order, produce:',
+    '- chunks[].blanks: for each chunk (same number and order as the input), 1 word (at most 2) from that chunk to hide in a fill-in-the-blank recall exercise.',
+    '  Choose important content words. Copy them exactly as they appear in the chunk, without punctuation. Use an empty array only if the chunk has no meaningful word.',
+    '- keywords: 2-4 key words or short phrases from the sentence that work as hints for recalling and saying the whole sentence. Copy them exactly as in the sentence.',
+    '- scene: a short Japanese description (1-2 sentences) of the situation, written as if describing an illustration of the scene, so the learner can recall the sentence just by imagining the picture.',
+    '  Describe what is seen or happening. Do NOT translate the sentence word for word, and do not include English words.',
+    'The output "sentences" array must have exactly ' + input.length + ' items, and each item\'s "chunks" array must have exactly as many items as the input chunks of that sentence.',
+    '',
+    'Input:',
+    JSON.stringify(input),
+  ].join('\n');
+}
+
+const extraLoading = {};
+function ensureExtra(t) {
+  if (t.extra) return true;
+  const body = $('levelBody');
+  const lv = current.level;
+  if (extraLoading[t.id]) {
+    body.innerHTML = '<p class="muted">練習を作成中です…</p>';
+    return false;
+  }
+  body.innerHTML = '<p class="muted" id="extraStatus">レベル3・4の練習をGeminiで作成中です…（初回のみ・数秒〜数十秒）</p><p class="error" id="extraError"></p>';
+  extraLoading[t.id] = true;
+  callGemini(buildExtraPrompt(t), EXTRA_SCHEMA, (n, max) => {
+    const st = $('extraStatus');
+    if (st) st.textContent = 'Geminiが混雑しているため再試行しています…（' + n + '/' + max + '回目）';
+  }).then((data) => {
+    if (!data || !Array.isArray(data.sentences)) throw new Error('Geminiの出力形式が想定と違いました。もう一度お試しください。');
+    const strs = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim()) : []);
+    t.extra = {
+      sentences: t.sentences.map((s, i) => {
+        const e = data.sentences[i] || {};
+        const ec = Array.isArray(e.chunks) ? e.chunks : [];
+        return {
+          blanks: s.chunks.map((c, j) => strs(ec[j] && ec[j].blanks)),
+          keywords: strs(e.keywords),
+          scene: typeof e.scene === 'string' ? e.scene.trim() : '',
+        };
+      }),
+    };
+    save();
+    delete extraLoading[t.id];
+    if (currentView === 'practice' && current.textId === t.id && current.level === lv) renderLevel();
+  }).catch((e) => {
+    delete extraLoading[t.id];
+    if (currentView !== 'practice' || current.textId !== t.id || current.level !== lv) return;
+    body.innerHTML = '<p class="error">' + esc(e.message) + '</p><button id="btnExtraRetry" class="primary">もう一度試す</button>';
+    $('btnExtraRetry').addEventListener('click', () => renderLevel());
+  });
+  return false;
+}
+
+function splitToken(tok) {
+  const m = tok.match(/^([^A-Za-z0-9'’]*)(.*?)([^A-Za-z0-9'’]*)$/);
+  return m ? [m[1], m[2], m[3]] : ['', tok, ''];
+}
+
+/* ---- L3 思い出し音読 ---- */
+let l3mode = 'blank';
+let l3reveal = false;
+function chunkBlankHtml(c, blanks, reveal) {
+  const pool = [];
+  blanks.forEach((b) => b.split(/\s+/).forEach((w) => { const n = normWord(w); if (n) pool.push(n); }));
+  return c.en.split(/\s+/).map((tok) => {
+    const n = normWord(tok);
+    const i = n ? pool.indexOf(n) : -1;
+    if (i < 0) return esc(tok);
+    pool.splice(i, 1);
+    const [pre, core, post] = splitToken(tok);
+    const mid = reveal
+      ? '<span class="revealed">' + esc(core) + '</span>'
+      : '<span class="blank" style="width:' + Math.max(3, core.length + 1) + 'ch"></span>';
+    return esc(pre) + mid + esc(post);
+  }).join(' ');
+}
+function renderL3(t) {
+  if (!ensureExtra(t)) return;
+  let html = '<h3 class="level-title">レベル3：思い出し音読</h3>';
+  html += '<div class="seg"><button data-mode="blank"' + (l3mode === 'blank' ? ' class="active"' : '') + '>穴埋め</button>' +
+    '<button data-mode="keyword"' + (l3mode === 'keyword' ? ' class="active"' : '') + '>キーワードだけ</button></div>';
+  if (l3mode === 'blank') {
+    html += '<p class="muted">空欄を思い出しながら、全文を音読しましょう。</p>';
+    html += t.sentences.map((s, si) => {
+      const ex = t.extra.sentences[si];
+      const parts = s.chunks.map((c, ci) => '<div class="chunk"><span class="en">' + chunkBlankHtml(c, ex.blanks[ci] || [], l3reveal) + '</span></div>');
+      return '<div class="sentence"><div class="chunks">' + parts.join('<span class="slash">/</span>') + '</div></div>';
+    }).join('');
+    html += '<div style="margin-top:12px;"><button id="btnL3Reveal" class="full">' + (l3reveal ? '答えを隠す' : '答えを表示') + '</button></div>';
+  } else {
+    html += '<p class="muted">キーワードだけを見て、元の英文を言ってみましょう。言えたら答えを確認します。</p>';
+    html += t.sentences.map((s, si) => {
+      const ex = t.extra.sentences[si];
+      const kws = ex.keywords.length ? ex.keywords.map((k) => '<span class="chip">' + esc(k) + '</span>').join('') : '<span class="muted">（キーワードなし）</span>';
+      return '<div class="qcard"><div class="label">文 ' + (si + 1) + '</div><div>' + kws + '</div>' +
+        '<div class="answer" hidden>' + esc(s.chunks.map((c) => c.en).join(' ')) + '</div>' +
+        '<button data-toggle>答えを見る</button></div>';
+    }).join('');
+  }
+  $('levelBody').innerHTML = html;
+  $('levelBody').querySelectorAll('button[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    l3mode = b.dataset.mode; l3reveal = false; renderL3(t);
+  }));
+  const rv = $('btnL3Reveal');
+  if (rv) rv.addEventListener('click', () => { l3reveal = !l3reveal; renderL3(t); });
+  bindAnswerToggles('答えを見る', '答えを隠す');
+}
+function bindAnswerToggles(showLabel, hideLabel) {
+  $('levelBody').querySelectorAll('button[data-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const ans = b.parentElement.querySelector('.answer');
+    ans.hidden = !ans.hidden;
+    b.textContent = ans.hidden ? showLabel : hideLabel;
+  }));
+}
+
+/* ---- L4 アフレコ音読 ---- */
+function renderL4(t) {
+  if (!ensureExtra(t)) return;
+  let html = '<h3 class="level-title">レベル4：アフレコ音読</h3>' +
+    '<p class="muted">場面の説明だけを見て、その場面を頭に思い浮かべながら英文を言いましょう。言えたら英文を確認します。</p>';
+  html += t.sentences.map((s, si) => {
+    const scene = t.extra.sentences[si].scene || '（場面説明なし）';
+    return '<div class="qcard"><div class="label">場面 ' + (si + 1) + '</div><div class="scene">' + esc(scene) + '</div>' +
+      '<div class="answer" hidden>' + esc(s.chunks.map((c) => c.en).join(' ')) + '</div>' +
+      '<button data-toggle>英文を見る</button></div>';
+  }).join('');
+  $('levelBody').innerHTML = html;
+  bindAnswerToggles('英文を見る', '英文を隠す');
+}
+
+/* ---- L5 ロールプレイ音読 ---- */
+const CHAT_SCHEMA = {
+  type: 'OBJECT',
+  properties: { reply: { type: 'STRING' }, hint: { type: 'STRING' }, done: { type: 'BOOLEAN' } },
+  required: ['reply', 'hint', 'done'],
+};
+let convo = null; // { textId, history, msgs, done, busy, error, status }
+
+function buildChatSystem(t) {
+  const n = Math.min(t.sentences.length, 6);
+  return [
+    'You are a friendly English conversation partner for a Japanese learner doing "role-play reading aloud" practice.',
+    'The learner has practiced the following text:',
+    '<<<',
+    t.original,
+    '>>>',
+    'Play a natural counterpart in a conversation about this content (a friend, interviewer, coworker, etc., whichever fits).',
+    'Ask simple questions in English, ONE at a time, that the learner can answer by saying a sentence from the text (adjusting pronouns naturally if needed).',
+    'Cover the sentences of the text roughly in order. Ask ' + n + ' questions in total.',
+    'Respond in JSON:',
+    '- reply: your utterance in easy English, under 30 words. First turn: a short greeting and the first question. Later turns: a brief natural reaction to the learner\'s answer (one short sentence), then the next question. After the last answer: a short closing remark with no question.',
+    '- hint: the sentence from the text that best answers your question, copied exactly from the text. Empty string on the closing turn.',
+    '- done: true only on the closing turn.',
+  ].join('\n');
+}
+
+function speakIfPossible(text) {
+  if (!tts || !text) return;
+  playSentences([text]);
+}
+
+async function convoRequest(t) {
+  convo.busy = true;
+  convo.error = '';
+  convo.status = '';
+  renderL5IfCurrent(t);
+  try {
+    const data = await callGeminiRaw({ contents: convo.history, schema: CHAT_SCHEMA, temperature: 0.7, system: buildChatSystem(t) }, (n, max) => {
+      convo.status = 'Geminiが混雑しているため再試行しています…（' + n + '/' + max + '回目）';
+      renderL5IfCurrent(t);
+    });
+    if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('Geminiの出力形式が想定と違いました。もう一度お試しください。');
+    convo.history.push({ role: 'model', parts: [{ text: JSON.stringify(data) }] });
+    convo.msgs.push({ who: 'ai', text: data.reply.trim(), hint: typeof data.hint === 'string' ? data.hint.trim() : '' });
+    convo.done = !!data.done;
+    convo.busy = false;
+    renderL5IfCurrent(t);
+    if (isL5Current(t)) speakIfPossible(data.reply.trim());
+  } catch (e) {
+    convo.busy = false;
+    convo.error = e.message;
+    renderL5IfCurrent(t);
+  }
+}
+function isL5Current(t) {
+  return currentView === 'practice' && current.level === 5 && current.textId === t.id && convo && convo.textId === t.id;
+}
+function renderL5IfCurrent(t) { if (isL5Current(t)) renderL5(t); }
+
+function renderL5(t) {
+  if (!convo || convo.textId !== t.id) convo = { textId: t.id, history: [], msgs: [], done: false, busy: false, error: '', status: '' };
+  const started = convo.history.length > 0;
+  let html = '<h3 class="level-title">レベル5：ロールプレイ音読</h3>' +
+    '<p class="muted">AIが相手役になって英語で質問します。練習した英文を使って答えましょう。声に出して言ってから、答えを入力して送信します（iPhoneはキーボードのマイクで音声入力もできます）。</p>';
+  if (!started) {
+    html += '<button id="btnChatStart" class="primary full">会話を始める</button>';
+  } else {
+    html += '<div class="chat">' + convo.msgs.map((m, i) => {
+      if (m.who === 'me') return '<div class="msg me">' + esc(m.text) + '</div>';
+      return '<div class="msg ai">' + esc(m.text) +
+        '<div class="tools"><button data-say="' + i + '">🔊 聞く</button>' +
+        (m.hint ? '<button data-hint="' + i + '">ヒント</button>' : '') + '</div>' +
+        (m.hint ? '<div class="hint" hidden>' + esc(m.hint) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  if (convo.busy) html += '<p class="muted">' + esc(convo.status || 'AIが考えています…') + '</p>';
+  if (convo.error) html += '<p class="error">' + esc(convo.error) + '</p><button id="btnChatRetry" class="primary">もう一度送る</button>';
+  if (started && !convo.done && !convo.busy && !convo.error) {
+    html += '<div class="chat-input"><textarea id="chatInput" placeholder="英語で答えを入力"></textarea>' +
+      '<div style="margin-top:8px;"><button id="btnChatSend" class="primary full">送信</button></div></div>';
+  }
+  if (convo.done) html += '<p class="success">会話が終わりました。</p><button id="btnChatRestart" class="full">もう一度はじめから</button>';
+  $('levelBody').innerHTML = html;
+
+  const start = $('btnChatStart');
+  if (start) start.addEventListener('click', () => {
+    // iPhoneで後から自動読み上げできるよう、タップ時に音声合成を有効化しておく
+    if (tts) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); }
+    convo.history.push({ role: 'user', parts: [{ text: '(Start the conversation.)' }] });
+    convoRequest(t);
+  });
+  const send = $('btnChatSend');
+  if (send) send.addEventListener('click', () => {
+    const v = $('chatInput').value.trim();
+    if (!v) return;
+    stopSpeech();
+    convo.msgs.push({ who: 'me', text: v });
+    convo.history.push({ role: 'user', parts: [{ text: v }] });
+    convoRequest(t);
+  });
+  const retry = $('btnChatRetry');
+  if (retry) retry.addEventListener('click', () => convoRequest(t));
+  const restart = $('btnChatRestart');
+  if (restart) restart.addEventListener('click', () => { stopSpeech(); convo = null; renderL5(t); });
+  $('levelBody').querySelectorAll('button[data-say]').forEach((b) => b.addEventListener('click', () => {
+    speakIfPossible(convo.msgs[Number(b.dataset.say)].text);
+  }));
+  $('levelBody').querySelectorAll('button[data-hint]').forEach((b) => b.addEventListener('click', () => {
+    const h = b.parentElement.parentElement.querySelector('.hint');
+    h.hidden = !h.hidden;
+    b.textContent = h.hidden ? 'ヒント' : 'ヒントを隠す';
+  }));
+  if (started) window.scrollTo(0, document.body.scrollHeight);
 }
 
 /* ================= 音声合成 ================= */
