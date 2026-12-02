@@ -833,16 +833,7 @@ function speakIfPossible(text) {
   if (!tts || !text) return;
   playSentences([text]);
 }
-// iPhoneのSafariは、タップ直後以外の読み上げを止めることがある。
-// タップした瞬間に無音の短い読み上げをしておくと、その後の自動読み上げが通りやすくなる。
-function unlockSpeech() {
-  if (!tts) return;
-  if (tts.speaking || tts.pending) tts.cancel();
-  const u = new SpeechSynthesisUtterance('ok');
-  u.volume = 0;
-  u.lang = 'en-US';
-  tts.speak(u);
-}
+function unlockSpeech() { /* 音量0の読み上げはiPhoneで後続が無音になる恐れがあるため何もしない */ }
 
 async function convoRequest(t) {
   convo.busy = true;
@@ -963,10 +954,20 @@ function stopSpeech() {
   if (tts && (tts.speaking || tts.pending)) tts.cancel();
   updatePlayButton();
 }
+const liveUtterances = [];
 function playSentences(list) {
   if (!tts) { const m = $('ttsMsg'); if (m) m.textContent = 'このブラウザは音声合成に対応していません。'; return; }
+  const busy = tts.speaking || tts.pending;
   stopSpeech();
   const token = ++playToken;
+  if (busy) {
+    // iPhoneでは cancel() の直後の speak() が無視されることがあるため少し待つ
+    setTimeout(() => { if (token === playToken) startSentences(list, token); }, 150);
+  } else {
+    startSentences(list, token);
+  }
+}
+function startSentences(list, token) {
   const voice = pickVoice();
   const msg = $('ttsMsg');
   if (msg) msg.textContent = voice ? '' : '英語の音声が見つかりません。端末の設定で英語の音声（テキスト読み上げ）を追加すると改善する場合があります。';
@@ -980,7 +981,9 @@ function playSentences(list) {
     const u = new SpeechSynthesisUtterance(list[i++]);
     if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
     u.rate = state.settings.rate || 1.0;
-    u.onend = next;
+    let started = false;
+    u.onstart = () => { started = true; };
+    u.onend = () => { liveUtterances.length = 0; next(); };
     u.onerror = (e) => {
       if (token !== playToken) return;
       if (e.error === 'not-allowed') {
@@ -990,7 +993,16 @@ function playSentences(list) {
       }
       playing = false; updatePlayButton();
     };
+    liveUtterances.push(u);
+    if (tts.paused) tts.resume();
     tts.speak(u);
+    // 一定時間たっても読み上げが始まらない場合は、状態を表示する（原因調査用）
+    setTimeout(() => {
+      if (token !== playToken || started) return;
+      const m = $('ttsMsg');
+      if (m) m.textContent = '読み上げが始まりませんでした。（状態: speaking=' + tts.speaking + ', pending=' + tts.pending + ', paused=' + tts.paused + '）';
+      playing = false; updatePlayButton();
+    }, 3000);
   };
   next();
 }
