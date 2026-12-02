@@ -690,7 +690,7 @@ const extraLoading = {};
 function ensureExtra(t) {
   if (t.extra) return true;
   const body = $('levelBody');
-  const lv = current.level;
+  const onExtraLevel = () => currentView === 'practice' && current.textId === t.id && (current.level === 3 || current.level === 4);
   if (extraLoading[t.id]) {
     body.innerHTML = '<p class="muted">練習を作成中です…</p>';
     return false;
@@ -716,10 +716,10 @@ function ensureExtra(t) {
     };
     save();
     delete extraLoading[t.id];
-    if (currentView === 'practice' && current.textId === t.id && current.level === lv) renderLevel();
+    if (onExtraLevel()) renderLevel();
   }).catch((e) => {
     delete extraLoading[t.id];
-    if (currentView !== 'practice' || current.textId !== t.id || current.level !== lv) return;
+    if (!onExtraLevel()) return;
     body.innerHTML = '<p class="error">' + esc(e.message) + '</p><button id="btnExtraRetry" class="primary">もう一度試す</button>';
     $('btnExtraRetry').addEventListener('click', () => renderLevel());
   });
@@ -836,25 +836,26 @@ function speakIfPossible(text) {
 function unlockSpeech() { /* 音量0の読み上げはiPhoneで後続が無音になる恐れがあるため何もしない */ }
 
 async function convoRequest(t) {
-  convo.busy = true;
-  convo.error = '';
-  convo.status = '';
+  const c = convo; // この会話だけを更新する（途中で別の英文に切り替えても混ざらないように）
+  c.busy = true;
+  c.error = '';
+  c.status = '';
   renderL5IfCurrent(t);
   try {
-    const data = await callGeminiRaw({ contents: convo.history, schema: CHAT_SCHEMA, temperature: 0.7, system: buildChatSystem(t) }, (n, max) => {
-      convo.status = 'Geminiが混雑しているため再試行しています…（' + n + '/' + max + '回目）';
+    const data = await callGeminiRaw({ contents: c.history, schema: CHAT_SCHEMA, temperature: 0.7, system: buildChatSystem(t) }, (n, max) => {
+      c.status = 'Geminiが混雑しているため再試行しています…（' + n + '/' + max + '回目）';
       renderL5IfCurrent(t);
     });
     if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('Geminiの出力形式が想定と違いました。もう一度お試しください。');
-    convo.history.push({ role: 'model', parts: [{ text: JSON.stringify(data) }] });
-    convo.msgs.push({ who: 'ai', text: data.reply.trim(), hint: typeof data.hint === 'string' ? data.hint.trim() : '' });
-    convo.done = !!data.done;
-    convo.busy = false;
+    c.history.push({ role: 'model', parts: [{ text: JSON.stringify(data) }] });
+    c.msgs.push({ who: 'ai', text: data.reply.trim(), hint: typeof data.hint === 'string' ? data.hint.trim() : '' });
+    c.done = !!data.done;
+    c.busy = false;
     renderL5IfCurrent(t);
-    if (isL5Current(t)) speakIfPossible(data.reply.trim());
+    if (isL5Current(t) && convo === c) speakIfPossible(data.reply.trim());
   } catch (e) {
-    convo.busy = false;
-    convo.error = e.message;
+    c.busy = false;
+    c.error = e.message;
     renderL5IfCurrent(t);
   }
 }
@@ -891,7 +892,6 @@ function renderL5(t) {
 
   const start = $('btnChatStart');
   if (start) start.addEventListener('click', () => {
-    // iPhoneで後から自動読み上げできるよう、タップ時に音声合成を有効化しておく
     unlockSpeech();
     convo.history.push({ role: 'user', parts: [{ text: '(Start the conversation.)' }] });
     convoRequest(t);
@@ -1001,8 +1001,7 @@ function startSentences(list, token) {
       if (token !== playToken || started) return;
       const m = $('ttsMsg');
       if (m) m.textContent = '読み上げが始まりませんでした。（状態: speaking=' + tts.speaking + ', pending=' + tts.pending + ', paused=' + tts.paused + '）';
-      playing = false; updatePlayButton();
-    }, 3000);
+    }, 5000);
   };
   next();
 }
