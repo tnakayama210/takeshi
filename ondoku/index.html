@@ -833,6 +833,16 @@ function speakIfPossible(text) {
   if (!tts || !text) return;
   playSentences([text]);
 }
+// iPhoneのSafariは、タップ直後以外の読み上げを止めることがある。
+// タップした瞬間に無音の短い読み上げをしておくと、その後の自動読み上げが通りやすくなる。
+function unlockSpeech() {
+  if (!tts) return;
+  if (tts.speaking || tts.pending) tts.cancel();
+  const u = new SpeechSynthesisUtterance('ok');
+  u.volume = 0;
+  u.lang = 'en-US';
+  tts.speak(u);
+}
 
 async function convoRequest(t) {
   convo.busy = true;
@@ -878,6 +888,7 @@ function renderL5(t) {
         (m.hint ? '<div class="hint" hidden>' + esc(m.hint) + '</div>' : '') + '</div>';
     }).join('') + '</div>';
   }
+  html += '<p id="ttsMsg" class="error"></p>';
   if (convo.busy) html += '<p class="muted">' + esc(convo.status || 'AIが考えています…') + '</p>';
   if (convo.error) html += '<p class="error">' + esc(convo.error) + '</p><button id="btnChatRetry" class="primary">もう一度送る</button>';
   if (started && !convo.done && !convo.busy && !convo.error) {
@@ -890,7 +901,7 @@ function renderL5(t) {
   const start = $('btnChatStart');
   if (start) start.addEventListener('click', () => {
     // iPhoneで後から自動読み上げできるよう、タップ時に音声合成を有効化しておく
-    if (tts) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); }
+    unlockSpeech();
     convo.history.push({ role: 'user', parts: [{ text: '(Start the conversation.)' }] });
     convoRequest(t);
   });
@@ -899,12 +910,13 @@ function renderL5(t) {
     const v = $('chatInput').value.trim();
     if (!v) return;
     stopSpeech();
+    unlockSpeech();
     convo.msgs.push({ who: 'me', text: v });
     convo.history.push({ role: 'user', parts: [{ text: v }] });
     convoRequest(t);
   });
   const retry = $('btnChatRetry');
-  if (retry) retry.addEventListener('click', () => convoRequest(t));
+  if (retry) retry.addEventListener('click', () => { unlockSpeech(); convoRequest(t); });
   const restart = $('btnChatRestart');
   if (restart) restart.addEventListener('click', () => { stopSpeech(); convo = null; renderL5(t); });
   $('levelBody').querySelectorAll('button[data-say]').forEach((b) => b.addEventListener('click', () => {
@@ -948,7 +960,7 @@ function updatePlayButton() {
 function stopSpeech() {
   playToken++;
   playing = false;
-  if (tts) tts.cancel();
+  if (tts && (tts.speaking || tts.pending)) tts.cancel();
   updatePlayButton();
 }
 function playSentences(list) {
@@ -971,7 +983,9 @@ function playSentences(list) {
     u.onend = next;
     u.onerror = (e) => {
       if (token !== playToken) return;
-      if (e.error !== 'interrupted' && e.error !== 'canceled') {
+      if (e.error === 'not-allowed') {
+        const m = $('ttsMsg'); if (m) m.textContent = 'ブラウザに自動の読み上げを止められました。「🔊 聞く」を押すと再生できます。';
+      } else if (e.error !== 'interrupted' && e.error !== 'canceled') {
         const m = $('ttsMsg'); if (m) m.textContent = '音声の再生に失敗しました（' + e.error + '）。';
       }
       playing = false; updatePlayButton();
