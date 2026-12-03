@@ -937,6 +937,11 @@ if (tts) {
   if (tts.addEventListener) tts.addEventListener('voiceschanged', loadVoices);
   else tts.onvoiceschanged = loadVoices;
 }
+document.addEventListener('visibilitychange', () => {
+  if (!tts) return;
+  // iPhoneでは別アプリに切り替えて戻ると読み上げが固まることがあるため、離れるときと戻ったときにリセットする
+  stopSpeech();
+});
 function pickVoice() {
   if (!enVoices.length) return null;
   const saved = enVoices.find((v) => v.voiceURI === state.settings.voiceURI);
@@ -951,21 +956,15 @@ function updatePlayButton() {
 function stopSpeech() {
   playToken++;
   playing = false;
-  if (tts && (tts.speaking || tts.pending)) tts.cancel();
+  if (tts) tts.cancel();
   updatePlayButton();
 }
 const liveUtterances = [];
 function playSentences(list) {
   if (!tts) { const m = $('ttsMsg'); if (m) m.textContent = 'このブラウザは音声合成に対応していません。'; return; }
-  const busy = tts.speaking || tts.pending;
   stopSpeech();
   const token = ++playToken;
-  if (busy) {
-    // iPhoneでは cancel() の直後の speak() が無視されることがあるため少し待つ
-    setTimeout(() => { if (token === playToken) startSentences(list, token); }, 150);
-  } else {
-    startSentences(list, token);
-  }
+  startSentences(list, token);
 }
 function startSentences(list, token) {
   const voice = pickVoice();
@@ -982,7 +981,7 @@ function startSentences(list, token) {
     if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
     u.rate = state.settings.rate || 1.0;
     let started = false;
-    u.onstart = () => { started = true; };
+    u.onstart = () => { started = true; const m = $('ttsMsg'); if (m && m.dataset.diag) { m.textContent = ''; delete m.dataset.diag; } };
     u.onend = () => { liveUtterances.length = 0; next(); };
     u.onerror = (e) => {
       if (token !== playToken) return;
@@ -996,12 +995,22 @@ function startSentences(list, token) {
     liveUtterances.push(u);
     if (tts.paused) tts.resume();
     tts.speak(u);
-    // 一定時間たっても読み上げが始まらない場合は、状態を表示する（原因調査用）
+    // 読み上げが始まらない場合は、エンジンをリセットして1回だけやり直す
     setTimeout(() => {
       if (token !== playToken || started) return;
-      const m = $('ttsMsg');
-      if (m) m.textContent = '読み上げが始まりませんでした。（状態: speaking=' + tts.speaking + ', pending=' + tts.pending + ', paused=' + tts.paused + '）';
-    }, 5000);
+      tts.cancel();
+      if (tts.paused) tts.resume();
+      tts.speak(u);
+      setTimeout(() => {
+        if (token !== playToken || started) return;
+        const m = $('ttsMsg');
+        if (m) {
+          m.dataset.diag = '1';
+          m.textContent = '読み上げが始まりませんでした。ページを再読み込みしてもう一度お試しください。（状態: speaking=' + tts.speaking + ', pending=' + tts.pending + ', paused=' + tts.paused + '）';
+        }
+        playing = false; updatePlayButton();
+      }, 4000);
+    }, 2500);
   };
   next();
 }
