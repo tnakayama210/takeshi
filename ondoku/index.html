@@ -77,8 +77,14 @@
   textarea { min-height: 200px; resize: vertical; }
 
   /* tabs */
-  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
-  .tabs button { flex: 1 0 auto; padding: 8px 10px; min-height: 40px; font-size: 14px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+  .tabs button { flex: 1 1 0; min-width: 0; padding: 4px 1px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; }
+  .tabs .tn { font-size: 14px; font-weight: 700; }
+  .tabs .tl { font-size: 10px; white-space: nowrap; }
+  @media (max-width: 360px) {
+    .tabs { gap: 3px; }
+    .tabs .tl { font-size: 9px; letter-spacing: -0.5px; }
+  }
   .tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .level-title { font-size: 16px; margin: 0 0 4px; }
 
@@ -150,7 +156,7 @@
   <!-- ===== ホーム ===== -->
   <section id="view-home">
     <div id="homeKeyNotice" class="notice" hidden>
-      最初に右上の「⚙ 設定」で Gemini APIキーを入力してください。
+      右上の「⚙ 設定」で Gemini APIキーを入力してください（キーは端末に保存しないため、開くたびに入力が必要です）。
     </div>
     <div id="homeContinue" class="card" hidden>
       <h2>続きから</h2>
@@ -203,7 +209,7 @@
       <h2>Gemini APIキー</h2>
       <p class="muted">
         Google AI Studio（https://aistudio.google.com/apikey）で無料で発行できます。
-        キーはこの端末のブラウザ内にだけ保存され、Gemini API への送信以外には使いません。<br>
+        キーは<b>このタブを開いている間だけ</b>保持し、タブやアプリを閉じると消えます（端末には保存しません）。次に開いたときは、もう一度入力してください。Gemini API への送信以外には使いません。<br>
         ※キーを発行した Google Cloud プロジェクトで課金を有効にしていると、無料枠を超えた分が請求されることがあります。
       </p>
       <label for="setKey">APIキー</label>
@@ -285,7 +291,15 @@ function save() {
     alert('保存に失敗しました（ブラウザの保存容量が不足している可能性があります）。');
   }
 }
-function getApiKey() { return localStorage.getItem(API_KEY_KEY) || ''; }
+// APIキーはこのタブを開いている間だけ保持する（同じドメインの他のページから読まれないよう、端末には残さない）
+try {
+  const oldKey = localStorage.getItem(API_KEY_KEY);
+  if (oldKey) {
+    if (!sessionStorage.getItem(API_KEY_KEY)) sessionStorage.setItem(API_KEY_KEY, oldKey);
+    localStorage.removeItem(API_KEY_KEY);
+  }
+} catch (e) { /* ignore */ }
+function getApiKey() { return sessionStorage.getItem(API_KEY_KEY) || ''; }
 
 /* ================= ユーティリティ ================= */
 const $ = (id) => document.getElementById(id);
@@ -569,7 +583,7 @@ function openPractice(id, level) {
 function renderTabs() {
   $('tabs').innerHTML = LEVELS.map((l) =>
     '<button data-level="' + l.n + '"' + (l.n === current.level ? ' class="active"' : '') + (l.ready ? '' : ' disabled title="次の手順で実装予定"') + '>' +
-    'L' + l.n + ' ' + esc(l.name) + '</button>').join('');
+    '<span class="tn">L' + l.n + '</span><span class="tl">' + esc(l.name) + '</span></button>').join('');
 }
 $('tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-level]');
@@ -1076,12 +1090,13 @@ function renderSettings() {
 $('btnSaveKey').addEventListener('click', () => {
   const v = $('setKey').value.trim();
   if (!v) { $('keyStatus').textContent = 'キーを入力してください。'; return; }
-  localStorage.setItem(API_KEY_KEY, v);
+  sessionStorage.setItem(API_KEY_KEY, v);
   $('setKey').value = '';
   $('keyStatus').textContent = '保存しました。';
 });
 $('btnDeleteKey').addEventListener('click', () => {
   if (!confirm('保存されているAPIキーを削除しますか？')) return;
+  sessionStorage.removeItem(API_KEY_KEY);
   localStorage.removeItem(API_KEY_KEY);
   $('setKey').value = '';
   $('keyStatus').textContent = '削除しました。';
