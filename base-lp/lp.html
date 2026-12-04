@@ -45,7 +45,7 @@
 .lx-lp .cta__price small{font-size:13px; margin-left:4px;}
 .lx-lp .cta__sub{font-size:12px; color:var(--muted); margin-bottom:22px;}
 .lx-lp .btn{display:block; max-width:420px; margin:0 auto; padding:22px 20px; background:var(--ink); color:#FAFAFA !important;
-  font-family:var(--serif); font-size:16px; letter-spacing:.24em; border:1px solid var(--ink); transition:background .4s,color .4s;}
+  font-family:var(--serif); font-size:15px; letter-spacing:.14em; white-space:nowrap; border:1px solid var(--ink); transition:background .4s,color .4s;}
 .lx-lp .btn::after{content:"→"; margin-left:14px; color:var(--gold);}
 .lx-lp .btn:hover{background:transparent; color:var(--ink) !important;}
 .lx-lp .sec--dark .btn{background:var(--gold); border-color:var(--gold); color:#fff !important;}
@@ -154,6 +154,38 @@
 
 .lx-lp .foot{padding:40px 28px 56px; text-align:center;}
 
+/* ── Voices (rev) ── */
+.lx-lp .voice__cat{font-family:var(--serif); font-size:11px; letter-spacing:.3em; color:var(--gold); margin-bottom:10px;}
+.lx-lp .voice__name{font-family:var(--serif); font-size:16px; line-height:1.7; margin-bottom:14px;}
+.lx-lp .voice__name span{display:block; font-family:var(--sans); font-size:11px; color:var(--muted); letter-spacing:.1em;}
+.lx-lp .voice + .voice{margin-top:0;}
+.lx-lp .voice blockquote{margin:0 0 18px; font-size:14px; line-height:2;}
+.lx-lp .voice blockquote:last-child{margin-bottom:0;}
+.lx-lp .vlist{list-style:none; margin:0; padding:0;}
+.lx-lp .vlist li{font-family:var(--serif); font-size:14px; padding:14px 0; border-bottom:1px solid var(--line); line-height:1.8;}
+.lx-lp .vlist li:last-child{border-bottom:none;}
+.lx-lp .vlist li::before{content:"―"; color:var(--gold); margin-right:10px;}
+/* ── Expert (rev) ── */
+.lx-lp .expert__icon{width:72px; height:72px; margin:0 auto 18px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:12px; letter-spacing:.1em; color:var(--gold);}
+.lx-lp .expert__kana{display:block; font-size:11px; color:#BFC7BF; letter-spacing:.2em;}
+/* ── Story (rev) ── */
+.lx-lp .story h3{margin-top:48px; text-align:center;}
+.lx-lp .points{list-style:none; padding:0; margin:24px 0 0; border-top:1px solid var(--line);}
+.lx-lp .points li{padding:22px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:2;}
+.lx-lp .points b{display:block; font-family:var(--serif); font-weight:500; font-size:15px; color:var(--green); margin-bottom:4px;}
+/* ── Subscription terms ── */
+.lx-lp .terms{background:var(--paper); border:1px solid var(--line); padding:32px 24px; margin-bottom:28px;}
+.lx-lp .terms h3{font-size:16px; text-align:center; margin-bottom:20px;}
+.lx-lp .terms p{font-size:13px;}
+.lx-lp .fee{width:100%; border-collapse:collapse; font-size:13px; margin:8px 0 14px;}
+.lx-lp .fee th,.lx-lp .fee td{border-bottom:1px solid var(--line); padding:12px 6px; text-align:left; font-weight:400;}
+.lx-lp .fee td{text-align:right; font-family:var(--serif);}
+.lx-lp .perks{list-style:none; padding:0; margin:0; counter-reset:perk;}
+.lx-lp .perks li{counter-increment:perk; position:relative; padding:18px 0 18px 44px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.9;}
+.lx-lp .perks li:last-child{border-bottom:none;}
+.lx-lp .perks li::before{content:counter(perk); position:absolute; left:0; top:16px; width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; text-align:center; line-height:28px; font-family:var(--serif); color:var(--gold); font-size:14px;}
+.lx-lp .perks b{display:block; font-family:var(--serif); font-weight:500; font-size:15px; color:var(--ink);}
+
 /* ── PC ── */
 @media (min-width:768px){
   .lx-lp{font-size:16px;}
@@ -231,32 +263,32 @@
   <!-- ═════════ 4. お客様の声 ═════════ -->
   <section class="sec sec--cream">
     <span class="eyebrow">VOICES</span>
-    <h2>ご紹介で出会った方々の、<br>静かな実感。</h2>
+    <h2>食と身体を知る人たちに、<br>選ばれています。</h2>
     <div class="voices">
-      <!-- ★差し替え：実際のお客様の声（ご本人の掲載許諾を取得したもののみ） -->
       <article class="voice">
-        <div class="voice__head">
-          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
-          <div class="voice__who">会社経営 ／ 50代 男性<span>ご愛用歴 ○ヶ月</span></div>
-        </div>
-        <p>【ここに実際のお客様の声を記載】例：会食続きの朝、冷蔵庫から出してそのまま食べられる手軽さが何よりありがたい。果物を「ちゃんと食べている」という感覚が戻りました。</p>
+        <div class="voice__cat">PRO ATHLETES</div>
+        <div class="voice__name">プロボクサーの減量期に採用<span>比嘉大吾選手 ／ 藤田炎村選手</span></div>
+        <blockquote>過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を即座に補給できる必須ツールとして活用されています。</blockquote>
       </article>
       <article class="voice">
-        <div class="voice__head">
-          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
-          <div class="voice__who">プロアスリート ／ 30代 女性<span>ご愛用歴 ○ヶ月</span></div>
-        </div>
-        <p>【ここに実際のお客様の声を記載】例：原材料が果実だけというシンプルさが決め手。遠征先にも持っていきたい味です。</p>
+        <div class="voice__cat">FOOD PROFESSIONALS</div>
+        <div class="voice__name">町田成一 氏<span>うまいもん筆頭目利き人</span></div>
+        <blockquote>初夏の鹿児島で二日酔いと暑さに参っていた際、完全果実の鮮烈な美味しさに心身ともに蘇るのを実感しました。カラダ中に生気がみなぎる感覚を今も鮮明に覚えています。</blockquote>
+        <div class="voice__name">一流料理人による命名</div>
+        <blockquote>「これは飲むジュースではなく、『食べるフルーツジュース』である」</blockquote>
       </article>
       <article class="voice">
-        <div class="voice__head">
-          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
-          <div class="voice__who">医療従事者 ／ 40代 女性<span>ご愛用歴 ○ヶ月</span></div>
-        </div>
-        <p>【ここに実際のお客様の声を記載】例：成分表を見て納得してから始めました。家族の朝食にも取り入れています。</p>
+        <div class="voice__cat">REGULAR CUSTOMERS</div>
+        <div class="voice__name">継続してご購入いただいている方の声</div>
+        <ul class="vlist">
+          <li>「朝の目覚めがスッキリし、身体が軽くなった」</li>
+          <li>「睡眠の質が上がり、日中のパフォーマンスが安定した」</li>
+          <li>「長年悩んでいた便秘が解消され、お腹の調子が整った」</li>
+        </ul>
       </article>
     </div>
-    <p class="note" style="margin-top:20px;">※個人の感想であり、効果・効能を保証するものではありません。</p>
+    <p class="lead" style="margin-top:32px; font-size:13px;">食や栄養に関心が高い経営者、クリエイター、<br>療養中の方、お子様まで、<br>幅広いファンに選ばれています。</p>
+    <p class="note">※個人の感想であり、効果・効能を保証するものではありません。</p>
   </section>
 
   <!-- ═════════ 5. 栄養・メリット ═════════ -->
@@ -320,19 +352,17 @@
     <span class="eyebrow">EXPERTS</span>
     <h2>専門家の目で、<br>確かめていただきました。</h2>
     <div class="expert">
-      <!-- ★差し替え：医師の実名・所属・コメント（ご本人の書面許諾必須） -->
       <div class="expert__card">
-        <img src="https://placehold.co/200x200/5C6E60/D9D4C7?text=Doctor" alt="内科医のお写真">
-        <div class="expert__role">内科医</div>
-        <div class="expert__name">【医師名】 先生</div>
-        <p>【ここに実際の検証内容・コメントを記載】例：1ヶ月間、毎朝1袋を継続摂取した際の腸内環境の変化について、検証を行いました。</p>
-        <p class="note" style="color:#BFC7BF;">※検証の条件・人数・結果は実データに基づき記載してください。</p>
+        <div class="expert__icon">内科医</div>
+        <div class="expert__role">CLINICAL VERIFICATION</div>
+        <div class="expert__name">内科医による1ヶ月間の検証</div>
+        <p>内科医が1ヶ月間にわたり検証を実施。「完全果実」の継続摂取により、腸内環境の改善データが実証されています。</p>
       </div>
       <div class="expert__card">
-        <img src="https://placehold.co/200x200/5C6E60/D9D4C7?text=Expert" alt="食品栄養学の専門家のお写真">
+        <div class="expert__icon">栄養学</div>
         <div class="expert__role">食品栄養学 専門家</div>
-        <div class="expert__name">【専門家名】 氏</div>
-        <p>【ここに実際のコメントを記載】例：非加熱・加水なしという製法は、果実の栄養を損なわずに届けるという点で理にかなっています。</p>
+        <div class="expert__name">茅原 紘 先生<span class="expert__kana">ちはら ひろし</span></div>
+        <p>「美味しさと栄養価を極限まで両立させた逸品である」と高く評価いただいています。</p>
       </div>
     </div>
   </section>
@@ -378,10 +408,40 @@
       <div class="cta" style="margin-top:32px;">
         <div class="cta__label">― 初回限定 ―</div>
         <div class="cta__price">3,800<small>円（税込）</small></div>
-        <div class="cta__sub">ご継続の場合は月額 12,000円（税込）</div>
+        <div class="cta__sub">定期便のご案内は下記をご確認ください</div>
         <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
         <a class="btn" href="#">はじめてセットを申し込む</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 10-2. 定期便のご案内 ═════════ -->
+  <section class="sec sec--cream" id="subscription">
+    <span class="eyebrow">SUBSCRIPTION</span>
+    <h2>定期便のご案内</h2>
+    <div class="terms">
+      <h3>基本システムと契約期間</h3>
+      <p>定期便は品質維持と手作業生産のため「定員制」となっております。</p>
+      <p>契約期間は<strong>1年間（全12回お届け）</strong>の継続コースです。<br><span class="note">※途中解約は原則としてお受けしておりません。</span></p>
+    </div>
+    <div class="terms">
+      <h3>万一の途中解約時の解約精算金</h3>
+      <p>やむを得ない事情で途中解約される場合は、お届け月数に応じた解約精算金が発生します。</p>
+      <table class="fee">
+        <tr><th>毎月24個コース</th><td>480円 × お届け月数</td></tr>
+        <tr><th>毎月30個コース</th><td>600円 × お届け月数</td></tr>
+        <tr><th>毎月36個コース</th><td>720円 × お届け月数</td></tr>
+      </table>
+      <p class="note" style="margin:0;">例：36個コースを10ヶ月目まで受け取って途中解約する場合<br>720円 × 10ヶ月 ＝ 7,200円の精算</p>
+    </div>
+    <div class="terms" style="margin-bottom:0;">
+      <h3>定期便限定の4つの特典</h3>
+      <ol class="perks">
+        <li><b>シーズンメニュー自動割り振り</b>いちご入り、桃入り、柿入り、ブルーベリー入り等の限定品が入荷した際、追加料金なしで優先同梱いたします。</li>
+        <li><b>2年目以降の更新割引</b>1年間継続後の更新時は、初年度より割安な継続価格（24個 10,800円/月〜）でご利用いただけます。</li>
+        <li><b>追加購入の特別価格</b>「家庭用12個パック」を定期便会員限定の特別価格（5,400円）でいつでも追加注文いただけます。</li>
+        <li><b>全国一律 送料サービス</b>何点ご購入いただいても追加送料はかかりません。<span class="note">（※北海道・九州・沖縄の地域別送料を除く）</span></li>
+      </ol>
     </div>
   </section>
 
@@ -407,8 +467,8 @@
         <div class="ans"><p>特に決まりはございませんが、多くの方が朝食の一品として取り入れています。ご自身の生活リズムに合わせてお楽しみください。</p></div>
       </details>
       <details>
-        <summary>定期便の休止・解約はできますか？</summary>
-        <div class="ans"><p>【★差し替え：実際の定期便ルールを記載】例：次回お届け予定日の○日前までにご連絡いただければ、休止・解約が可能です。</p></div>
+        <summary>定期便の途中解約はできますか？</summary>
+        <div class="ans"><p>定期便は1年間（全12回お届け）の継続コースのため、途中解約は原則としてお受けしておりません。やむを得ない事情で途中解約される場合は、コースに応じた解約精算金（24個コース480円／30個コース600円／36個コース720円 × お届け月数）が発生します。詳しくは上記「定期便のご案内」をご確認ください。</p></div>
       </details>
     </div>
   </section>
@@ -416,18 +476,25 @@
   <!-- ═════════ 12. 開発者ストーリー ═════════ -->
   <section class="sec story">
     <span class="eyebrow">OUR STORY</span>
-    <h2>大病を経て、<br>たどり着いた答え。</h2>
+    <h2>大病を経て、<br>果物に救われた。</h2>
     <div class="figure">
       <!-- ★差し替え：代表のポートレート -->
-      <img src="https://placehold.co/800x900/E4DCCB/8A7A5A?text=Founder" alt="代表 宮本健のポートレート">
+      <img src="https://placehold.co/800x900/E4DCCB/8A7A5A?text=Founder" alt="deltaフルーツ研究所 代表 宮本健のポートレート">
     </div>
-    <!-- ★差し替え：以下は構成の雛形です。宮本氏ご本人の実体験に基づき書き換えてください -->
-    <p>【発病前】仕事に明け暮れ、食事は二の次だった日々。</p>
-    <p>【転機】突然の大病と、長い療養生活。身体が本当に求めているものは何かを、初めて真剣に考えた時間。</p>
-    <p>【気づき】回復の過程で出会った「生のまま食べる」という食文化。加工の少ない食べ物を、素材のまま口にすることの豊かさ。</p>
-    <p class="quote">「身体は、<br>食べたものでできている。」</p>
-    <p>【想い】忙しい人ほど、本物の果実から遠ざかってしまう。だからこそ、包丁も水も使わず、生の果実をそのまま届けたい。それが完全果実の原点です。</p>
-    <div class="sign">完全果実 代表<b>宮本 健</b></div>
+    <p>2012年。deltaフルーツ研究所の宮本健は、生死をさまよう大病――急性血液がんを患いました。</p>
+    <p>闘病の中で食の大切さを痛感していたとき、親しい動物研究学者から、ひとつの事実を知らされます。</p>
+    <p class="quote">「葉・実・根を生食する<br>野生の日本猿には、<br>病気がない。」</p>
+    <p>自ら野菜や果物の生食を実践したところ、特に果物を食べたとき、身体が劇的に喜ぶのを実感。宮本は健康を取り戻しました。</p>
+    <p>「自分を救ってくれた果物で、病気療養中の方からアスリートのコンディション向上まで、世の中のお役に立ちたい」――その強い想いが、完全果実の原点です。</p>
+
+    <h3>妥協なき製法と、素材へのこだわり</h3>
+    <ul class="points">
+      <li><b>ミキサー不使用・非加熱製法</b>ミキサーの摩擦熱による食物繊維の破壊や酵素の失活を防ぐため、スロージューサーと手作業ですり潰し、絶妙な「粒感（食物繊維）」を残しています。</li>
+      <li><b>皮と種まで丸ごと</b>栄養が最も集中する長野県産サンふじの皮や種付近まで、丸ごと使用しています。</li>
+      <li><b>国産85%・生産者直送</b>生産者の努力が報われるよう、無選別果実を買い取り。バナナは在日エクアドル大使館の協力により、高品質なエクアドル産有機バナナを採用しています。</li>
+      <li><b>加水ゼロ・砂糖ゼロ・保存料ゼロ</b>果実以外のものを加えないことを、徹頭徹尾貫いています。</li>
+    </ul>
+    <div class="sign">deltaフルーツ研究所 代表<b>宮本 健</b></div>
   </section>
 
   <!-- ═════════ Final CTA ═════════ -->
