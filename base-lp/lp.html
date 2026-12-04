@@ -1,0 +1,451 @@
+<!--
+  完全果実 LP（BASE貼り付け用・単一HTML）
+  ─────────────────────────────────────────
+  ・このブロックを丸ごと BASE の「HTML編集 / フリースペース」へ貼り付けてください。
+  ・CSSはすべて .lx-lp 配下に限定しているため、BASEテーマのデザインを壊しません。
+  ・JavaScript 不使用（Q&Aは <details> で開閉）。BASEでスクリプトが除去されても動作します。
+  ・差し替え箇所は「★差し替え」で検索してください（画像URL／購入URL／実在の声・医師コメント）。
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+.lx-lp{
+  --bg:#FAFAFA; --ink:#2B2B2B; --muted:#6B6B6B; --gold:#C5A059; --green:#4A5D4E;
+  --line:#E6E1D8; --paper:#FFFFFF; --cream:#F4F0E8;
+  --serif:'Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:300;
+  font-size:15px; line-height:2; letter-spacing:.06em;
+  max-width:760px; margin:0 auto; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.lx-lp *,.lx-lp *::before,.lx-lp *::after{box-sizing:border-box;}
+.lx-lp img{display:block; width:100%; height:auto;}
+.lx-lp p{margin:0 0 1.2em;}
+.lx-lp a{color:inherit; text-decoration:none;}
+
+/* ── Section scaffold ── */
+.lx-lp .sec{padding:88px 28px;}
+.lx-lp .sec--cream{background:var(--cream);}
+.lx-lp .sec--dark{background:var(--green); color:#F4F0E8;}
+.lx-lp .eyebrow{display:block; font-family:var(--serif); font-size:11px; letter-spacing:.4em; color:var(--gold); text-align:center; margin-bottom:18px;}
+.lx-lp .eyebrow::after{content:""; display:block; width:28px; height:1px; background:var(--gold); margin:16px auto 0;}
+.lx-lp h2{font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.75; letter-spacing:.06em; text-align:center; margin:0 0 40px;}
+.lx-lp h3{font-family:var(--serif); font-weight:500; font-size:18px; line-height:1.7; letter-spacing:.08em; margin:0 0 14px;}
+.lx-lp .lead{text-align:center; color:var(--muted);}
+.lx-lp .sec--dark .lead{color:#D9D4C7;}
+.lx-lp .gold{color:var(--gold);}
+.lx-lp .note{font-size:11px; color:var(--muted); line-height:1.8; letter-spacing:.03em;}
+.lx-lp .figure{margin:36px -28px;}
+
+/* ── CTA ── */
+.lx-lp .cta{text-align:center; margin-top:44px;}
+.lx-lp .cta__label{font-family:var(--serif); font-size:13px; letter-spacing:.2em; color:var(--gold); margin-bottom:8px;}
+.lx-lp .cta__price{font-family:var(--serif); font-size:30px; letter-spacing:.06em; margin-bottom:4px;}
+.lx-lp .cta__price small{font-size:13px; margin-left:4px;}
+.lx-lp .cta__sub{font-size:12px; color:var(--muted); margin-bottom:22px;}
+.lx-lp .btn{display:block; max-width:420px; margin:0 auto; padding:22px 20px; background:var(--ink); color:#FAFAFA !important;
+  font-family:var(--serif); font-size:16px; letter-spacing:.24em; border:1px solid var(--ink); transition:background .4s,color .4s;}
+.lx-lp .btn::after{content:"→"; margin-left:14px; color:var(--gold);}
+.lx-lp .btn:hover{background:transparent; color:var(--ink) !important;}
+.lx-lp .sec--dark .btn{background:var(--gold); border-color:var(--gold); color:#fff !important;}
+
+/* ── 1. FV ── */
+.lx-lp .fv{position:relative; text-align:center; padding:0 0 72px; background:var(--bg);}
+.lx-lp .fv__brand{font-family:var(--serif); font-size:12px; letter-spacing:.6em; padding:26px 0; color:var(--ink);}
+.lx-lp .fv__img{position:relative;}
+.lx-lp .fv__copy{padding:48px 28px 0;}
+.lx-lp .fv__pre{font-family:var(--serif); font-size:14px; letter-spacing:.4em; color:var(--gold); margin-bottom:18px;}
+.lx-lp .fv__title{font-family:var(--serif); font-weight:500; font-size:25px; line-height:1.85; letter-spacing:.1em; margin:0 0 28px;}
+.lx-lp .badges{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:0 0 8px;}
+.lx-lp .badge{border:1px solid var(--gold); color:var(--ink); font-family:var(--serif); font-size:12px; letter-spacing:.14em; padding:10px 16px; line-height:1.5;}
+.lx-lp .badge b{display:block; color:var(--gold); font-weight:500; font-size:10px; letter-spacing:.3em;}
+
+/* ── 2. Problem ── */
+.lx-lp .pains{list-style:none; margin:0 0 36px; padding:0; border-top:1px solid var(--line);}
+.lx-lp .pains li{padding:20px 4px 20px 36px; border-bottom:1px solid var(--line); position:relative; font-size:14px; line-height:1.9;}
+.lx-lp .pains li::before{content:""; position:absolute; left:6px; top:31px; width:14px; height:1px; background:var(--gold);}
+.lx-lp .callout{background:var(--paper); border-left:2px solid var(--gold); padding:28px 26px; font-size:14px;}
+.lx-lp .callout p:last-child{margin:0;}
+
+/* ── 3. Solution ── */
+.lx-lp .pillars{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px;}
+.lx-lp .pillar{background:var(--paper); padding:30px 14px; text-align:center;}
+.lx-lp .pillar__k{font-family:var(--serif); font-size:20px; letter-spacing:.14em; color:var(--green); line-height:1.5;}
+.lx-lp .pillar__s{font-size:11px; color:var(--muted); letter-spacing:.1em; line-height:1.7; margin-top:6px;}
+
+/* ── 4. Voices ── */
+.lx-lp .voices{display:grid; gap:24px;}
+.lx-lp .voice{background:var(--paper); padding:36px 28px; position:relative; border:1px solid var(--line);}
+.lx-lp .voice::before{content:"“"; position:absolute; top:6px; left:18px; font-family:var(--serif); font-size:56px; color:var(--gold); line-height:1;}
+.lx-lp .voice__head{display:flex; align-items:center; gap:16px; margin-bottom:18px;}
+.lx-lp .voice__head img{width:56px; height:56px; border-radius:50%; object-fit:cover; flex-shrink:0;}
+.lx-lp .voice__who{font-family:var(--serif); font-size:13px; line-height:1.6;}
+.lx-lp .voice__who span{display:block; font-size:11px; color:var(--muted); font-family:var(--sans);}
+.lx-lp .voice p{font-size:14px; margin:0;}
+
+/* ── 5. Nutrition ── */
+.lx-lp .spec{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:36px;}
+.lx-lp .spec div{background:var(--paper); padding:28px 10px; text-align:center;}
+.lx-lp .spec dt{font-size:11px; color:var(--muted); letter-spacing:.2em; margin-bottom:6px;}
+.lx-lp .spec dd{margin:0; font-family:var(--serif); font-size:28px; letter-spacing:.04em; line-height:1.3;}
+.lx-lp .spec dd small{font-size:13px; margin-left:2px;}
+.lx-lp .merits{display:grid; gap:20px;}
+.lx-lp .merit{display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:start;}
+.lx-lp .merit__n{font-family:var(--serif); font-size:26px; color:var(--gold); line-height:1.2;}
+.lx-lp .merit h3{font-size:16px; margin-bottom:6px;}
+.lx-lp .merit p{font-size:13px; margin:0; color:var(--muted);}
+
+/* ── 6. Craft ── */
+.lx-lp .craft{display:grid; gap:44px;}
+.lx-lp .craft__item img{margin-bottom:20px;}
+.lx-lp .craft__tag{font-family:var(--serif); font-size:11px; letter-spacing:.3em; color:var(--gold);}
+.lx-lp .craft__item p{font-size:14px;}
+
+/* ── 7. Expert ── */
+.lx-lp .expert{display:grid; gap:28px;}
+.lx-lp .expert__card{background:rgba(255,255,255,.06); border:1px solid rgba(197,160,89,.5); padding:32px 26px;}
+.lx-lp .expert__card img{width:96px; height:96px; border-radius:50%; object-fit:cover; margin:0 auto 18px;}
+.lx-lp .expert__role{text-align:center; font-size:11px; letter-spacing:.2em; color:var(--gold);}
+.lx-lp .expert__name{text-align:center; font-family:var(--serif); font-size:17px; margin-bottom:18px;}
+.lx-lp .expert__card p{font-size:14px; color:#E9E4D8;}
+
+/* ── 8. Compare ── */
+.lx-lp .cmp{width:100%; border-collapse:collapse; font-size:12px; line-height:1.6; background:var(--paper);}
+.lx-lp .cmp th,.lx-lp .cmp td{border:1px solid var(--line); padding:14px 6px; text-align:center; vertical-align:middle;}
+.lx-lp .cmp thead th{font-family:var(--serif); font-weight:500; font-size:12px; background:var(--cream);}
+.lx-lp .cmp thead th.is-us{background:var(--green); color:#fff;}
+.lx-lp .cmp tbody th{font-weight:400; color:var(--muted); width:24%; font-size:11px;}
+.lx-lp .cmp td.is-us{background:#F7F3EA; font-weight:500;}
+.lx-lp .cmp .mk{display:block; font-family:var(--serif); font-size:18px; line-height:1.2; margin-bottom:2px;}
+.lx-lp .cmp td.is-us .mk{color:var(--gold);}
+
+/* ── 9. Flow ── */
+.lx-lp .flow{list-style:none; padding:0; margin:0; counter-reset:flow;}
+.lx-lp .flow li{counter-increment:flow; display:grid; grid-template-columns:64px 1fr; gap:18px; padding:26px 0; border-bottom:1px solid var(--line);}
+.lx-lp .flow li:first-child{border-top:1px solid var(--line);}
+.lx-lp .flow li::before{content:"0" counter(flow); font-family:var(--serif); font-size:28px; color:var(--gold); line-height:1.2;}
+.lx-lp .flow h3{font-size:16px; margin-bottom:4px;}
+.lx-lp .flow p{font-size:13px; color:var(--muted); margin:0;}
+
+/* ── 10. Scarcity ── */
+.lx-lp .limit{border:1px solid var(--gold); padding:44px 26px; text-align:center; background:var(--paper); position:relative;}
+.lx-lp .limit::before,.lx-lp .limit::after{content:""; position:absolute; inset:6px; border:1px solid var(--line); pointer-events:none;}
+.lx-lp .limit::after{display:none;}
+.lx-lp .limit p{font-size:14px;}
+
+/* ── 11. FAQ ── */
+.lx-lp .faq{border-top:1px solid var(--line);}
+.lx-lp .faq details{border-bottom:1px solid var(--line);}
+.lx-lp .faq summary{list-style:none; cursor:pointer; padding:24px 40px 24px 36px; position:relative; font-family:var(--serif); font-size:15px; line-height:1.8;}
+.lx-lp .faq summary::-webkit-details-marker{display:none;}
+.lx-lp .faq summary::before{content:"Q"; position:absolute; left:4px; top:22px; color:var(--gold); font-size:17px;}
+.lx-lp .faq summary::after{content:"+"; position:absolute; right:8px; top:20px; font-size:20px; color:var(--gold); transition:transform .3s;}
+.lx-lp .faq details[open] summary::after{transform:rotate(45deg);}
+.lx-lp .faq .ans{padding:0 8px 26px 36px; font-size:14px; color:var(--muted); position:relative;}
+.lx-lp .faq .ans::before{content:"A"; position:absolute; left:4px; top:0; font-family:var(--serif); color:var(--green); font-size:17px;}
+.lx-lp .faq .ans p:last-child{margin:0;}
+
+/* ── 12. Story ── */
+.lx-lp .story p{font-size:14px; line-height:2.2;}
+.lx-lp .story .quote{font-family:var(--serif); font-size:19px; line-height:2; text-align:center; margin:44px 0; letter-spacing:.12em;}
+.lx-lp .sign{text-align:right; font-family:var(--serif); font-size:13px; margin-top:32px;}
+.lx-lp .sign b{display:block; font-size:20px; font-weight:500; letter-spacing:.3em;}
+
+.lx-lp .foot{padding:40px 28px 56px; text-align:center;}
+
+/* ── PC ── */
+@media (min-width:768px){
+  .lx-lp{font-size:16px;}
+  .lx-lp .sec{padding:120px 64px;}
+  .lx-lp .figure{margin:44px -64px;}
+  .lx-lp h2{font-size:28px;}
+  .lx-lp .fv__title{font-size:32px;}
+  .lx-lp .pillars{grid-template-columns:repeat(4,1fr);}
+  .lx-lp .spec{grid-template-columns:repeat(4,1fr);}
+  .lx-lp .cmp{font-size:13px;}
+  .lx-lp .cmp th,.lx-lp .cmp td{padding:18px 10px;}
+}
+</style>
+
+<div class="lx-lp">
+
+  <!-- ═════════ 1. FV ═════════ -->
+  <section class="fv">
+    <div class="fv__brand">完 全 果 実</div>
+    <div class="fv__img">
+      <!-- ★差し替え：メインビジュアル（縦長推奨 800×1000） -->
+      <img src="https://placehold.co/800x1000/EDE8DE/8A7A5A?text=Main+Visual" alt="朝の光の中、白い器に盛られた完全果実と丸ごとの林檎・柑橘">
+    </div>
+    <div class="fv__copy">
+      <p class="fv__pre">本物を知る人へ。</p>
+      <h1 class="fv__title">包丁も、水も使わない。<br>100%生の果実で<br>整える、朝の習慣。</h1>
+      <div class="badges">
+        <div class="badge"><b>VERIFIED</b>内科医による検証</div>
+        <div class="badge"><b>LIMITED</b>毎月 完全定員制</div>
+      </div>
+      <div class="cta">
+        <div class="cta__label">― 初回限定 ―</div>
+        <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
+        <div class="cta__sub">まずはご自身の舌と身体でお確かめください</div>
+        <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
+        <a class="btn" href="#">はじめてセットを申し込む</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 2. 悩み・問題提起 ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">PROBLEM</span>
+    <h2>満たされた毎日に、<br>足りていないもの。</h2>
+    <ul class="pains">
+      <li>会食や移動が続き、新鮮な果物を口にする機会が少ない</li>
+      <li>果物を買っても、剥く・切る・片付ける時間が取れない</li>
+      <li>身体のためにジュースを選んでいるが、中身までは確かめていない</li>
+      <li>サプリメントだけに頼ることに、どこか違和感がある</li>
+    </ul>
+    <div class="callout">
+      <p><strong class="gold">見落とされがちな「加熱」という工程。</strong></p>
+      <p>市販の多くの果汁飲料は、保存性を高めるために加熱殺菌や濃縮・還元の工程を経ています。熱に弱いビタミンや酵素は、その過程で失われやすいと言われています。</p>
+      <p>「身体のため」の一杯が、果実本来の力をどれだけ残しているか。それを問い直すことから、私たちは始めました。</p>
+    </div>
+  </section>
+
+  <!-- ═════════ 3. 解決策 ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">SOLUTION</span>
+    <h2>「飲む」のではなく、<br>生の果実を「食べる」。</h2>
+    <p class="lead">搾った果実を加熱せず、そのまま急速冷凍。<br>解凍すれば、搾りたての粒感と香りが<br>スプーンの上によみがえります。</p>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar__k">非加熱</div><div class="pillar__s">熱を一切<br>加えない</div></div>
+      <div class="pillar"><div class="pillar__k">加水ゼロ</div><div class="pillar__s">水で<br>薄めない</div></div>
+      <div class="pillar"><div class="pillar__k">砂糖ゼロ</div><div class="pillar__s">果実本来の<br>甘みだけ</div></div>
+      <div class="pillar"><div class="pillar__k">無添加</div><div class="pillar__s">保存料・香料<br>不使用</div></div>
+    </div>
+    <div class="figure">
+      <!-- ★差し替え：スプーンですくった粒感のわかる寄り写真 -->
+      <img src="https://placehold.co/800x560/E4DCCB/8A7A5A?text=Texture" alt="スプーンですくった完全果実。果肉の粒が見える寄りの写真">
+    </div>
+  </section>
+
+  <!-- ═════════ 4. お客様の声 ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">VOICES</span>
+    <h2>ご紹介で出会った方々の、<br>静かな実感。</h2>
+    <div class="voices">
+      <!-- ★差し替え：実際のお客様の声（ご本人の掲載許諾を取得したもののみ） -->
+      <article class="voice">
+        <div class="voice__head">
+          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
+          <div class="voice__who">会社経営 ／ 50代 男性<span>ご愛用歴 ○ヶ月</span></div>
+        </div>
+        <p>【ここに実際のお客様の声を記載】例：会食続きの朝、冷蔵庫から出してそのまま食べられる手軽さが何よりありがたい。果物を「ちゃんと食べている」という感覚が戻りました。</p>
+      </article>
+      <article class="voice">
+        <div class="voice__head">
+          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
+          <div class="voice__who">プロアスリート ／ 30代 女性<span>ご愛用歴 ○ヶ月</span></div>
+        </div>
+        <p>【ここに実際のお客様の声を記載】例：原材料が果実だけというシンプルさが決め手。遠征先にも持っていきたい味です。</p>
+      </article>
+      <article class="voice">
+        <div class="voice__head">
+          <img src="https://placehold.co/120x120/D8CFBD/8A7A5A?text=Photo" alt="お客様のお写真">
+          <div class="voice__who">医療従事者 ／ 40代 女性<span>ご愛用歴 ○ヶ月</span></div>
+        </div>
+        <p>【ここに実際のお客様の声を記載】例：成分表を見て納得してから始めました。家族の朝食にも取り入れています。</p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:20px;">※個人の感想であり、効果・効能を保証するものではありません。</p>
+  </section>
+
+  <!-- ═════════ 5. 栄養・メリット ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">NUTRITION</span>
+    <h2>数字が語る、<br>果実そのものの軽やかさ。</h2>
+    <dl class="spec">
+      <div><dt>内容量</dt><dd>180<small>g</small></dd></div>
+      <div><dt>エネルギー</dt><dd>106.2<small>kcal</small></dd></div>
+      <div><dt>脂質</dt><dd>0.2<small>g</small></dd></div>
+      <div><dt>食塩相当量</dt><dd>0<small>g</small></dd></div>
+    </dl>
+    <div class="merits">
+      <div class="merit">
+        <div class="merit__n">01</div>
+        <div><h3>熱を加えないから、生のまま</h3><p>非加熱製法のため、熱に弱いビタミンや酵素が損なわれにくいのが特長です。</p></div>
+      </div>
+      <div class="merit">
+        <div class="merit__n">02</div>
+        <div><h3>食物繊維ごと、果実を丸ごと</h3><p>皮や果肉の繊維を残しているので、液体のジュースに比べてゆっくりと召し上がれます。食物繊維は糖の吸収をおだやかにすると言われています。</p></div>
+      </div>
+      <div class="merit">
+        <div class="merit__n">03</div>
+        <div><h3>1食分ずつの個包装</h3><p>180gの個包装で、毎朝の量に迷いません。必要な分だけ解凍してお召し上がりいただけます。</p></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:28px;">※栄養成分値は1袋（180g）あたりの推定値です。本品は食品であり、医薬品ではありません。</p>
+  </section>
+
+  <!-- ═════════ 6. 職人のこだわり ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">CRAFTSMANSHIP</span>
+    <h2>産地を選び、<br>ひとつずつ、手で仕込む。</h2>
+    <div class="craft">
+      <div class="craft__item">
+        <!-- ★差し替え：林檎の産地・畑の写真 -->
+        <img src="https://placehold.co/800x520/E4DCCB/8A7A5A?text=Apple" alt="長野県の林檎畑で実るサンふじ">
+        <span class="craft__tag">NAGANO ／ APPLE</span>
+        <h3>長野県産サンふじを、皮も種も丸ごと</h3>
+        <p>寒暖差が育む蜜入りのサンふじを、皮と種まで丸ごと使用。果実が持つ恵みを余すことなく閉じ込めます。</p>
+      </div>
+      <div class="craft__item">
+        <!-- ★差し替え：柑橘の写真 -->
+        <img src="https://placehold.co/800x520/E9DFC6/8A7A5A?text=Citrus" alt="愛媛のみかんと瀬戸内のレモン">
+        <span class="craft__tag">EHIME ／ SETOUCHI</span>
+        <h3>愛媛みかんと、瀬戸内レモン</h3>
+        <p>陽光を浴びた愛媛のみかんのやさしい甘みに、瀬戸内レモンの澄んだ酸味を重ねて。後味まで凛とした味わいに仕上げました。</p>
+      </div>
+      <div class="craft__item">
+        <!-- ★差し替え：スロージューサー・仕込み風景 -->
+        <img src="https://placehold.co/800x520/DCD3C0/8A7A5A?text=Slow+Juicer" alt="スロージューサーで果実を搾る仕込みの様子">
+        <span class="craft__tag">SLOW JUICER</span>
+        <h3>低速で搾るから残る、この粒感</h3>
+        <p>高速回転による摩擦熱を避け、スロージューサーでゆっくりと搾汁。果肉の粒感と瑞々しい香りが、そのまま残ります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 7. 医師・専門家 ═════════ -->
+  <section class="sec sec--dark">
+    <span class="eyebrow">EXPERTS</span>
+    <h2>専門家の目で、<br>確かめていただきました。</h2>
+    <div class="expert">
+      <!-- ★差し替え：医師の実名・所属・コメント（ご本人の書面許諾必須） -->
+      <div class="expert__card">
+        <img src="https://placehold.co/200x200/5C6E60/D9D4C7?text=Doctor" alt="内科医のお写真">
+        <div class="expert__role">内科医</div>
+        <div class="expert__name">【医師名】 先生</div>
+        <p>【ここに実際の検証内容・コメントを記載】例：1ヶ月間、毎朝1袋を継続摂取した際の腸内環境の変化について、検証を行いました。</p>
+        <p class="note" style="color:#BFC7BF;">※検証の条件・人数・結果は実データに基づき記載してください。</p>
+      </div>
+      <div class="expert__card">
+        <img src="https://placehold.co/200x200/5C6E60/D9D4C7?text=Expert" alt="食品栄養学の専門家のお写真">
+        <div class="expert__role">食品栄養学 専門家</div>
+        <div class="expert__name">【専門家名】 氏</div>
+        <p>【ここに実際のコメントを記載】例：非加熱・加水なしという製法は、果実の栄養を損なわずに届けるという点で理にかなっています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 8. 比較表 ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">COMPARISON</span>
+    <h2>手軽さと、<br>本物であること。<br>その両立を。</h2>
+    <table class="cmp">
+      <thead>
+        <tr><th></th><th>生の果物</th><th>加熱・<br>濃縮還元<br>ジュース</th><th class="is-us">完全果実</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>加熱処理</th><td><span class="mk">◎</span>なし</td><td><span class="mk">△</span>あり</td><td class="is-us"><span class="mk">◎</span>なし</td></tr>
+        <tr><th>食物繊維</th><td><span class="mk">◎</span>そのまま</td><td><span class="mk">△</span>除かれがち</td><td class="is-us"><span class="mk">◎</span>果肉ごと</td></tr>
+        <tr><th>加水・加糖</th><td><span class="mk">◎</span>なし</td><td><span class="mk">△</span>製品による</td><td class="is-us"><span class="mk">◎</span>ゼロ</td></tr>
+        <tr><th>手間</th><td><span class="mk">△</span>剥く・切る</td><td><span class="mk">◎</span>注ぐだけ</td><td class="is-us"><span class="mk">◎</span>解凍のみ</td></tr>
+        <tr><th>保存性</th><td><span class="mk">△</span>数日</td><td><span class="mk">○</span>長期</td><td class="is-us"><span class="mk">◎</span>冷凍で長期</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:14px;">※一般的な製品特性に基づく比較です。</p>
+  </section>
+
+  <!-- ═════════ 9. お届けの流れ ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">DELIVERY</span>
+    <h2>ご自宅に届いてから、<br>召し上がるまで。</h2>
+    <ol class="flow">
+      <li><div><h3>冷凍クール便でお届け</h3><p>仕込み後すぐに急速冷凍し、鮮度を保ったまま冷凍クール便でお届けします。</p></div></li>
+      <li><div><h3>冷凍庫で保管</h3><p>届いたらそのまま冷凍庫へ。個包装なので場所を取りません。</p></div></li>
+      <li><div><h3>前夜に冷蔵庫へ移す</h3><p>召し上がる前夜に1袋を冷蔵庫へ。朝にはちょうどよい状態に解凍されます。</p></div></li>
+      <li><div><h3>器に移して、そのまま</h3><p>包丁も水も不要。お好みの器に移し、スプーンでお召し上がりください。</p></div></li>
+    </ol>
+  </section>
+
+  <!-- ═════════ 10. 定員制 ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">LIMITED</span>
+    <div class="limit">
+      <h2 style="margin-bottom:24px;">毎月、定員制で<br>お届けしています。</h2>
+      <p>完全果実は、果実の選別から搾汁・充填まで、すべてを手作業で行っています。品質を守れる量だけをお作りするため、毎月のお届けは定員制とさせていただいております。</p>
+      <p>まずは「はじめてセット」で、その味わいをお確かめください。</p>
+      <div class="cta" style="margin-top:32px;">
+        <div class="cta__label">― 初回限定 ―</div>
+        <div class="cta__price">3,800<small>円（税込）</small></div>
+        <div class="cta__sub">ご継続の場合は月額 12,000円（税込）</div>
+        <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
+        <a class="btn" href="#">はじめてセットを申し込む</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 11. Q&A ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">Q &amp; A</span>
+    <h2>よくあるご質問</h2>
+    <div class="faq">
+      <details>
+        <summary>果物の糖分が気になります。</summary>
+        <div class="ans"><p>完全果実は砂糖を一切加えておらず、甘みは果実由来のものだけです。また果肉・皮由来の食物繊維を残しているため、液体のジュースに比べ、ゆっくりと召し上がっていただけます。1袋（180g）あたり106.2kcalです。糖分の摂取に制限がある方は、かかりつけ医にご相談ください。</p></div>
+      </details>
+      <details>
+        <summary>賞味期限はどのくらいですか？</summary>
+        <div class="ans"><p>冷凍（-18℃以下）保存で製造日より18ヶ月です。解凍後は冷蔵で保存し、当日中にお召し上がりください。</p></div>
+      </details>
+      <details>
+        <summary>どうやって解凍すればよいですか？</summary>
+        <div class="ans"><p>召し上がる前夜に冷蔵庫へ移していただくのがおすすめです。お急ぎの場合は、袋のまま流水に10〜15分ほど浸してください。電子レンジでの加熱解凍はお控えください。</p></div>
+      </details>
+      <details>
+        <summary>いつ食べるのがおすすめですか？</summary>
+        <div class="ans"><p>特に決まりはございませんが、多くの方が朝食の一品として取り入れています。ご自身の生活リズムに合わせてお楽しみください。</p></div>
+      </details>
+      <details>
+        <summary>定期便の休止・解約はできますか？</summary>
+        <div class="ans"><p>【★差し替え：実際の定期便ルールを記載】例：次回お届け予定日の○日前までにご連絡いただければ、休止・解約が可能です。</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═════════ 12. 開発者ストーリー ═════════ -->
+  <section class="sec story">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>大病を経て、<br>たどり着いた答え。</h2>
+    <div class="figure">
+      <!-- ★差し替え：代表のポートレート -->
+      <img src="https://placehold.co/800x900/E4DCCB/8A7A5A?text=Founder" alt="代表 宮本健のポートレート">
+    </div>
+    <!-- ★差し替え：以下は構成の雛形です。宮本氏ご本人の実体験に基づき書き換えてください -->
+    <p>【発病前】仕事に明け暮れ、食事は二の次だった日々。</p>
+    <p>【転機】突然の大病と、長い療養生活。身体が本当に求めているものは何かを、初めて真剣に考えた時間。</p>
+    <p>【気づき】回復の過程で出会った「生のまま食べる」という食文化。加工の少ない食べ物を、素材のまま口にすることの豊かさ。</p>
+    <p class="quote">「身体は、<br>食べたものでできている。」</p>
+    <p>【想い】忙しい人ほど、本物の果実から遠ざかってしまう。だからこそ、包丁も水も使わず、生の果実をそのまま届けたい。それが完全果実の原点です。</p>
+    <div class="sign">完全果実 代表<b>宮本 健</b></div>
+  </section>
+
+  <!-- ═════════ Final CTA ═════════ -->
+  <section class="sec sec--dark">
+    <span class="eyebrow">BEGIN</span>
+    <h2>本物を知る方の、<br>新しい朝の習慣に。</h2>
+    <div class="cta" style="margin-top:0;">
+      <div class="cta__label">― 初回限定 ―</div>
+      <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
+      <div class="cta__sub" style="color:#D9D4C7;">毎月定員制・なくなり次第、次月のご案内となります</div>
+      <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
+      <a class="btn" href="#">はじめてセットを申し込む</a>
+    </div>
+  </section>
+
+  <div class="foot note">
+    ※本品は食品であり、疾病の診断・治療・予防を目的としたものではありません。<br>
+    ※お客様の声・専門家のコメントは個人の見解であり、効果を保証するものではありません。
+  </div>
+
+</div>
