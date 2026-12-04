@@ -86,7 +86,7 @@
     <section id="stock" class="py-16 md:py-24 border-b border-line">
       <div class="max-w-[960px] mx-auto px-4">
         <h2 class="sec-title text-3xl md:text-4xl">Our Cars</h2>
-        <p class="mt-1 text-xs tracking-[.2em] text-ink-3">取扱車両の一例</p>
+        <p class="mt-1 text-xs tracking-[.2em] text-ink-3">販売車両</p>
 
         <!-- 写真ギャラリー：写真の追加・差し替えはサムネイルの <li> を編集 -->
         <article class="mt-10 bg-white border border-line p-3 md:p-4" data-gallery>
@@ -102,6 +102,24 @@
             <li><button type="button" class="thumb" aria-pressed="false" data-src="img/interior-rear.jpg" data-alt="後席とリアモニター" data-pos="50% 45%"><img src="img/interior-rear.jpg" alt="後席とリアモニター" loading="lazy" class="w-full aspect-square object-cover object-[50%_45%]"></button></li>
             <li><button type="button" class="thumb" aria-pressed="false" data-src="img/interior-rear-2.jpg" data-alt="後席（右側）" data-pos="50% 50%"><img src="img/interior-rear-2.jpg" alt="後席（右側）" loading="lazy" class="w-full aspect-square object-cover"></button></li>
           </ul>
+
+          <!-- 販売車両情報：価格・諸元はここを編集 -->
+          <div class="mt-4 md:mt-6 px-3 md:px-4 pb-3 md:pb-4 grid md:grid-cols-[1fr_300px] gap-6 md:gap-10 items-end">
+            <div>
+              <p class="text-xs tracking-[.2em] text-ink-3">TOYOTA</p>
+              <h3 class="mt-1 text-xl md:text-2xl font-bold text-ink leading-snug">トヨタ ランドクルーザー</h3>
+              <dl class="mt-4 grid grid-cols-[6.5em_1fr] text-sm border-t border-line">
+                <dt class="py-2.5 border-b border-line text-ink-3">製造年月</dt><dd class="py-2.5 border-b border-line text-ink-2">2024年12月</dd>
+                <dt class="py-2.5 border-b border-line text-ink-3">走行距離</dt><dd class="py-2.5 border-b border-line text-ink-2">約1,800km</dd>
+              </dl>
+            </div>
+            <div>
+              <p class="text-xs tracking-[.2em] text-ink-3">価格</p>
+              <p class="mt-1 text-ink"><span class="font-bold text-[40px] leading-none text-delta">1,200</span><span class="ml-1 text-lg font-bold">万円</span></p>
+              <a href="mailto:customer@delta-inc.jp?subject=%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%B6%E3%83%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" class="cta w-full mt-4 py-4 text-sm sm:text-base whitespace-nowrap">この車両について問い合わせる</a>
+              <a href="tel:0363270805" class="mt-2 w-full inline-flex items-center justify-center border border-ink-2 text-ink-2 font-bold tracking-[.08em] py-3 hover:bg-paper transition-colors">☎ 03-6327-0805</a>
+            </div>
+          </div>
         </article>
 
       </div>
