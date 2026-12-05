@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完全果実 BASE作成手順書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 落ち着いた作業マニュアル。初心者が迷わない、ひとつずつ進める語り口。
+IDEA: 職人の仕込み帳。上から順に一枚ずつ手を動かす工程表。
+PICTURE: 完成ページの「パーツの積み重ね」を示す縦の工程図と、実際の画像見本。
+COLOUR and TYPE: 完全果実のオフホワイト・深緑・マットゴールド。見出しは Shippori Mincho、本文は Noto Sans JP。
+LAYOUT: 1カラムの手順。パーツ表は番号つきカードで縦に並べ、コピー欄を大きく。
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAFA,#171a18);--paper:light-dark(#FFFFFF,#202422);--ink:light-dark(#2B2B2B,#ECE9E2);
+  --muted:light-dark(#66625b,#a9a59c);--line:light-dark(#E6E1D8,#343935);--green:light-dark(#4A5D4E,#8fb096);
+  --gold:light-dark(#A9853F,#d4b071);--warn:light-dark(#fbf3e4,#2c271c);--warnline:light-dark(#C5A059,#8c7444);
+  --code:light-dark(#F4F0E8,#262a27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans JP','Hiragino Sans',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-weight:600;line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:clamp(22px,3.6vw,28px);margin-bottom:14px}h3{font-size:18px}
+a{color:var(--green)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0;border-bottom:1px solid var(--line)}
+header.hero{background:var(--green);color:#fff;padding:clamp(36px,6vw,72px) 0}
+header.hero p{color:#e6ece7;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta span{border:1px solid rgba(255,255,255,.45);padding:6px 12px;font-size:14px;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;font-size:14px}
+.nav a{flex:none;padding:6px 12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink);border-radius:999px}
+@media(min-width:900px){.navbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn);border-left:4px solid var(--warnline);padding:18px 20px;margin:18px 0}
+.warn ul{margin:6px 0 0;padding-left:1.2em}
+ol.steps{padding-left:1.4em;margin:10px 0}
+ol.steps li{margin:6px 0}
+.kbd{display:inline-block;border:1px solid var(--line);background:var(--paper);padding:0 8px;border-radius:4px;font-size:15px;white-space:nowrap}
+.sec{margin-top:36px}
+.sec>h3{display:flex;gap:10px;align-items:baseline;padding-bottom:8px;border-bottom:2px solid var(--green);margin-bottom:12px}
+.sec>h3 small{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--muted);font-weight:400}
+.part{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--paper);border:1px solid var(--line);padding:16px;margin:10px 0}
+.num{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.ptype{font-weight:700}
+.ptype b{color:var(--green)}
+.opts{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.img{display:flex;gap:14px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.img img{width:140px;height:auto;border:1px solid var(--line);background:#fff}
+.fname{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--code);padding:4px 8px;overflow-wrap:anywhere}
+.copybox{position:relative;margin-top:8px}
+.copybox pre{white-space:pre-wrap;word-break:break-word;background:var(--code);padding:14px 14px 14px;margin:0;font:15px/1.8 'Noto Sans JP',sans-serif;max-height:340px;overflow:auto}
+.copybtn{margin-top:6px;min-height:44px;padding:0 18px;border:1px solid var(--green);background:var(--green);color:#fff;font:inherit;font-size:15px;cursor:pointer;border-radius:4px}
+.copybtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.copybtn.ok{background:var(--paper);color:var(--green)}
+.lbl{font-size:13px;color:var(--muted);margin-top:8px}
+.copybox.short{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center}
+.copybox.short .lbl{margin:0}.copybox.short pre{padding:8px 12px}.copybox.short .copybtn{margin:0}
+.tip{font-size:14px;color:var(--muted);margin-top:6px}
+.check li{list-style:none;margin:8px 0}
+.check li::before{content:"□ ";color:var(--green);font-weight:700}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.copybox.short{grid-template-columns:minmax(0,1fr) auto}.copybox.short .lbl{grid-column:1/-1}.part{grid-template-columns:1fr}.num{width:38px;height:38px}.img img{width:100%}}
+@media(prefers-reduced-motion:no-preference){.copybtn{transition:background .2s,color .2s}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>完全果実「紹介限定ページ」<br>BASEでの作成手順書</h1>
+    <p>BASEの管理画面で、ご紹介でいらしたお客さま向けのページを1枚作ります。このページの上から順番に、パーツを置いて、文章をコピーして、画像を選ぶだけです。HTMLの知識は要りません。</p>
+    <div class="meta"><span>所要時間 約60〜90分</span><span>パソコンで作業</span><span>パーツ 50個</span></div>
+  </div>
+</header>
+
+<div class="navbar"><div class="wrap"><nav class="nav" aria-label="目次">
+  <a href="#before">0. 準備</a><a href="#rules">守ること</a><a href="#install">1. App追加</a><a href="#newpage">2. ページ作成</a><a href="#howto">3. パーツの置き方</a><a href="#parts">4. パーツ一覧</a><a href="#check">5. 確認</a><a href="#publish">6. 公開</a><a href="#trouble">困ったとき</a>
+</nav></div></div>
+
+<main class="wrap">
+
+<section class="band" id="before">
+  <h2>0. 準備するもの</h2>
+  <ul>
+    <li>パソコン（スマートフォンでも作業できますが、パソコンのほうが確実です）</li>
+    <li>BASE管理画面のログイン情報</li>
+    <li>画像ファイル一式「<span class="fname">完全果実_BASE用画像.zip</span>」（担当者から受け取ってください）
+      <div class="tip">zipを開くと「01_メインビジュアル.jpg」〜「12_グラス3つ.jpg」の12枚が入っています。デスクトップなど、わかりやすい場所に置いてください。文字が入っている部分や余白は、あらかじめ切り落としてあります。</div></li>
+  </ul>
+</section>
+
+<section class="band" id="rules">
+  <h2>作業中に必ず守ること</h2>
+  <div class="warn">
+    <strong>次の3つは、ショップ全体の見た目が変わってしまうので触らないでください。</strong>
+    <ul>
+      <li><b>「テーマ」を変更しない。</b>変更すると、これまでのショップのカスタマイズがすべてリセットされます。</li>
+      <li><b>「スタイル」（フォント・カラー）と「背景」を変更しない。</b>ショップ全ページに反映されます。</li>
+      <li><b>HOME（トップページ）や商品ページにパーツを置かない。</b>必ず、今回作る新しいページを開いてから作業します。</li>
+    </ul>
+  </div>
+  <p>作業の途中でも、画面右上の <span class="kbd">保存する</span> を押すとショップに反映されます。下の「2. ページを作る」で<b>非公開に設定してから</b>保存すれば、お客さまには見えません。逆に <span class="kbd">終了する</span> を押すと、保存していない作業は消えます。こまめに保存してください。</p>
+</section>
+
+<section class="band" id="install">
+  <h2>1. 「ページ追加 App」を入れる（初回のみ）</h2>
+  <ol class="steps">
+    <li>BASE管理画面の左メニューから <span class="kbd">Apps</span> を開きます。</li>
+    <li>「ページ追加」を探して開き、<span class="kbd">インストール</span> を押します（無料）。</li>
+    <li>すでに入っている場合は、この手順は飛ばしてください。</li>
+  </ol>
+</section>
+
+<section class="band" id="newpage">
+  <h2>2. 新しいページを作る</h2>
+  <ol class="steps">
+    <li>管理画面の <span class="kbd">デザイン</span> を開き、ショップデザインの編集画面に入ります。</li>
+    <li>左の編集メニューから <span class="kbd">ページ追加</span> を開き、もう一度 <span class="kbd">ページ追加</span> を選びます。</li>
+    <li>レイアウトの中から<b>「空白ページ」</b>を選び、<span class="kbd">ページを作成する</span> を押します。</li>
+    <li>編集パネルに「ページ設定」が出ます。ページタイトルに <b>はじめての方へ</b> と入力します。</li>
+    <li><b>「ページ公開状況」のチェックを外します（非公開）。</b>最初は「公開」になっているので、作業中にお客さまの目に触れないよう、必ず外してください。</li>
+    <li><span class="kbd">保存する</span> を押します。</li>
+  </ol>
+  <p class="tip">画面上部の「ページ切り替え」で、いま編集しているのが「はじめての方へ」になっていることを、作業のたびに確認してください。</p>
+</section>
+
+<section class="band" id="howto">
+  <h2>3. パーツの置き方（共通）</h2>
+  <ol class="steps">
+    <li>左の編集メニューの <span class="kbd">パーツ</span> を開きます。</li>
+    <li>置きたいパーツ（例：「テキスト」）を、ページの中にドラッグ＆ドロップします。<b>前に置いたパーツのすぐ下</b>に置いてください。</li>
+    <li>置いたパーツをクリックすると、右側に設定欄が出ます。下の一覧のとおりに入力します。</li>
+    <li>順番を間違えたときは、パーツの <span class="kbd">↑</span> <span class="kbd">↓</span> で移動、ゴミ箱アイコンで削除できます。</li>
+  </ol>
+  <h3 style="margin-top:22px">パーツごとの入れ方</h3>
+  <ul>
+    <li><b>画像</b>：「画像」欄で、zipの中の指定ファイルを選びます。「画像の切り抜き方」は、画像全体が表示される設定を選んでください。</li>
+    <li><b>タイトル</b>：「テキスト」に見出しを貼り付け、「文字の配置」を<b>中央寄せ</b>、「タイトルの種類」は一覧の指示どおりにします。下線とアイコンは<b>非表示</b>にします。</li>
+    <li><b>テキスト</b>：文章をそのまま貼り付けます。改行もそのまま入ります。「強調」の指示があるところは、その文字を選んで強調を付けます。</li>
+    <li><b>画像とテキスト（左右）</b>：画像とテキストを指定します。スマートフォンでは自動で上下に並びます。</li>
+    <li><b>お知らせエリア</b>：メインテキスト・サブテキストと、色を3つ（テキスト・背景・枠線）入れます。</li>
+    <li><b>ボタン</b>：テキスト・リンク先・色を3つ（テキスト・背景・枠線）入れます。</li>
+  </ul>
+  <p class="tip">色は「#」から始まる6桁のコードで入力します。コピーして貼り付けてください。</p>
+</section>
+
+<section class="band" id="parts">
+  <h2>4. パーツ一覧（上から順に置く）</h2>
+  <p>全部で50個です。番号の順に、ひとつずつ置いていきます。10個ほど置くごとに <span class="kbd">保存する</span> を押してください。</p>
+  <div id="list"></div>
+</section>
+
+<section class="band" id="check">
+  <h2>5. 公開前の確認</h2>
+  <p>画面上部の <span class="kbd">プレビュー</span> で、パソコンとスマートフォンの両方の表示を確認します。</p>
+  <ul class="check">
+    <li>パーツが50個、一覧の順番どおりに並んでいる</li>
+    <li>画像が12枚すべて表示され、順番が合っている（01から12まで）</li>
+    <li>3つの購入ボタンを押すと、「はじめてセット」の商品ページが開く</li>
+    <li>文字の抜けや、同じ文章の二重貼り付けがない</li>
+    <li>HOMEや商品ページなど、ほかのページが変わっていない</li>
+  </ul>
+</section>
+
+<section class="band" id="publish">
+  <h2>6. 公開する</h2>
+  <ol class="steps">
+    <li>「はじめての方へ」のページを表示し、「ページ設定」の<b>ページ公開状況にチェックを入れます</b>。</li>
+    <li><span class="kbd">保存する</span> を押します。押すまでは公開されません。</li>
+    <li>ショップを開き、新しいページを表示します。ブラウザのアドレス欄のURL（<span class="fname">https://fruitspuree.official.ec/p/…</span> の形）をコピーして、担当者に送ってください。ご紹介者さまにお渡しするのは、このURLです。</li>
+  </ol>
+</section>
+
+<section class="band" id="trouble">
+  <h2>困ったとき</h2>
+  <ul>
+    <li><b>「パーツ」メニューが出ない</b>：テーマがオフィシャルテーマ以外になっている可能性があります。テーマは変更せず、担当者に連絡してください。</li>
+    <li><b>間違えてHOMEにパーツを置いた</b>：そのパーツをゴミ箱アイコンで削除します。保存前なら <span class="kbd">終了する</span> で破棄することもできます（その場合、保存していない作業はすべて消えます）。</li>
+    <li><b>画像がアップロードできない</b>：1枚10MBまでの jpg・png・gif が使えます。zipに入っている画像はすべて条件を満たしています。zipを開かずに選ぼうとしていないか確認してください。</li>
+    <li><b>ページを作り直したい</b>：「ページ設定」の一番下の「ページを削除する」で削除できます。削除したページは元に戻せません。</li>
+  </ul>
+  <p class="tip">参考：BASE公式ヘルプ「<a href="https://help.thebase.in/hc/ja/articles/900005569863">ページ追加 Appの使い方</a>」「<a href="https://help.thebase.in/hc/ja/articles/900003045466">デザインパーツの使い方</a>」</p>
+</section>
+
+<footer>完全果実 FRUITS PUREE ／ deltaフルーツ研究所　紹介限定ページ作成用</footer>
+</main>
+
+<script>
+{
+const BUY='https://fruitspuree.official.ec/items/95724894';
+const C={ink:'#2B2B2B',white:'#FFFFFF',gold:'#C5A059',cream:'#FAF7F0'};
+const S=[
+{t:'第1章　ファーストビュー',d:'ページを開いて最初に見える部分',p:[
+ {k:'画像',img:'01',f:'01_メインビジュアル.jpg'},
+ {k:'タイトル',o:'大タイトル ／ 中央寄せ',x:'言葉はいらない。'},
+ {k:'テキスト',o:'中央寄せ ／ 1行目に「強調」',x:'包丁も、水さえも使わない、100%生の果実をいただく至福。\n\n砂糖ゼロ、加水ゼロ、加熱処理ゼロ。\n完熟した果実を、職人の手で\nそのままあなたのもとへ。'},
+ {k:'お知らせエリア',fields:[['メインテキスト','【初回限定】はじめてセット 3,800円（税込）'],['サブテキスト','8個入 ／ お一人様1回限り'],['テキストカラー',C.ink],['背景色',C.cream],['枠線',C.gold]]},
+ {k:'ボタン',fields:[['テキスト','はじめてセットを試す'],['リンク先',BUY],['テキストカラー',C.white],['背景色',C.ink],['枠線',C.ink]]}
+]},
+{t:'第2章　なぜ、私たちは効率を捨てるのか',d:'ブランドの考え方',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'なぜ、私たちは効率を捨てるのか。'},
+ {k:'テキスト',o:'左寄せ ／「「完全果実」は、その効率をすべて捨てました。」に強調',x:'市販のジュースやゼリーの多くは、加熱殺菌やミキサーによる高速粉砕を経て作られます。それは効率よく大量に作るためには必要な工程ですが、熱に弱い繊細な酵素やビタミン、そして果実本来の豊かな食感は失われてしまいます。\n\n「完全果実」は、その効率をすべて捨てました。\n\n水を一滴も足さず、熱も加えません。長野県産のサンふじをはじめとする果実は、皮や種の、いちばん栄養が詰まった部位まで丸ごとスロージューサーにかけ、ミキサーを使わず手作業で、絶妙な粒感を残します。\n\nそれは、果実が持つ本来の生命力を、最も美しい状態で身体へ届けるための、唯一の方法だからです。'}
+]},
+{t:'第3章　4つの美学',d:'製法のこだわり',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'価値の源泉となる、4つの美学。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が左 ／ 文字の配置：左寄せ・中央',img:'02',f:'02_美学1_パウチを持つ手.jpg',x:'01　非加熱抽出\n\n熱を一切加えず、スロージューサーでゆっくりと搾汁。ミキサーの摩擦熱も避け、酵素や熱に弱い栄養が損なわれないようにしています。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が右 ／ 文字の配置：左寄せ・中央',img:'03',f:'03_美学2_林檎.jpg',x:'02　皮も種も、丸ごと\n\n栄養が最も集中する長野県産サンふじの皮や種の付近まで、丸ごと使用。果実の恵みを余すことなく閉じ込めます。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が左 ／ 文字の配置：左寄せ・中央',img:'04',f:'04_美学3_みかん畑.jpg',x:'03　砂糖ゼロ・加水ゼロの調和\n\n甘みは果実のものだけ。愛媛県産みかん、瀬戸内産レモン、エクアドル産有機バナナ。生産者から直送される果実どうしの調和だけで、味わいを仕上げています。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が右 ／ 文字の配置：左寄せ・中央',img:'05',f:'05_美学4_果肉の粒感.jpg',x:'04　手仕事の粒感\n\n機械で均一にせず、手作業ですり潰すことで残る、果肉と食物繊維の粒。飲むのではなく「食べる」果実の食感です。'}
+]},
+{t:'第4章　宮本健の物語',d:'開発のきっかけ',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'命を救われた果実の力を、あなたへ。'},
+ {k:'画像',img:'06',f:'06_宮本所長.jpg'},
+ {k:'テキスト',o:'中央寄せ',x:'deltaフルーツ研究所 所長　宮本 健'},
+ {k:'テキスト',o:'左寄せ',x:'2012年、deltaフルーツ研究所の所長・宮本健は、生死をさまよう大病――急性血液がんを経験しました。\n\n闘病の中で食のあり方を模索していたとき、親しい動物研究者から、ひとつの事実を知らされます。'},
+ {k:'タイトル',o:'小タイトル ／ 中央寄せ',x:'「葉や実、根を生食する野生のニホンザルには、病気がない。」'},
+ {k:'画像',img:'07',f:'07_ニホンザル.jpg'},
+ {k:'テキスト',o:'中央寄せ',x:'高崎山（大分県）のニホンザル　所長・宮本 撮影'},
+ {k:'テキスト',o:'左寄せ',x:'自ら生の果物や野菜を摂り入れる中で、とりわけ果実を食べたときに、身体の奥底から込み上げるような歓びを実感し、健康を取り戻していきました。'},
+ {k:'テキスト',o:'中央寄せ ／ 全体に「強調」',x:'「自分を救ってくれた果実の力で、\n体調に悩む方から、\n極限のコンディションを求める方まで、\n本物の栄養を届けたい。」'},
+ {k:'テキスト',o:'左寄せ',x:'この原点があるからこそ、私たちは原料の一粒、一滴の製法に至るまで、一切の妥協を許さないのです。'},
+ {k:'テキスト',o:'右寄せ',x:'deltaフルーツ研究所 所長\n宮本 健'}
+]},
+{t:'第5章　本物を知る人々の実感',d:'医師・アスリート・食のプロ・お客さまの声',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'本物を知る人々の実感を添えて。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が左 ／ 文字の配置：左寄せ・中央',img:'08',f:'08_川瀬先生.jpg',x:'内科医　川瀬 泰弘 先生\n甲信越地方の総合病院 副院長\n\n「完全果実」を1ヶ月間毎日食べ続け、腸内環境の変化をご自身の身体で検証。腸内環境の健康度総合評価は「B」から「A」へ、腸内細菌の多様性スコアは6.38から6.55へ。ビフィズス菌は54%、フィーカリバクテリウムは7%増加しました。\n\n※医師ご本人1名による検証結果です。効果には個人差があります。'},
+ {k:'画像とテキスト（左右）',o:'PC：画像が右 ／ 文字の配置：左寄せ・中央',img:'09',f:'09_藤田選手.jpg',x:'プロボクサーの減量期に\n比嘉大吾選手 ／ 藤田炎村選手\n\n過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を補給できるものとして活用されています。'},
+ {k:'テキスト',o:'左寄せ ／ 名前の行に「強調」',x:'町田成一 氏（うまいもん筆頭目利き人）\n「初夏の鹿児島で二日酔いと暑さに参っていた際、完全果実の鮮烈な美味しさに心身ともに蘇るのを実感しました。カラダ中に生気がみなぎる感覚を今も鮮明に覚えています。」\n\n一流料理人による命名\n「これは飲むジュースではなく、『食べるフルーツジュース』である」'},
+ {k:'テキスト',o:'左寄せ ／ 1行目に「強調」',x:'続けてくださる方々の声\n「朝の目覚めがスッキリし、身体が軽くなった」\n「睡眠の質が上がり、日中のパフォーマンスが安定した」\n「長年悩んでいた便秘が解消され、お腹の調子が整った」\n\n※個人の感想であり、効果・効能を保証するものではありません。'}
+]},
+{t:'第6章　身体へのやさしさ',d:'栄養の数字',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'身体へのやさしさを、数字で添えて。'},
+ {k:'テキスト',o:'中央寄せ ／ 数字の4行に「強調」',x:'内容量　180g\nエネルギー　106.2kcal\n脂質（100gあたり）　0.2g\n食塩相当量　0g'},
+ {k:'テキスト',o:'左寄せ',x:'果肉と皮に由来する不溶性・水溶性の食物繊維を、そのまま残しています。液体のジュースとは異なり、スプーンでゆっくりと召し上がれる果実です。\n\n熱を加えないため、酵素や熱に弱い微量栄養素も、果実のままの姿で。数字は、身体が素直に喜ぶ感覚の、静かな裏付けにすぎません。\n\n※エネルギーは1袋（180g）あたりの値です。本品は食品であり、医薬品ではありません。'}
+]},
+{t:'第7章　日常への取り入れ方',d:'召し上がり方',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'日々の中に、静かな習慣として。'},
+ {k:'画像',img:'10',f:'10_グラス.jpg'},
+ {k:'テキスト',o:'左寄せ ／ 3つの見出し行に「強調」',x:'一日の始まりに\n前夜に冷蔵庫へ移しておけば、朝にはちょうどよい状態に。包丁も水も使わず、器に移すだけです。\n\n静かな夜のリフレッシュに\n一日を終えたあとの、果実だけのやさしい甘み。\n\n器に装う「すり流し」として\nお気に入りの器に装えば、食卓の一品に。果肉の粒感と香りを、スプーンでお愉しみください。'}
+]},
+{t:'第8章　定員制の理由と定期便のご案内',d:'定期便の仕組み・料金',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'「定員制」でお届けする理由。'},
+ {k:'画像',img:'11',f:'11_いちご.jpg'},
+ {k:'テキスト',o:'左寄せ',x:'「完全果実」は、機械による大量生産ができません。果実ひとつひとつの状態を人の目と手で見極め、手作業で丁寧に仕上げているため、毎月お作りできる数には限りがございます。\n\nそのため、毎月お届けする「定期便」は、定員制（1年間のご継続枠）とさせていただいております。それは、大切な原料を育てる生産者様と、長く続けてくださるお客様との信頼を守るための決断です。'},
+ {k:'タイトル',o:'小タイトル ／ 中央寄せ',x:'定期便のご案内'},
+ {k:'テキスト',o:'左寄せ ／ 1行目に「強調」',x:'基本システムと契約期間\n定期便は品質維持と手作業生産のため「定員制」となっております。\n契約期間は1年間（全12回お届け）の継続コースです。\n※途中解約は原則としてお受けしておりません。'},
+ {k:'テキスト',o:'左寄せ ／ 1行目に「強調」',x:'万一の途中解約時の解約精算金\nやむを得ない事情で途中解約される場合は、お届け月数に応じた解約精算金が発生します。\n・毎月24個コース：480円 × お届け月数\n・毎月30個コース：600円 × お届け月数\n・毎月36個コース：720円 × お届け月数\n例：36個コースを10ヶ月目まで受け取って途中解約する場合　720円 × 10ヶ月 ＝ 7,200円の精算'},
+ {k:'テキスト',o:'左寄せ ／ 1行目と各特典名に「強調」',x:'定期便限定の4つの特典\n1. シーズンメニュー自動割り振り\nいちご入り、桃入り、柿入り、ブルーベリー入り等の限定品が入荷した際、追加料金なしで優先同梱いたします。\n2. 2年目以降の更新割引\n1年間継続後の更新時は、初年度より割安な継続価格（24個 10,800円/月〜）でご利用いただけます。\n3. 追加購入の特別価格\n「家庭用12個パック」を定期便会員限定の特別価格（5,400円）でいつでも追加注文いただけます。\n4. 全国一律 送料サービス\n何点ご購入いただいても追加送料はかかりません。（※北海道・九州・沖縄の地域別送料を除く）'},
+ {k:'テキスト',o:'中央寄せ',x:'ご紹介でお越しの皆さまには、まずはお手元で\nその違いをお確かめいただけるよう、\n初回限りの「はじめてセット」をご用意しております。'}
+]},
+{t:'第9章　よくあるご質問',d:'Q&A',p:[
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'よくあるご質問'},
+ {k:'テキスト',o:'左寄せ ／ Qの行に「強調」',x:'Q. どうやって解凍すればよいですか？\n召し上がる前夜に冷蔵庫へ移していただくのがおすすめです。お急ぎの場合は、袋のまま流水に10〜15分ほど浸してください。電子レンジでの加熱解凍はお控えください。\n\nQ. 賞味期限はどのくらいですか？\n冷凍（-18℃以下）保存で18ヶ月です。解凍後は冷蔵で保存し、当日中にお召し上がりください。\n\nQ. 果物の糖分が気になります。\n砂糖は一切加えておらず、甘みは果実由来のものだけです。1袋（180g）あたり106.2kcalです。糖分の摂取に制限がある方は、かかりつけ医にご相談ください。\n\nQ. はじめてセットの内容を教えてください。\n8個入りで3,800円（税込）です。初回限定のため、お一人様1回限りのご購入とさせていただいております。\n\nQ. 定期便の途中解約はできますか？\n定期便は1年間（全12回お届け）の継続コースのため、途中解約は原則としてお受けしておりません。やむを得ない事情で途中解約される場合は、コースに応じた解約精算金（24個コース480円／30個コース600円／36個コース720円 × お届け月数）が発生します。詳しくは上記「定期便のご案内」をご確認ください。'}
+]},
+{t:'第10章　結び',d:'最後の購入ボタン',p:[
+ {k:'画像',img:'12',f:'12_グラス3つ.jpg'},
+ {k:'タイトル',o:'中タイトル ／ 中央寄せ',x:'まずは、あなたのお手元で。'},
+ {k:'テキスト',o:'中央寄せ',x:'ご紹介くださった方が感じた違いを、\nご自身の舌と身体でお確かめください。'},
+ {k:'お知らせエリア',fields:[['メインテキスト','【初回限定】はじめてセット 3,800円（税込）'],['サブテキスト','8個入 ／ お一人様1回限り'],['テキストカラー',C.ink],['背景色',C.cream],['枠線',C.gold]]},
+ {k:'ボタン',fields:[['テキスト','はじめてセットを試す'],['リンク先',BUY],['テキストカラー',C.white],['背景色',C.ink],['枠線',C.ink]]},
+ {k:'テキスト',o:'中央寄せ',x:'※本品は食品であり、疾病の診断・治療・予防を目的としたものではありません。\n※お客様の声・専門家のコメントは個人の見解であり、効果を保証するものではありません。'}
+]}
+];
+
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+function copyBox(label,text){
+  const w=el('div',(text.length<70&&!text.includes('\n'))?'copybox short':'copybox');
+  if(label)w.append(el('div','lbl',label));
+  w.append(el('pre',null,text));
+  const b=el('button','copybtn','コピー');b.type='button';
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(text);b.textContent='コピーしました';b.classList.add('ok');}
+    catch(e){const r=document.createRange();r.selectNodeContents(w.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました。Ctrl+C（Macは⌘+C）でコピー';}
+    setTimeout(()=>{b.textContent='コピー';b.classList.remove('ok')},2600);
+  });
+  w.append(b);return w;
+}
+const list=document.getElementById('list');let n=0;
+for(const s of S){
+  const sec=el('div','sec');const h=el('h3',null,s.t);h.append(el('small',null,s.d));sec.append(h);
+  for(const p of s.p){
+    n++;const card=el('div','part');card.append(el('div','num',String(n)));
+    const body=el('div');const ty=el('div','ptype');ty.append(el('b',null,p.k),document.createTextNode(' パーツを置く'));body.append(ty);
+    if(p.o)body.append(el('div','opts','設定：'+p.o));
+    if(p.img){const im=el('div','img');const i=el('img');i.src='img/'+p.img+'.jpg';i.alt=p.f;i.loading='lazy';im.append(i);const t=el('div');t.append(el('div','lbl','画像ファイル（zipの中）'),el('div','fname',p.f));im.append(t);body.append(im);}
+    if(p.x)body.append(copyBox(p.img?'テキスト':'貼り付ける文章',p.x));
+    if(p.fields)for(const [a,b] of p.fields)body.append(copyBox(a,b));
+    card.append(body);sec.append(card);
+  }
+  list.append(sec);
+}
+}
+</script>
+</body>
+</html>
