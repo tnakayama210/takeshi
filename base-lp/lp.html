@@ -187,6 +187,19 @@
 .lx-lp .perks li::before{content:counter(perk); position:absolute; left:0; top:16px; width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; text-align:center; line-height:28px; font-family:var(--serif); color:var(--gold); font-size:14px;}
 .lx-lp .perks b{display:block; font-family:var(--serif); font-weight:500; font-size:15px; color:var(--ink);}
 
+/* ── Photo crops (公式画像の文字部分を避けて切り出し) ── */
+.lx-lp .crop{position:relative; overflow:hidden;}
+.lx-lp .crop img{position:absolute; left:0; width:100%; max-width:none; height:auto;}
+.lx-lp .crop--hand{aspect-ratio:1080/420;}
+.lx-lp .crop--hand img{top:-111%;}
+.lx-lp .crop--texture{aspect-ratio:1080/400;}
+.lx-lp .crop--texture img{top:-120%;}
+.lx-lp .expert__photo{width:104px; height:104px; border-radius:50%; overflow:hidden; margin:0 auto 18px; border:1px solid var(--gold);}
+.lx-lp .expert__card .expert__photo img{width:348%; max-width:none; height:auto; border-radius:0; object-fit:initial; margin:-24% 0 0 0;}
+.lx-lp .result{list-style:none; padding:0; margin:0 0 16px; border-top:1px solid rgba(197,160,89,.4);}
+.lx-lp .result li{padding:12px 0; border-bottom:1px solid rgba(197,160,89,.4); font-size:13px; line-height:1.8; color:#E9E4D8;}
+.lx-lp .result b{color:var(--gold); font-weight:400; font-family:var(--serif); margin-right:6px;}
+
 /* ── PC ── */
 @media (min-width:768px){
   .lx-lp{font-size:16px;}
@@ -222,7 +235,7 @@
         <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
         <div class="cta__sub">まずはご自身の舌と身体でお確かめください</div>
         <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-        <a class="btn" href="#">はじめてセットを申し込む</a>
+        <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
       </div>
     </div>
   </section>
@@ -256,8 +269,8 @@
       <div class="pillar"><div class="pillar__k">無添加</div><div class="pillar__s">保存料・香料<br>不使用</div></div>
     </div>
     <div class="figure">
-      <!-- ★差し替え：スプーンですくった粒感のわかる寄り写真 -->
-      <img src="https://placehold.co/800x560/E4DCCB/8A7A5A?text=Texture" alt="スプーンですくった完全果実。果肉の粒が見える寄りの写真">
+      <!-- 公式ショップ「はじめてセット」商品画像より（文字部分を除いて表示） -->
+      <div class="crop crop--hand"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/d75bab04fb30954545827b75853f3fcc.png" alt="手に持った完全果実のパウチ。果肉がぎっしり詰まっている"></div>
     </div>
   </section>
 
@@ -339,8 +352,8 @@
         <p>陽光を浴びた愛媛のみかんのやさしい甘みに、瀬戸内レモンの澄んだ酸味を重ねて。後味まで凛とした味わいに仕上げました。</p>
       </div>
       <div class="craft__item">
-        <!-- ★差し替え：スロージューサー・仕込み風景 -->
-        <img src="https://placehold.co/800x520/DCD3C0/8A7A5A?text=Slow+Juicer" alt="スロージューサーで果実を搾る仕込みの様子">
+        <!-- 公式ショップ「はじめてセット」商品画像より（文字部分を除いて表示） -->
+        <div class="crop crop--texture" style="margin-bottom:20px;"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/91db9360726beb54c86fdd5aaaf097f3.png" alt="果肉と種の粒感が残る完全果実の寄り写真"></div>
         <span class="craft__tag">SLOW JUICER</span>
         <h3>低速で搾るから残る、この粒感</h3>
         <p>高速回転による摩擦熱を避け、スロージューサーでゆっくりと搾汁。果肉の粒感と瑞々しい香りが、そのまま残ります。</p>
@@ -354,10 +367,17 @@
     <h2>専門家の目で、<br>確かめていただきました。</h2>
     <div class="expert">
       <div class="expert__card">
-        <div class="expert__icon">内科医</div>
-        <div class="expert__role">CLINICAL VERIFICATION</div>
-        <div class="expert__name">内科医による1ヶ月間の検証</div>
-        <p>内科医が1ヶ月間にわたり検証を実施。「完全果実」の継続摂取により、腸内環境の改善データが実証されています。</p>
+        <div class="expert__photo"><img src="https://baseec-img-mng.akamaized.net/images/shop_front/fruitspuree-official-ec/9c75af841caf3d84647d8a83a804cde7.png" alt="内科医 川瀬泰弘 先生"></div>
+        <div class="expert__role">内科医 ／ 総合病院 副院長</div>
+        <div class="expert__name">川瀬 泰弘 先生</div>
+        <p>プライマリーケア医師として地域の健康サポートに携わり、現在は甲信越地方の総合病院で副院長を務める内科医。「完全果実」を1ヶ月間毎日食べ続け、腸内環境の変化をご自身の身体で検証されました。</p>
+        <ul class="result">
+          <li><b>01</b>腸内環境の健康度総合評価が「B」→「A」</li>
+          <li><b>02</b>腸内細菌の種類の多さ（多様性）スコアが 6.38 → 6.55</li>
+          <li><b>03</b>善玉菌が増加（ビフィズス菌 54%アップ、フィーカリバクテリウム 7%アップ）</li>
+        </ul>
+        <p>「これらは『完全果実』のプレバイオティクス効果（善玉菌の活性）であると考えられます。」</p>
+        <p class="note" style="color:#BFC7BF; margin:0;">※医師ご本人1名による検証結果です。効果には個人差があります。</p>
       </div>
       <div class="expert__card">
         <div class="expert__icon">栄養学</div>
@@ -411,7 +431,7 @@
         <div class="cta__price">3,800<small>円（税込）</small></div>
         <div class="cta__sub">定期便のご案内は下記をご確認ください</div>
         <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-        <a class="btn" href="#">はじめてセットを申し込む</a>
+        <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
       </div>
     </div>
   </section>
@@ -507,7 +527,7 @@
       <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
       <div class="cta__sub" style="color:#D9D4C7;">毎月定員制・なくなり次第、次月のご案内となります</div>
       <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-      <a class="btn" href="#">はじめてセットを申し込む</a>
+      <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
     </div>
   </section>
 
