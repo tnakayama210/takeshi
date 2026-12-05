@@ -1,10 +1,9 @@
 <!--
-  完全果実 LP（BASE貼り付け用・単一HTML）
+  完全果実 L2（紹介経由専用 販売ページ）／BASE貼り付け用・単一HTML
   ─────────────────────────────────────────
   ・このブロックを丸ごと BASE の「HTML編集 / フリースペース」へ貼り付けてください。
-  ・CSSはすべて .lx-lp 配下に限定しているため、BASEテーマのデザインを壊しません。
-  ・JavaScript 不使用（Q&Aは <details> で開閉）。BASEでスクリプトが除去されても動作します。
-  ・差し替え箇所は「★差し替え」で検索してください（画像URL／購入URL／実在の声・医師コメント）。
+  ・CSSはすべて .lx-lp 配下に限定（BASEテーマに影響しません）。JavaScript不使用。
+  ・★要アップロード：宮本所長の写真（images/founder_miyamoto.jpg）をBASEにアップし、URLを差し替えてください。
 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
@@ -213,6 +212,21 @@
 .lx-lp .crop--wide img{top:50%; transform:translateY(-50%);}
 .lx-lp .points__img{margin:0 0 18px;}
 
+/* ── L2 (紹介経由) 追加スタイル ── */
+.lx-lp .fv__lead{font-size:13px; color:var(--muted); line-height:2.1; margin:0 0 8px;}
+.lx-lp .prose p{font-size:14px; line-height:2.3;}
+.lx-lp .prose .em{font-family:var(--serif); font-size:18px; line-height:2; text-align:center; letter-spacing:.12em; margin:40px 0;}
+.lx-lp .aes{display:grid; gap:48px;}
+.lx-lp .aes__n{font-family:var(--serif); font-size:12px; letter-spacing:.3em; color:var(--gold); display:block; margin:18px 0 6px;}
+.lx-lp .aes p{font-size:14px; margin:0;}
+.lx-lp .scenes{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px;}
+.lx-lp .scene{background:var(--paper); padding:28px 24px;}
+.lx-lp .scene h3{font-size:16px; margin-bottom:6px;}
+.lx-lp .scene p{font-size:13px; color:var(--muted); margin:0;}
+.lx-lp .fv__title{font-size:21px; letter-spacing:.06em;}
+.lx-lp .cta__price{font-size:24px;}
+.lx-lp .price-line{font-family:var(--serif); text-align:center; font-size:14px; letter-spacing:.1em; margin:24px 0 0;}
+
 /* ── PC ── */
 @media (min-width:768px){
   .lx-lp{font-size:16px;}
@@ -229,75 +243,107 @@
 
 <div class="lx-lp">
 
-  <!-- ═════════ 1. FV ═════════ -->
+  <!-- ═════════ 1. ファーストビュー ═════════ -->
   <section class="fv">
     <div class="fv__brand">完 全 果 実</div>
     <div class="fv__img">
-      <!-- メインビジュアル（公式ショップ fruitspuree.official.ec のメイン画像。左右の白余白はCSSでトリミング） -->
       <img src="https://baseec-img-mng.akamaized.net/images/shop_front/fruitspuree-official-ec/568c77c74a489a497b4351b4c9f59686.png" alt="完全果実 食べるフルーツジュース 生搾り、果汁と果肉だけ">
     </div>
     <div class="fv__copy">
-      <p class="fv__pre">本物を知る人へ。</p>
-      <h1 class="fv__title">包丁も、水も使わない。<br>100%生の果実で<br>整える、朝の習慣。</h1>
-      <div class="badges">
-        <div class="badge"><b>VERIFIED</b>内科医による検証</div>
-        <div class="badge"><b>LIMITED</b>毎月 完全定員制</div>
-      </div>
-      <div class="cta">
-        <div class="cta__label">― 初回限定 ―</div>
-        <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
-        <div class="cta__sub">まずはご自身の舌と身体でお確かめください</div>
-        <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-        <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
-      </div>
+      <h1 class="fv__title">言葉はいらない。<br>包丁も、水さえも使わない、<br>100%生の果実をいただく至福。</h1>
+      <p class="fv__lead">砂糖ゼロ、加水ゼロ、加熱処理ゼロ。<br>完熟した果実を、職人の手で<br>そのままあなたのもとへ。</p>
+    <div class="cta">
+      <div class="cta__label">― 初回限定 ―</div>
+      <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
+      <div class="cta__sub">8個入 ／ お一人様1回限り</div>
+      <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを試す</a>
+    </div>
     </div>
   </section>
 
-  <!-- ═════════ 2. 悩み・問題提起 ═════════ -->
-  <section class="sec sec--cream">
-    <span class="eyebrow">PROBLEM</span>
-    <h2>満たされた毎日に、<br>足りていないもの。</h2>
-    <ul class="pains">
-      <li>会食や移動が続き、新鮮な果物を口にする機会が少ない</li>
-      <li>果物を買っても、剥く・切る・片付ける時間が取れない</li>
-      <li>身体のためにジュースを選んでいるが、中身までは確かめていない</li>
-      <li>サプリメントだけに頼ることに、どこか違和感がある</li>
-    </ul>
-    <div class="callout">
-      <p><strong class="gold">見落とされがちな「加熱」という工程。</strong></p>
-      <p>市販の多くの果汁飲料は、保存性を高めるために加熱殺菌や濃縮・還元の工程を経ています。熱に弱いビタミンや酵素は、その過程で失われやすいと言われています。</p>
-      <p>「身体のため」の一杯が、果実本来の力をどれだけ残しているか。それを問い直すことから、私たちは始めました。</p>
-    </div>
+  <!-- ═════════ 2. 余白の哲学 ═════════ -->
+  <section class="sec sec--cream prose">
+    <span class="eyebrow">PHILOSOPHY</span>
+    <h2>なぜ、私たちは<br>効率を捨てるのか。</h2>
+    <p>市販のジュースやゼリーの多くは、加熱殺菌やミキサーによる高速粉砕を経て作られます。それは効率よく大量に作るためには必要な工程ですが、熱に弱い繊細な酵素やビタミン、そして果実本来の豊かな食感は失われてしまいます。</p>
+    <p class="em">「完全果実」は、<br>その効率をすべて捨てました。</p>
+    <p>水を一滴も足さず、熱も加えません。長野県産のサンふじをはじめとする果実は、皮や種の、いちばん栄養が詰まった部位まで丸ごとスロージューサーにかけ、ミキサーを使わず手作業で、絶妙な粒感を残します。</p>
+    <p>それは、果実が持つ本来の生命力を、最も美しい状態で身体へ届けるための、唯一の方法だからです。</p>
   </section>
 
-  <!-- ═════════ 3. 解決策 ═════════ -->
+  <!-- ═════════ 3. 4つの美学 ═════════ -->
   <section class="sec">
-    <span class="eyebrow">SOLUTION</span>
-    <h2>「飲む」のではなく、<br>生の果実を「食べる」。</h2>
-    <p class="lead">搾った果実を加熱せず、そのまま急速冷凍。<br>解凍すれば、搾りたての粒感と香りが<br>スプーンの上によみがえります。</p>
-    <div class="pillars">
-      <div class="pillar"><div class="pillar__k">非加熱</div><div class="pillar__s">熱を一切<br>加えない</div></div>
-      <div class="pillar"><div class="pillar__k">加水ゼロ</div><div class="pillar__s">水で<br>薄めない</div></div>
-      <div class="pillar"><div class="pillar__k">砂糖ゼロ</div><div class="pillar__s">果実本来の<br>甘みだけ</div></div>
-      <div class="pillar"><div class="pillar__k">無添加</div><div class="pillar__s">保存料・香料<br>不使用</div></div>
-    </div>
-    <div class="figure">
-      <!-- 公式ショップ「はじめてセット」商品画像より（文字部分を除いて表示） -->
-      <div class="crop crop--hand"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/d75bab04fb30954545827b75853f3fcc.png" alt="手に持った完全果実のパウチ。果肉がぎっしり詰まっている"></div>
+    <span class="eyebrow">FOUR AESTHETICS</span>
+    <h2>価値の源泉となる、<br>4つの美学。</h2>
+    <div class="aes">
+      <div>
+        <div class="crop crop--hand"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/d75bab04fb30954545827b75853f3fcc.png" alt="手に持った完全果実のパウチ。果肉がぎっしり詰まっている"></div>
+        <span class="aes__n">01 ／ NON-HEATED</span>
+        <h3>非加熱抽出</h3>
+        <p>熱を一切加えず、スロージューサーでゆっくりと搾汁。ミキサーの摩擦熱も避け、酵素や熱に弱い栄養が損なわれないようにしています。</p>
+      </div>
+      <div>
+        <div class="crop crop--sq"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/be405a73a3c33ea95192d4e7e07310b0.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="ファクトリーに届いた林檎のコンテナ"></div>
+        <span class="aes__n">02 ／ WHOLE FRUIT</span>
+        <h3>皮も種も、丸ごと</h3>
+        <p>栄養が最も集中する長野県産サンふじの皮や種の付近まで、丸ごと使用。果実の恵みを余すことなく閉じ込めます。</p>
+      </div>
+      <div>
+        <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/4268b6e4616af5d89139b1585a259fad.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="海を望む斜面に実るみかん畑">
+        <span class="aes__n">03 ／ PURE HARMONY</span>
+        <h3>砂糖ゼロ・加水ゼロの調和</h3>
+        <p>甘みは果実のものだけ。愛媛県産みかん、瀬戸内産レモン、エクアドル産有機バナナ。生産者から直送される果実どうしの調和だけで、味わいを仕上げています。</p>
+      </div>
+      <div>
+        <div class="crop crop--texture"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/91db9360726beb54c86fdd5aaaf097f3.png" alt="果肉と種の粒感が残る完全果実の寄り写真"></div>
+        <span class="aes__n">04 ／ HANDCRAFTED TEXTURE</span>
+        <h3>手仕事の粒感</h3>
+        <p>機械で均一にせず、手作業ですり潰すことで残る、果肉と食物繊維の粒。飲むのではなく「食べる」果実の食感です。</p>
+      </div>
     </div>
   </section>
 
-  <!-- ═════════ 4. お客様の声 ═════════ -->
+  <!-- ═════════ 4. 宮本健の物語 ═════════ -->
+  <section class="sec story">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>命を救われた果実の力を、<br>あなたへ。</h2>
+    <!-- ★要アップロード：images/founder_miyamoto.jpg をBASEにアップロードし、そのURLに差し替えてください -->
+    <figure class="founder" style="margin-left:auto; margin-right:auto;">
+      <img src="images/founder_miyamoto.jpg" alt="完全果実のパウチを籠に入れて持つ、deltaフルーツ研究所 所長 宮本健">
+      <figcaption>deltaフルーツ研究所 所長　宮本 健</figcaption>
+    </figure>
+    <p>2012年、deltaフルーツ研究所の所長・宮本健は、生死をさまよう大病――急性血液がんを経験しました。</p>
+    <p>闘病の中で食のあり方を模索していたとき、親しい動物研究者から、ひとつの事実を知らされます。</p>
+    <p class="quote">「葉や実、根を生食する<br>野生のニホンザルには、<br>病気がない。」</p>
+    <div class="monkey">
+      <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/94213a332af36b05f988c9c37f473ec3.jpg" alt="大分県・高崎山のニホンザルの子ども">
+      <p class="caption">高崎山（大分県）のニホンザル<br>所長・宮本 撮影</p>
+    </div>
+    <p>自ら生の果物や野菜を摂り入れる中で、とりわけ果実を食べたときに、身体の奥底から込み上げるような歓びを実感し、健康を取り戻していきました。</p>
+    <p class="quote" style="font-size:16px;">「自分を救ってくれた果実の力で、<br>体調に悩む方から、<br>極限のコンディションを求める方まで、<br>本物の栄養を届けたい。」</p>
+    <p>この原点があるからこそ、私たちは原料の一粒、一滴の製法に至るまで、一切の妥協を許さないのです。</p>
+    <div class="sign">deltaフルーツ研究所 所長<b>宮本 健</b></div>
+  </section>
+
+  <!-- ═════════ 5. 本物を知る人々の実感 ═════════ -->
   <section class="sec sec--cream">
     <span class="eyebrow">VOICES</span>
-    <h2>食と身体を知る人たちに、<br>選ばれています。</h2>
+    <h2>本物を知る人々の<br>実感を添えて。</h2>
     <div class="voices">
+      <article class="voice" style="text-align:left;">
+        <div class="voice__cat">MEDICAL ／ 内科医</div>
+        <div style="display:flex; gap:18px; align-items:center; margin-bottom:16px;">
+          <div class="expert__photo" style="margin:0; flex-shrink:0; width:80px; height:80px;"><img src="https://baseec-img-mng.akamaized.net/images/shop_front/fruitspuree-official-ec/9c75af841caf3d84647d8a83a804cde7.png" alt="内科医 川瀬泰弘 先生" style="width:348%; max-width:none; height:auto; margin-top:-24%;"></div>
+          <div class="voice__name" style="margin:0;">川瀬 泰弘 先生<span>内科医 ／ 甲信越地方の総合病院 副院長</span></div>
+        </div>
+        <blockquote>「完全果実」を1ヶ月間毎日食べ続け、腸内環境の変化をご自身の身体で検証。腸内環境の健康度総合評価は「B」から「A」へ、腸内細菌の多様性スコアは6.38から6.55へ。ビフィズス菌は54%、フィーカリバクテリウムは7%増加しました。</blockquote>
+        <p class="note" style="margin:0;">※医師ご本人1名による検証結果です。効果には個人差があります。</p>
+      </article>
       <article class="voice voice--photo">
-        <!-- 公式ブログ「プロボクサー藤田炎村選手」(2025/09/26)より（撮影クレジット入り） -->
-        <div class="voice__photo"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/f183ea76414085436ab0810422e8c5c5.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="試合に勝利し手を挙げられる藤田炎村選手"></div>
+        <div class="voice__photo"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/f183ea76414085436ab0810422e8c5c5.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="試合に勝利し手を挙げられる藤田炎村選手"></div>
         <div class="voice__cat">PRO ATHLETES</div>
-        <div class="voice__name">プロボクサーの減量期に採用<span>比嘉大吾選手 ／ 藤田炎村選手</span></div>
-        <blockquote>過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を即座に補給できる必須ツールとして活用されています。</blockquote>
+        <div class="voice__name">プロボクサーの減量期に<span>比嘉大吾選手 ／ 藤田炎村選手</span></div>
+        <blockquote>過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を補給できるものとして活用されています。</blockquote>
       </article>
       <article class="voice">
         <div class="voice__cat">FOOD PROFESSIONALS</div>
@@ -308,7 +354,7 @@
       </article>
       <article class="voice">
         <div class="voice__cat">REGULAR CUSTOMERS</div>
-        <div class="voice__name">継続してご購入いただいている方の声</div>
+        <div class="voice__name">続けてくださる方々の声</div>
         <ul class="vlist">
           <li>「朝の目覚めがスッキリし、身体が軽くなった」</li>
           <li>「睡眠の質が上がり、日中のパフォーマンスが安定した」</li>
@@ -316,248 +362,102 @@
         </ul>
       </article>
     </div>
-    <p class="lead" style="margin-top:32px; font-size:13px;">食や栄養に関心が高い経営者、クリエイター、<br>療養中の方、お子様まで、<br>幅広いファンに選ばれています。</p>
-    <p class="note">※個人の感想であり、効果・効能を保証するものではありません。</p>
+    <p class="note" style="margin-top:20px;">※個人の感想であり、効果・効能を保証するものではありません。</p>
   </section>
 
-  <!-- ═════════ 5. 栄養・メリット ═════════ -->
+  <!-- ═════════ 6. 身体へのやさしさ ═════════ -->
   <section class="sec">
     <span class="eyebrow">NUTRITION</span>
-    <h2>数字が語る、<br>果実そのものの軽やかさ。</h2>
+    <h2>身体へのやさしさを、<br>数字で添えて。</h2>
     <dl class="spec">
       <div><dt>内容量</dt><dd>180<small>g</small></dd></div>
       <div><dt>エネルギー</dt><dd>106.2<small>kcal</small></dd></div>
-      <div><dt>脂質</dt><dd>0.2<small>g</small></dd></div>
+      <div><dt>脂質（100gあたり）</dt><dd>0.2<small>g</small></dd></div>
       <div><dt>食塩相当量</dt><dd>0<small>g</small></dd></div>
     </dl>
-    <div class="merits">
-      <div class="merit">
-        <div class="merit__n">01</div>
-        <div><h3>熱を加えないから、生のまま</h3><p>非加熱製法のため、熱に弱いビタミンや酵素が損なわれにくいのが特長です。</p></div>
-      </div>
-      <div class="merit">
-        <div class="merit__n">02</div>
-        <div><h3>食物繊維ごと、果実を丸ごと</h3><p>皮や果肉の繊維を残しているので、液体のジュースに比べてゆっくりと召し上がれます。食物繊維は糖の吸収をおだやかにすると言われています。</p></div>
-      </div>
-      <div class="merit">
-        <div class="merit__n">03</div>
-        <div><h3>1食分ずつの個包装</h3><p>180gの個包装で、毎朝の量に迷いません。必要な分だけ解凍してお召し上がりいただけます。</p></div>
-      </div>
+    <div class="prose">
+      <p>果肉と皮に由来する不溶性・水溶性の食物繊維を、そのまま残しています。液体のジュースとは異なり、スプーンでゆっくりと召し上がれる果実です。</p>
+      <p>熱を加えないため、酵素や熱に弱い微量栄養素も、果実のままの姿で。数字は、身体が素直に喜ぶ感覚の、静かな裏付けにすぎません。</p>
     </div>
-    <p class="note" style="margin-top:28px;">※栄養成分値は1袋（180g）あたりの推定値です。本品は食品であり、医薬品ではありません。</p>
+    <p class="note" style="margin-top:20px;">※エネルギーは1袋（180g）あたりの値です。本品は食品であり、医薬品ではありません。</p>
   </section>
 
-  <!-- ═════════ 6. 職人のこだわり ═════════ -->
+  <!-- ═════════ 7. 日常への取り入れ方 ═════════ -->
   <section class="sec sec--cream">
-    <span class="eyebrow">CRAFTSMANSHIP</span>
-    <h2>産地を選び、<br>ひとつずつ、手で仕込む。</h2>
-    <div class="craft">
-      <div class="craft__item">
-        <!-- 公式ブログ「リンゴ」(2025/01/24)より -->
-        <div class="crop crop--sq" style="margin-bottom:20px;"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/be405a73a3c33ea95192d4e7e07310b0.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="ファクトリーに届いた林檎のコンテナ"></div>
-        <span class="craft__tag">NAGANO ／ APPLE</span>
-        <h3>長野県産サンふじを、皮も種も丸ごと</h3>
-        <p>寒暖差が育む蜜入りのサンふじを、皮と種まで丸ごと使用。果実が持つ恵みを余すことなく閉じ込めます。</p>
-      </div>
-      <div class="craft__item">
-        <!-- 公式ブログ「今シーズンのみかん」(2025/01/13)より -->
-        <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/4268b6e4616af5d89139b1585a259fad.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="海を望む斜面に実るみかん畑" style="margin-bottom:20px;">
-        <span class="craft__tag">EHIME ／ SETOUCHI</span>
-        <h3>愛媛みかんと、瀬戸内レモン</h3>
-        <p>陽光を浴びた愛媛のみかんのやさしい甘みに、瀬戸内レモンの澄んだ酸味を重ねて。後味まで凛とした味わいに仕上げました。</p>
-      </div>
-      <div class="craft__item">
-        <!-- 公式ショップ「はじめてセット」商品画像より（文字部分を除いて表示） -->
-        <div class="crop crop--texture" style="margin-bottom:20px;"><img src="https://baseec-img-mng.akamaized.net/images/item/origin/91db9360726beb54c86fdd5aaaf097f3.png" alt="果肉と種の粒感が残る完全果実の寄り写真"></div>
-        <span class="craft__tag">SLOW JUICER</span>
-        <h3>低速で搾るから残る、この粒感</h3>
-        <p>高速回転による摩擦熱を避け、スロージューサーでゆっくりと搾汁。果肉の粒感と瑞々しい香りが、そのまま残ります。</p>
-      </div>
+    <span class="eyebrow">RITUAL</span>
+    <h2>日々の中に、<br>静かな習慣として。</h2>
+    <div class="figure" style="margin-top:0;"><div class="crop crop--sq"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/0f2226b9e2571aea78654132dfed57f8.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="グラスに注いだ完全果実とスプーン"></div></div>
+    <div class="scenes">
+      <div class="scene"><h3>一日の始まりに</h3><p>前夜に冷蔵庫へ移しておけば、朝にはちょうどよい状態に。包丁も水も使わず、器に移すだけです。</p></div>
+      <div class="scene"><h3>静かな夜のリフレッシュに</h3><p>一日を終えたあとの、果実だけのやさしい甘み。</p></div>
+      <div class="scene"><h3>器に装う「すり流し」として</h3><p>お気に入りの器に装えば、食卓の一品に。果肉の粒感と香りを、スプーンでお愉しみください。</p></div>
     </div>
   </section>
 
-  <!-- ═════════ 7. 医師・専門家 ═════════ -->
-  <section class="sec sec--dark">
-    <span class="eyebrow">EXPERTS</span>
-    <h2>専門家の目で、<br>確かめていただきました。</h2>
-    <div class="expert">
-      <div class="expert__card">
-        <div class="expert__photo"><img src="https://baseec-img-mng.akamaized.net/images/shop_front/fruitspuree-official-ec/9c75af841caf3d84647d8a83a804cde7.png" alt="内科医 川瀬泰弘 先生"></div>
-        <div class="expert__role">内科医 ／ 総合病院 副院長</div>
-        <div class="expert__name">川瀬 泰弘 先生</div>
-        <p>プライマリーケア医師として地域の健康サポートに携わり、現在は甲信越地方の総合病院で副院長を務める内科医。「完全果実」を1ヶ月間毎日食べ続け、腸内環境の変化をご自身の身体で検証されました。</p>
-        <ul class="result">
-          <li><b>01</b>腸内環境の健康度総合評価が「B」→「A」</li>
-          <li><b>02</b>腸内細菌の種類の多さ（多様性）スコアが 6.38 → 6.55</li>
-          <li><b>03</b>善玉菌が増加（ビフィズス菌 54%アップ、フィーカリバクテリウム 7%アップ）</li>
-        </ul>
-        <p>「これらは『完全果実』のプレバイオティクス効果（善玉菌の活性）であると考えられます。」</p>
-        <p class="note" style="color:#BFC7BF; margin:0;">※医師ご本人1名による検証結果です。効果には個人差があります。</p>
-      </div>
-      <div class="expert__card">
-        <div class="expert__icon">栄養学</div>
-        <div class="expert__role">食品栄養学 専門家</div>
-        <div class="expert__name">茅原 紘 先生<span class="expert__kana">ちはら ひろし</span></div>
-        <p>「美味しさと栄養価を極限まで両立させた逸品である」と高く評価いただいています。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═════════ 8. 比較表 ═════════ -->
-  <section class="sec">
-    <span class="eyebrow">COMPARISON</span>
-    <h2>手軽さと、<br>本物であること。<br>その両立を。</h2>
-    <table class="cmp">
-      <thead>
-        <tr><th></th><th>生の果物</th><th>加熱・<br>濃縮還元<br>ジュース</th><th class="is-us">完全果実</th></tr>
-      </thead>
-      <tbody>
-        <tr><th>加熱処理</th><td><span class="mk">◎</span>なし</td><td><span class="mk">△</span>あり</td><td class="is-us"><span class="mk">◎</span>なし</td></tr>
-        <tr><th>食物繊維</th><td><span class="mk">◎</span>そのまま</td><td><span class="mk">△</span>除かれがち</td><td class="is-us"><span class="mk">◎</span>果肉ごと</td></tr>
-        <tr><th>加水・加糖</th><td><span class="mk">◎</span>なし</td><td><span class="mk">△</span>製品による</td><td class="is-us"><span class="mk">◎</span>ゼロ</td></tr>
-        <tr><th>手間</th><td><span class="mk">△</span>剥く・切る</td><td><span class="mk">◎</span>注ぐだけ</td><td class="is-us"><span class="mk">◎</span>解凍のみ</td></tr>
-        <tr><th>保存性</th><td><span class="mk">△</span>数日</td><td><span class="mk">○</span>長期</td><td class="is-us"><span class="mk">◎</span>冷凍で長期</td></tr>
-      </tbody>
-    </table>
-    <p class="note" style="margin-top:14px;">※一般的な製品特性に基づく比較です。</p>
-  </section>
-
-  <!-- ═════════ 9. お届けの流れ ═════════ -->
-  <section class="sec sec--cream">
-    <span class="eyebrow">DELIVERY</span>
-    <h2>ご自宅に届いてから、<br>召し上がるまで。</h2>
-    <!-- 公式ブログ「いつも感想を教えてくださらないお客さま」(2026/11/05)より -->
-    <div class="figure" style="margin-top:0;"><div class="crop crop--sq"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/0f2226b9e2571aea78654132dfed57f8.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="グラスに注いだ完全果実とスプーン"></div></div>
-    <ol class="flow">
-      <li><div><h3>冷凍クール便でお届け</h3><p>仕込み後すぐに急速冷凍し、鮮度を保ったまま冷凍クール便でお届けします。</p></div></li>
-      <li><div><h3>冷凍庫で保管</h3><p>届いたらそのまま冷凍庫へ。個包装なので場所を取りません。</p></div></li>
-      <li><div><h3>前夜に冷蔵庫へ移す</h3><p>召し上がる前夜に1袋を冷蔵庫へ。朝にはちょうどよい状態に解凍されます。</p></div></li>
-      <li><div><h3>器に移して、そのまま</h3><p>包丁も水も不要。お好みの器に移し、スプーンでお召し上がりください。</p></div></li>
-    </ol>
-  </section>
-
-  <!-- ═════════ 10. 定員制 ═════════ -->
-  <section class="sec">
-    <span class="eyebrow">LIMITED</span>
-    <div class="limit">
-      <h2 style="margin-bottom:24px;">毎月、定員制で<br>お届けしています。</h2>
-      <p>完全果実は、果実の選別から搾汁・充填まで、すべてを手作業で行っています。品質を守れる量だけをお作りするため、毎月のお届けは定員制とさせていただいております。</p>
-      <p>まずは「はじめてセット」で、その味わいをお確かめください。</p>
-      <div class="cta" style="margin-top:32px;">
-        <div class="cta__label">― 初回限定 ―</div>
-        <div class="cta__price">3,800<small>円（税込）</small></div>
-        <div class="cta__sub">定期便のご案内は下記をご確認ください</div>
-        <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-        <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═════════ 10-2. 定期便のご案内 ═════════ -->
-  <section class="sec sec--cream" id="subscription">
-    <span class="eyebrow">SUBSCRIPTION</span>
-    <h2>定期便のご案内</h2>
-    <!-- 公式ブログ「シーズンメニュー『いちご入り』」(2025/04/28)より -->
-    <div class="figure" style="margin-top:0;"><div class="crop crop--wide"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/bfb38a04befb6b49aa265443d32b512e.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="シーズンメニューに使う完熟摘みたていちご"></div></div>
-    <div class="terms">
-      <h3>基本システムと契約期間</h3>
-      <p>定期便は品質維持と手作業生産のため「定員制」となっております。</p>
-      <p>契約期間は<strong>1年間（全12回お届け）</strong>の継続コースです。<br><span class="note">※途中解約は原則としてお受けしておりません。</span></p>
-    </div>
-    <div class="terms">
-      <h3>万一の途中解約時の解約精算金</h3>
-      <p>やむを得ない事情で途中解約される場合は、お届け月数に応じた解約精算金が発生します。</p>
+  <!-- ═════════ 8. 手仕事と定員制の理由 ═════════ -->
+  <section class="sec prose" id="subscription">
+    <span class="eyebrow">CRAFT &amp; MEMBERSHIP</span>
+    <h2>「定員制」で<br>お届けする理由。</h2>
+    <div class="figure" style="margin-top:0;"><div class="crop crop--wide"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/bfb38a04befb6b49aa265443d32b512e.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="シーズンメニューに使う完熟摘みたていちご"></div></div>
+    <p>「完全果実」は、機械による大量生産ができません。果実ひとつひとつの状態を人の目と手で見極め、手作業で丁寧に仕上げているため、毎月お作りできる数には限りがございます。</p>
+    <p>そのため、毎月お届けする「定期便」は、定員制（1年間のご継続枠）とさせていただいております。それは、大切な原料を育てる生産者様と、長く続けてくださるお客様との信頼を守るための決断です。</p>
+    <div class="terms" style="margin-top:36px;">
+      <h3>定期便のご案内</h3>
       <table class="fee">
-        <tr><th>毎月24個コース</th><td>480円 × お届け月数</td></tr>
-        <tr><th>毎月30個コース</th><td>600円 × お届け月数</td></tr>
-        <tr><th>毎月36個コース</th><td>720円 × お届け月数</td></tr>
+        <tr><th>毎月24個コース</th><td>11,520円 ／ 月</td></tr>
+        <tr><th>毎月36個コース</th><td>17,280円 ／ 月</td></tr>
       </table>
-      <p class="note" style="margin:0;">例：36個コースを10ヶ月目まで受け取って途中解約する場合<br>720円 × 10ヶ月 ＝ 7,200円の精算</p>
-    </div>
-    <div class="terms" style="margin-bottom:0;">
-      <h3>定期便限定の4つの特典</h3>
+      <p>契約期間は1年間（全12回お届け）です。途中解約は原則としてお受けしておりません。やむを得ない事情で途中解約される場合は、お届け月数に応じた解約精算金（24個コース480円／30個コース600円／36個コース720円 × お届け月数）が発生します。</p>
+      <h3 style="margin-top:28px;">定期便の特典</h3>
       <ol class="perks">
-        <li><b>シーズンメニュー自動割り振り</b>いちご入り、桃入り、柿入り、ブルーベリー入り等の限定品が入荷した際、追加料金なしで優先同梱いたします。</li>
-        <li><b>2年目以降の更新割引</b>1年間継続後の更新時は、初年度より割安な継続価格（24個 10,800円/月〜）でご利用いただけます。</li>
-        <li><b>追加購入の特別価格</b>「家庭用12個パック」を定期便会員限定の特別価格（5,400円）でいつでも追加注文いただけます。</li>
+        <li><b>シーズンメニューの優先同梱</b>いちご入り、桃入り、柿入り、ブルーベリー入り等の限定品を、追加料金なしでお届けします。</li>
+        <li><b>2年目以降の更新価格</b>1年間ご継続後は、初年度より割安な継続価格（24個 10,800円/月〜）でご利用いただけます。</li>
+        <li><b>家庭用12個パックの会員価格</b>定期便会員限定の価格（5,400円）で、いつでも追加注文いただけます。</li>
         <li><b>全国一律 送料サービス</b>何点ご購入いただいても追加送料はかかりません。<span class="note">（※北海道・九州・沖縄の地域別送料を除く）</span></li>
       </ol>
     </div>
+    <p class="price-line">ご紹介でお越しの皆さまには、まずはお手元で<br>その違いをお確かめいただけるよう、<br>初回限りの「はじめてセット」をご用意しております。</p>
   </section>
 
-  <!-- ═════════ 11. Q&A ═════════ -->
+  <!-- ═════════ 9. FAQ ═════════ -->
   <section class="sec sec--cream">
     <span class="eyebrow">Q &amp; A</span>
     <h2>よくあるご質問</h2>
     <div class="faq">
       <details>
-        <summary>果物の糖分が気になります。</summary>
-        <div class="ans"><p>完全果実は砂糖を一切加えておらず、甘みは果実由来のものだけです。また果肉・皮由来の食物繊維を残しているため、液体のジュースに比べ、ゆっくりと召し上がっていただけます。1袋（180g）あたり106.2kcalです。糖分の摂取に制限がある方は、かかりつけ医にご相談ください。</p></div>
-      </details>
-      <details>
-        <summary>賞味期限はどのくらいですか？</summary>
-        <div class="ans"><p>冷凍（-18℃以下）保存で製造日より18ヶ月です。解凍後は冷蔵で保存し、当日中にお召し上がりください。</p></div>
-      </details>
-      <details>
         <summary>どうやって解凍すればよいですか？</summary>
         <div class="ans"><p>召し上がる前夜に冷蔵庫へ移していただくのがおすすめです。お急ぎの場合は、袋のまま流水に10〜15分ほど浸してください。電子レンジでの加熱解凍はお控えください。</p></div>
       </details>
       <details>
-        <summary>いつ食べるのがおすすめですか？</summary>
-        <div class="ans"><p>特に決まりはございませんが、多くの方が朝食の一品として取り入れています。ご自身の生活リズムに合わせてお楽しみください。</p></div>
+        <summary>賞味期限はどのくらいですか？</summary>
+        <div class="ans"><p>冷凍（-18℃以下）保存で18ヶ月です。解凍後は冷蔵で保存し、当日中にお召し上がりください。</p></div>
       </details>
       <details>
-        <summary>定期便の途中解約はできますか？</summary>
-        <div class="ans"><p>定期便は1年間（全12回お届け）の継続コースのため、途中解約は原則としてお受けしておりません。やむを得ない事情で途中解約される場合は、コースに応じた解約精算金（24個コース480円／30個コース600円／36個コース720円 × お届け月数）が発生します。詳しくは上記「定期便のご案内」をご確認ください。</p></div>
+        <summary>果物の糖分が気になります。</summary>
+        <div class="ans"><p>砂糖は一切加えておらず、甘みは果実由来のものだけです。1袋（180g）あたり106.2kcalです。糖分の摂取に制限がある方は、かかりつけ医にご相談ください。</p></div>
+      </details>
+      <details>
+        <summary>はじめてセットの内容を教えてください。</summary>
+        <div class="ans"><p>8個入りで3,800円（税込）です。初回限定のため、お一人様1回限りのご購入とさせていただいております。</p></div>
+      </details>
+      <details>
+        <summary>定期便の仕組みを教えてください。</summary>
+        <div class="ans"><p>手作業生産のため定員制で、1年間（全12回お届け）の継続コースです。毎月24個（11,520円）〜36個（17,280円）のコースがございます。途中解約は原則としてお受けしておりません。詳しくは上記「定期便のご案内」をご覧ください。</p></div>
       </details>
     </div>
   </section>
 
-  <!-- ═════════ 12. 開発者ストーリー ═════════ -->
-  <section class="sec story">
-    <span class="eyebrow">OUR STORY</span>
-    <h2>大病を経て、<br>果物に救われた。</h2>
-    <!-- ★要アップロード：images/founder_miyamoto.jpg をBASEにアップロードし、そのURLに差し替えてください -->
-    <figure class="founder" style="margin-left:auto; margin-right:auto;">
-      <img src="images/founder_miyamoto.jpg" alt="完全果実のパウチを籠に入れて持つ、deltaフルーツ研究所 所長 宮本健">
-      <figcaption>deltaフルーツ研究所 所長　宮本 健</figcaption>
-    </figure>
-
-    <p>2012年。deltaフルーツ研究所の宮本健は、生死をさまよう大病――急性血液がんを患いました。</p>
-    <p>闘病の中で食の大切さを痛感していたとき、親しい動物研究学者から、ひとつの事実を知らされます。</p>
-    <p class="quote">「葉・実・根を生食する<br>野生の日本猿には、<br>病気がない。」</p>
-    <!-- 公式ブログ「フルーツの誤解」(2023/08/18)より -->
-    <div class="monkey">
-      <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/94213a332af36b05f988c9c37f473ec3.jpg" alt="大分県・高崎山のニホンザルの子ども">
-      <p class="caption">高崎山（大分県）のニホンザル<br>所長・宮本 撮影</p>
-    </div>
-    <p>自ら野菜や果物の生食を実践したところ、特に果物を食べたとき、身体が劇的に喜ぶのを実感。宮本は健康を取り戻しました。</p>
-    <p>「自分を救ってくれた果物で、病気療養中の方からアスリートのコンディション向上まで、世の中のお役に立ちたい」――その強い想いが、完全果実の原点です。</p>
-
-    <h3>妥協なき製法と、素材へのこだわり</h3>
-    <ul class="points">
-      <li><b>ミキサー不使用・非加熱製法</b>ミキサーの摩擦熱による食物繊維の破壊や酵素の失活を防ぐため、スロージューサーと手作業ですり潰し、絶妙な「粒感（食物繊維）」を残しています。</li>
-      <li><b>皮と種まで丸ごと</b>栄養が最も集中する長野県産サンふじの皮や種付近まで、丸ごと使用しています。</li>
-      <li><!-- 公式ブログ「冬場のバナナの管理は難しい」(2024/04/04)より -->
-        <div class="crop crop--wide points__img"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/36c58f54da812fbd290795eb7fa7d1cf.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="バナナ農園で収穫されるバナナ"></div>
-        <b>国産85%・生産者直送</b>生産者の努力が報われるよう、無選別果実を買い取り。バナナは在日エクアドル大使館の協力により、高品質なエクアドル産有機バナナを採用しています。</li>
-      <li><b>加水ゼロ・砂糖ゼロ・保存料ゼロ</b>果実以外のものを加えないことを、徹頭徹尾貫いています。</li>
-    </ul>
-    <div class="sign">deltaフルーツ研究所 所長<b>宮本 健</b></div>
-  </section>
-
-  <!-- ═════════ Final CTA ═════════ -->
+  <!-- ═════════ 10. 結び ═════════ -->
   <section class="sec sec--dark">
-    <!-- 公式ブログ「地味な改良の積み重ね」(2025/07/18)より -->
-    <div class="figure" style="margin-top:-88px; margin-bottom:56px;"><div class="crop crop--wide"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/9c4974e9bf5b0cf3fff109ebcd78f1b8.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="グラスに注いだ3種の完全果実"></div></div>
+    <div class="figure" style="margin-top:-88px; margin-bottom:56px;"><div class="crop crop--wide"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/9c4974e9bf5b0cf3fff109ebcd78f1b8.jpg?imformat=generic&amp;q=90&amp;im=Resize,width=1280,type=normal" alt="グラスに注いだ3種の完全果実"></div></div>
     <span class="eyebrow">BEGIN</span>
-    <h2>本物を知る方の、<br>新しい朝の習慣に。</h2>
-    <div class="cta" style="margin-top:0;">
+    <h2>まずは、あなたのお手元で。</h2>
+    <p class="lead">ご紹介くださった方が感じた違いを、<br>ご自身の舌と身体でお確かめください。</p>
+    <div class="cta">
       <div class="cta__label">― 初回限定 ―</div>
       <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
-      <div class="cta__sub" style="color:#D9D4C7;">毎月定員制・なくなり次第、次月のご案内となります</div>
-      <!-- ★差し替え：BASEの「はじめてセット」商品URL -->
-      <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを申し込む</a>
+      <div class="cta__sub" style="color:#D9D4C7;">8個入 ／ お一人様1回限り</div>
+      <a class="btn" href="https://fruitspuree.official.ec/items/95724894">はじめてセットを試す</a>
     </div>
   </section>
 
