@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完全果実 ページ確認用</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 静かで丁寧な確認用の額縁。主役は中のページ。
+IDEA: 試作品を並べて見る、仕立て屋の検品台。
+PICTURE: 実物のページそのもの（スマホの枠、またはパソコン画面）。
+COLOUR and TYPE: 深緑の帯にマットゴールド。見出し Shippori Mincho、操作は Noto Sans JP。
+LAYOUT: 上に細い操作帯、下いっぱいに実物。スマホで開いたときは実物をそのまま全幅で。
+*/
+:root{color-scheme:light dark;--bar:#4A5D4E;--gold:#C5A059;--bg:light-dark(#ECEAE5,#1b1d1c);--ink:light-dark(#2B2B2B,#ECE9E2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Noto Sans JP',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--bar);color:#fff;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+h1{font:500 17px/1.3 'Shippori Mincho',serif;margin:0;letter-spacing:.04em}
+.seg{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;margin-left:auto}
+.seg button{min-height:40px;padding:0 16px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1f1f1f}
+.seg button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.note{width:100%;font-size:13px;color:#dfe6e0;margin:0}
+.stage{flex:1;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding:18px 12px}
+.phone{width:390px;max-width:100%;height:100%;border:10px solid #1f1f1f;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.pc{width:100%;height:100%;position:relative;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.14);border-radius:6px}
+.pc iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0;display:block}
+.full .stage{padding:0}
+.full .phone{border:0;border-radius:0;width:100%;box-shadow:none}
+@media(max-width:600px){h1{font-size:15px}.seg button{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>完全果実 紹介限定ページ　確認用</h1>
+  <div class="seg" role="group" aria-label="表示の切り替え">
+    <button type="button" id="b-sp" aria-pressed="true">スマホ表示</button>
+    <button type="button" id="b-pc" aria-pressed="false">パソコン表示</button>
+  </div>
+  <p class="note" id="note">下の画面をスクロールしてご確認ください。購入ボタンは実際の「はじめてセット」の商品ページが別画面で開きます。</p>
+</header>
+<div class="stage" id="stage"></div>
+
+<script>
+{
+const stage=document.getElementById('stage');
+const bSp=document.getElementById('b-sp'),bPc=document.getElementById('b-pc');
+const PCW=1280;
+let mode='sp';
+function render(){
+  bSp.setAttribute('aria-pressed',mode==='sp');bPc.setAttribute('aria-pressed',mode==='pc');
+  const narrow=window.innerWidth<600;
+  document.body.classList.toggle('full',mode==='sp'&&narrow);
+  stage.innerHTML='';
+  if(mode==='sp'){
+    const f=document.createElement('div');f.className='phone';
+    const i=document.createElement('iframe');i.src='lp.html';i.title='スマホでの表示';
+    f.append(i);stage.append(f);
+  }else{
+    const f=document.createElement('div');f.className='pc';stage.append(f);
+    const i=document.createElement('iframe');i.src='lp.html';i.title='パソコンでの表示';f.append(i);
+    const fit=()=>{const w=f.clientWidth,h=f.clientHeight;const s=Math.min(1,w/PCW);i.style.width=PCW+'px';i.style.height=(h/s)+'px';i.style.transform='scale('+s+')';};
+    fit();const ro=new ResizeObserver(fit);ro.observe(f);
+  }
+  try{localStorage.setItem('lpPreviewMode',mode)}catch(e){}
+}
+bSp.addEventListener('click',()=>{mode='sp';render()});
+bPc.addEventListener('click',()=>{mode='pc';render()});
+try{const m=localStorage.getItem('lpPreviewMode');if(m==='sp'||m==='pc')mode=m;else mode=window.innerWidth<600?'sp':'pc'}catch(e){mode=window.innerWidth<600?'sp':'pc'}
+let last=window.innerWidth<600;
+window.addEventListener('resize',()=>{const n=window.innerWidth<600;if(n!==last){last=n;render()}});
+render();
+}
+</script>
+</body>
+</html>

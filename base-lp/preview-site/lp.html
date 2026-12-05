@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>完全果実 紹介限定ページ</title><style>body{margin:0;background:#fff;}</style></head><body><!--
+  完全果実 L2（紹介経由専用 販売ページ）／BASE貼り付け用・単一HTML
+  ─────────────────────────────────────────
+  ・このブロックを丸ごと BASE の「HTML編集 / フリースペース」へ貼り付けてください。
+  ・CSSはすべて .lx-lp 配下に限定（BASEテーマに影響しません）。JavaScript不使用。
+  ・★要アップロード：宮本所長の写真（images/founder_miyamoto.jpg）をBASEにアップし、URLを差し替えてください。
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+.lx-lp{
+  --bg:#FAFAFA; --ink:#2B2B2B; --muted:#6B6B6B; --gold:#C5A059; --green:#4A5D4E;
+  --line:#E6E1D8; --paper:#FFFFFF; --cream:#F4F0E8;
+  --serif:'Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:300;
+  font-size:15px; line-height:2; letter-spacing:.06em;
+  max-width:760px; margin:0 auto; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.lx-lp *,.lx-lp *::before,.lx-lp *::after{box-sizing:border-box;}
+.lx-lp img{display:block; width:100%; height:auto;}
+.lx-lp p{margin:0 0 1.2em;}
+.lx-lp a{color:inherit; text-decoration:none;}
+
+/* ── Section scaffold ── */
+.lx-lp .sec{padding:88px 28px;}
+.lx-lp .sec--cream{background:var(--cream);}
+.lx-lp .sec--dark{background:var(--green); color:#F4F0E8;}
+.lx-lp .eyebrow{display:block; font-family:var(--serif); font-size:11px; letter-spacing:.4em; color:var(--gold); text-align:center; margin-bottom:18px;}
+.lx-lp .eyebrow::after{content:""; display:block; width:28px; height:1px; background:var(--gold); margin:16px auto 0;}
+.lx-lp h2{font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.75; letter-spacing:.06em; text-align:center; margin:0 0 40px;}
+.lx-lp h3{font-family:var(--serif); font-weight:500; font-size:18px; line-height:1.7; letter-spacing:.08em; margin:0 0 14px;}
+.lx-lp .lead{text-align:center; color:var(--muted);}
+.lx-lp .sec--dark .lead{color:#D9D4C7;}
+.lx-lp .gold{color:var(--gold);}
+.lx-lp .note{font-size:11px; color:var(--muted); line-height:1.8; letter-spacing:.03em;}
+.lx-lp .figure{margin:36px -28px;}
+
+/* ── CTA ── */
+.lx-lp .cta{text-align:center; margin-top:44px;}
+.lx-lp .cta__label{font-family:var(--serif); font-size:13px; letter-spacing:.2em; color:var(--gold); margin-bottom:8px;}
+.lx-lp .cta__price{font-family:var(--serif); font-size:30px; letter-spacing:.06em; margin-bottom:4px;}
+.lx-lp .cta__price small{font-size:13px; margin-left:4px;}
+.lx-lp .cta__sub{font-size:12px; color:var(--muted); margin-bottom:22px;}
+.lx-lp .btn{display:block; max-width:420px; margin:0 auto; padding:22px 20px; background:var(--ink); color:#FAFAFA !important;
+  font-family:var(--serif); font-size:15px; letter-spacing:.14em; white-space:nowrap; border:1px solid var(--ink); transition:background .4s,color .4s;}
+.lx-lp .btn::after{content:"→"; margin-left:14px; color:var(--gold);}
+.lx-lp .btn:hover{background:transparent; color:var(--ink) !important;}
+.lx-lp .sec--dark .btn{background:var(--gold); border-color:var(--gold); color:#fff !important;}
+
+/* ── 1. FV ── */
+.lx-lp .fv{position:relative; text-align:center; padding:0 0 72px; background:var(--bg);}
+.lx-lp .fv__brand{font-family:var(--serif); font-size:12px; letter-spacing:.6em; padding:26px 0; color:var(--ink);}
+.lx-lp .fv__img{position:relative; overflow:hidden; aspect-ratio:825/1025; max-width:520px; margin:0 auto;}
+.lx-lp .fv__img img{width:130.91%; max-width:none; margin-left:-15.76%;}
+.lx-lp .fv__copy{padding:48px 28px 0;}
+.lx-lp .fv__pre{font-family:var(--serif); font-size:14px; letter-spacing:.4em; color:var(--gold); margin-bottom:18px;}
+.lx-lp .fv__title{font-family:var(--serif); font-weight:500; font-size:25px; line-height:1.85; letter-spacing:.1em; margin:0 0 28px;}
+.lx-lp .badges{display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:0 0 8px;}
+.lx-lp .badge{border:1px solid var(--gold); color:var(--ink); font-family:var(--serif); font-size:12px; letter-spacing:.14em; padding:10px 16px; line-height:1.5;}
+.lx-lp .badge b{display:block; color:var(--gold); font-weight:500; font-size:10px; letter-spacing:.3em;}
+
+/* ── 2. Problem ── */
+.lx-lp .pains{list-style:none; margin:0 0 36px; padding:0; border-top:1px solid var(--line);}
+.lx-lp .pains li{padding:20px 4px 20px 36px; border-bottom:1px solid var(--line); position:relative; font-size:14px; line-height:1.9;}
+.lx-lp .pains li::before{content:""; position:absolute; left:6px; top:31px; width:14px; height:1px; background:var(--gold);}
+.lx-lp .callout{background:var(--paper); border-left:2px solid var(--gold); padding:28px 26px; font-size:14px;}
+.lx-lp .callout p:last-child{margin:0;}
+
+/* ── 3. Solution ── */
+.lx-lp .pillars{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px;}
+.lx-lp .pillar{background:var(--paper); padding:30px 14px; text-align:center;}
+.lx-lp .pillar__k{font-family:var(--serif); font-size:20px; letter-spacing:.14em; color:var(--green); line-height:1.5;}
+.lx-lp .pillar__s{font-size:11px; color:var(--muted); letter-spacing:.1em; line-height:1.7; margin-top:6px;}
+
+/* ── 4. Voices ── */
+.lx-lp .voices{display:grid; gap:24px;}
+.lx-lp .voice{background:var(--paper); padding:36px 28px; position:relative; border:1px solid var(--line);}
+.lx-lp .voice::before{content:"“"; position:absolute; top:6px; left:18px; font-family:var(--serif); font-size:56px; color:var(--gold); line-height:1;}
+.lx-lp .voice__head{display:flex; align-items:center; gap:16px; margin-bottom:18px;}
+.lx-lp .voice__head img{width:56px; height:56px; border-radius:50%; object-fit:cover; flex-shrink:0;}
+.lx-lp .voice__who{font-family:var(--serif); font-size:13px; line-height:1.6;}
+.lx-lp .voice__who span{display:block; font-size:11px; color:var(--muted); font-family:var(--sans);}
+.lx-lp .voice p{font-size:14px; margin:0;}
+
+/* ── 5. Nutrition ── */
+.lx-lp .spec{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:36px;}
+.lx-lp .spec div{background:var(--paper); padding:28px 10px; text-align:center;}
+.lx-lp .spec dt{font-size:11px; color:var(--muted); letter-spacing:.2em; margin-bottom:6px;}
+.lx-lp .spec dd{margin:0; font-family:var(--serif); font-size:28px; letter-spacing:.04em; line-height:1.3;}
+.lx-lp .spec dd small{font-size:13px; margin-left:2px;}
+.lx-lp .merits{display:grid; gap:20px;}
+.lx-lp .merit{display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:start;}
+.lx-lp .merit__n{font-family:var(--serif); font-size:26px; color:var(--gold); line-height:1.2;}
+.lx-lp .merit h3{font-size:16px; margin-bottom:6px;}
+.lx-lp .merit p{font-size:13px; margin:0; color:var(--muted);}
+
+/* ── 6. Craft ── */
+.lx-lp .craft{display:grid; gap:44px;}
+.lx-lp .craft__item img{margin-bottom:20px;}
+.lx-lp .craft__tag{font-family:var(--serif); font-size:11px; letter-spacing:.3em; color:var(--gold);}
+.lx-lp .craft__item p{font-size:14px;}
+
+/* ── 7. Expert ── */
+.lx-lp .expert{display:grid; gap:28px;}
+.lx-lp .expert__card{background:rgba(255,255,255,.06); border:1px solid rgba(197,160,89,.5); padding:32px 26px;}
+.lx-lp .expert__card img{width:96px; height:96px; border-radius:50%; object-fit:cover; margin:0 auto 18px;}
+.lx-lp .expert__role{text-align:center; font-size:11px; letter-spacing:.2em; color:var(--gold);}
+.lx-lp .expert__name{text-align:center; font-family:var(--serif); font-size:17px; margin-bottom:18px;}
+.lx-lp .expert__card p{font-size:14px; color:#E9E4D8;}
+
+/* ── 8. Compare ── */
+.lx-lp .cmp{width:100%; border-collapse:collapse; font-size:12px; line-height:1.6; background:var(--paper);}
+.lx-lp .cmp th,.lx-lp .cmp td{border:1px solid var(--line); padding:14px 6px; text-align:center; vertical-align:middle;}
+.lx-lp .cmp thead th{font-family:var(--serif); font-weight:500; font-size:12px; background:var(--cream);}
+.lx-lp .cmp thead th.is-us{background:var(--green); color:#fff;}
+.lx-lp .cmp tbody th{font-weight:400; color:var(--muted); width:24%; font-size:11px;}
+.lx-lp .cmp td.is-us{background:#F7F3EA; font-weight:500;}
+.lx-lp .cmp .mk{display:block; font-family:var(--serif); font-size:18px; line-height:1.2; margin-bottom:2px;}
+.lx-lp .cmp td.is-us .mk{color:var(--gold);}
+
+/* ── 9. Flow ── */
+.lx-lp .flow{list-style:none; padding:0; margin:0; counter-reset:flow;}
+.lx-lp .flow li{counter-increment:flow; display:grid; grid-template-columns:64px 1fr; gap:18px; padding:26px 0; border-bottom:1px solid var(--line);}
+.lx-lp .flow li:first-child{border-top:1px solid var(--line);}
+.lx-lp .flow li::before{content:"0" counter(flow); font-family:var(--serif); font-size:28px; color:var(--gold); line-height:1.2;}
+.lx-lp .flow h3{font-size:16px; margin-bottom:4px;}
+.lx-lp .flow p{font-size:13px; color:var(--muted); margin:0;}
+
+/* ── 10. Scarcity ── */
+.lx-lp .limit{border:1px solid var(--gold); padding:44px 26px; text-align:center; background:var(--paper); position:relative;}
+.lx-lp .limit::before,.lx-lp .limit::after{content:""; position:absolute; inset:6px; border:1px solid var(--line); pointer-events:none;}
+.lx-lp .limit::after{display:none;}
+.lx-lp .limit p{font-size:14px;}
+
+/* ── 11. FAQ ── */
+.lx-lp .faq{border-top:1px solid var(--line);}
+.lx-lp .faq details{border-bottom:1px solid var(--line);}
+.lx-lp .faq summary{list-style:none; cursor:pointer; padding:24px 40px 24px 36px; position:relative; font-family:var(--serif); font-size:15px; line-height:1.8;}
+.lx-lp .faq summary::-webkit-details-marker{display:none;}
+.lx-lp .faq summary::before{content:"Q"; position:absolute; left:4px; top:22px; color:var(--gold); font-size:17px;}
+.lx-lp .faq summary::after{content:"+"; position:absolute; right:8px; top:20px; font-size:20px; color:var(--gold); transition:transform .3s;}
+.lx-lp .faq details[open] summary::after{transform:rotate(45deg);}
+.lx-lp .faq .ans{padding:0 8px 26px 36px; font-size:14px; color:var(--muted); position:relative;}
+.lx-lp .faq .ans::before{content:"A"; position:absolute; left:4px; top:0; font-family:var(--serif); color:var(--green); font-size:17px;}
+.lx-lp .faq .ans p:last-child{margin:0;}
+
+/* ── 12. Story ── */
+.lx-lp .story p{font-size:14px; line-height:2.2;}
+.lx-lp .story .quote{font-family:var(--serif); font-size:19px; line-height:2; text-align:center; margin:44px 0; letter-spacing:.12em;}
+.lx-lp .sign{text-align:right; font-family:var(--serif); font-size:13px; margin-top:32px;}
+.lx-lp .sign b{display:block; font-size:20px; font-weight:500; letter-spacing:.3em;}
+
+.lx-lp .foot{padding:40px 28px 56px; text-align:center;}
+
+/* ── Voices (rev) ── */
+.lx-lp .voice__cat{font-family:var(--serif); font-size:11px; letter-spacing:.3em; color:var(--gold); margin-bottom:10px;}
+.lx-lp .voice__name{font-family:var(--serif); font-size:16px; line-height:1.7; margin-bottom:14px;}
+.lx-lp .voice__name span{display:block; font-family:var(--sans); font-size:11px; color:var(--muted); letter-spacing:.1em;}
+.lx-lp .voice + .voice{margin-top:0;}
+.lx-lp .voice blockquote{margin:0 0 18px; font-size:14px; line-height:2;}
+.lx-lp .voice blockquote:last-child{margin-bottom:0;}
+.lx-lp .vlist{list-style:none; margin:0; padding:0;}
+.lx-lp .vlist li{font-family:var(--serif); font-size:14px; padding:14px 0; border-bottom:1px solid var(--line); line-height:1.8;}
+.lx-lp .vlist li:last-child{border-bottom:none;}
+.lx-lp .vlist li::before{content:"―"; color:var(--gold); margin-right:10px;}
+/* ── Expert (rev) ── */
+.lx-lp .expert__icon{width:72px; height:72px; margin:0 auto 18px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:12px; letter-spacing:.1em; color:var(--gold);}
+.lx-lp .expert__kana{display:block; font-size:11px; color:#BFC7BF; letter-spacing:.2em;}
+/* ── Story (rev) ── */
+.lx-lp .story h3{margin-top:48px; text-align:center;}
+.lx-lp .points{list-style:none; padding:0; margin:24px 0 0; border-top:1px solid var(--line);}
+.lx-lp .points li{padding:22px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:2;}
+.lx-lp .points b{display:block; font-family:var(--serif); font-weight:500; font-size:15px; color:var(--green); margin-bottom:4px;}
+/* ── Subscription terms ── */
+.lx-lp .terms{background:var(--paper); border:1px solid var(--line); padding:32px 24px; margin-bottom:28px;}
+.lx-lp .terms h3{font-size:16px; text-align:center; margin-bottom:20px;}
+.lx-lp .terms p{font-size:13px;}
+.lx-lp .fee{width:100%; border-collapse:collapse; font-size:13px; margin:8px 0 14px;}
+.lx-lp .fee th,.lx-lp .fee td{border-bottom:1px solid var(--line); padding:12px 6px; text-align:left; font-weight:400;}
+.lx-lp .fee td{text-align:right; font-family:var(--serif);}
+.lx-lp .perks{list-style:none; padding:0; margin:0; counter-reset:perk;}
+.lx-lp .perks li{counter-increment:perk; position:relative; padding:18px 0 18px 44px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.9;}
+.lx-lp .perks li:last-child{border-bottom:none;}
+.lx-lp .perks li::before{content:counter(perk); position:absolute; left:0; top:16px; width:30px; height:30px; border:1px solid var(--gold); border-radius:50%; text-align:center; line-height:28px; font-family:var(--serif); color:var(--gold); font-size:14px;}
+.lx-lp .perks b{display:block; font-family:var(--serif); font-weight:500; font-size:15px; color:var(--ink);}
+
+/* ── Photo crops (公式画像の文字部分を避けて切り出し) ── */
+.lx-lp .crop{position:relative; overflow:hidden;}
+.lx-lp .crop img{position:absolute; left:0; width:100%; max-width:none; height:auto;}
+.lx-lp .crop--hand{aspect-ratio:1080/420;}
+.lx-lp .crop--hand img{top:-111%;}
+.lx-lp .crop--texture{aspect-ratio:1080/400;}
+.lx-lp .crop--texture img{top:-120%;}
+.lx-lp .expert__photo{width:104px; height:104px; border-radius:50%; overflow:hidden; margin:0 auto 18px; border:1px solid var(--gold);}
+.lx-lp .expert__card .expert__photo img{width:348%; max-width:none; height:auto; border-radius:0; object-fit:initial; margin:-24% 0 0 0;}
+.lx-lp .result{list-style:none; padding:0; margin:0 0 16px; border-top:1px solid rgba(197,160,89,.4);}
+.lx-lp .result li{padding:12px 0; border-bottom:1px solid rgba(197,160,89,.4); font-size:13px; line-height:1.8; color:#E9E4D8;}
+.lx-lp .result b{color:var(--gold); font-weight:400; font-family:var(--serif); margin-right:6px;}
+
+.lx-lp .caption{font-size:11px; color:var(--muted); text-align:center; letter-spacing:.08em; margin-top:10px; line-height:1.7;}
+.lx-lp .crop--sq{aspect-ratio:4/3;}
+.lx-lp .crop--sq img{top:50%; transform:translateY(-50%);}
+.lx-lp .voice__photo{margin:-36px -28px 22px;}
+.lx-lp .voice--photo::before{display:none;}
+.lx-lp .monkey{max-width:420px; margin:0 auto 36px;}
+
+.lx-lp .founder{max-width:440px; margin:0 auto 40px;}
+.lx-lp .founder figcaption{text-align:center; font-family:var(--serif); font-size:12px; letter-spacing:.2em; color:var(--muted); margin-top:-8px;}
+.lx-lp .crop--wide{aspect-ratio:16/9;}
+.lx-lp .crop--wide img{top:50%; transform:translateY(-50%);}
+.lx-lp .points__img{margin:0 0 18px;}
+
+/* ── L2 (紹介経由) 追加スタイル ── */
+.lx-lp .fv__lead{font-size:13px; color:var(--muted); line-height:2.1; margin:0 0 8px;}
+.lx-lp .prose p{font-size:14px; line-height:2.3;}
+.lx-lp .prose .em{font-family:var(--serif); font-size:18px; line-height:2; text-align:center; letter-spacing:.12em; margin:40px 0;}
+.lx-lp .aes{display:grid; gap:48px;}
+.lx-lp .aes__n{font-family:var(--serif); font-size:12px; letter-spacing:.3em; color:var(--gold); display:block; margin:18px 0 6px;}
+.lx-lp .aes p{font-size:14px; margin:0;}
+.lx-lp .scenes{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px;}
+.lx-lp .scene{background:var(--paper); padding:28px 24px;}
+.lx-lp .scene h3{font-size:16px; margin-bottom:6px;}
+.lx-lp .scene p{font-size:13px; color:var(--muted); margin:0;}
+.lx-lp .fv__title{font-size:21px; letter-spacing:.06em;}
+.lx-lp .cta__price{font-size:24px;}
+.lx-lp .price-line{font-family:var(--serif); text-align:center; font-size:14px; letter-spacing:.1em; margin:24px 0 0;}
+
+/* ── PC ── */
+@media (min-width:768px){
+  .lx-lp{font-size:16px;}
+  .lx-lp .sec{padding:120px 64px;}
+  .lx-lp .figure{margin:44px -64px;}
+  .lx-lp h2{font-size:28px;}
+  .lx-lp .fv__title{font-size:32px;}
+  .lx-lp .pillars{grid-template-columns:repeat(4,1fr);}
+  .lx-lp .spec{grid-template-columns:repeat(4,1fr);}
+  .lx-lp .cmp{font-size:13px;}
+  .lx-lp .cmp th,.lx-lp .cmp td{padding:18px 10px;}
+}
+</style>
+
+<div class="lx-lp">
+
+  <!-- ═════════ 1. ファーストビュー ═════════ -->
+  <section class="fv">
+    <div class="fv__brand">完 全 果 実</div>
+    <div class="fv__img">
+      <img src="img/1a3bea0cef.png" alt="完全果実 食べるフルーツジュース 生搾り、果汁と果肉だけ">
+    </div>
+    <div class="fv__copy">
+      <h1 class="fv__title">言葉はいらない。<br>包丁も、水さえも使わない、<br>100%生の果実をいただく至福。</h1>
+      <p class="fv__lead">砂糖ゼロ、加水ゼロ、加熱処理ゼロ。<br>完熟した果実を、職人の手で<br>そのままあなたのもとへ。</p>
+    <div class="cta">
+      <div class="cta__label">― 初回限定 ―</div>
+      <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
+      <div class="cta__sub">8個入 ／ お一人様1回限り</div>
+      <a class="btn" href="https://fruitspuree.official.ec/items/95724894" target="_blank" rel="noopener">はじめてセットを試す</a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 2. 余白の哲学 ═════════ -->
+  <section class="sec sec--cream prose">
+    <span class="eyebrow">PHILOSOPHY</span>
+    <h2>なぜ、私たちは<br>効率を捨てるのか。</h2>
+    <p>市販のジュースやゼリーの多くは、加熱殺菌やミキサーによる高速粉砕を経て作られます。それは効率よく大量に作るためには必要な工程ですが、熱に弱い繊細な酵素やビタミン、そして果実本来の豊かな食感は失われてしまいます。</p>
+    <p class="em">「完全果実」は、<br>その効率をすべて捨てました。</p>
+    <p>水を一滴も足さず、熱も加えません。長野県産のサンふじをはじめとする果実は、皮や種の、いちばん栄養が詰まった部位まで丸ごとスロージューサーにかけ、ミキサーを使わず手作業で、絶妙な粒感を残します。</p>
+    <p>それは、果実が持つ本来の生命力を、最も美しい状態で身体へ届けるための、唯一の方法だからです。</p>
+  </section>
+
+  <!-- ═════════ 3. 4つの美学 ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">FOUR AESTHETICS</span>
+    <h2>価値の源泉となる、<br>4つの美学。</h2>
+    <div class="aes">
+      <div>
+        <div class="crop crop--hand"><img src="img/4f86fb07f1.png" alt="手に持った完全果実のパウチ。果肉がぎっしり詰まっている"></div>
+        <span class="aes__n">01 ／ NON-HEATED</span>
+        <h3>非加熱抽出</h3>
+        <p>熱を一切加えず、スロージューサーでゆっくりと搾汁。ミキサーの摩擦熱も避け、酵素や熱に弱い栄養が損なわれないようにしています。</p>
+      </div>
+      <div>
+        <div class="crop crop--sq"><img src="img/45a305c672.jpg" alt="ファクトリーに届いた林檎のコンテナ"></div>
+        <span class="aes__n">02 ／ WHOLE FRUIT</span>
+        <h3>皮も種も、丸ごと</h3>
+        <p>栄養が最も集中する長野県産サンふじの皮や種の付近まで、丸ごと使用。果実の恵みを余すことなく閉じ込めます。</p>
+      </div>
+      <div>
+        <img src="img/9b545ba2ff.jpg" alt="海を望む斜面に実るみかん畑">
+        <span class="aes__n">03 ／ PURE HARMONY</span>
+        <h3>砂糖ゼロ・加水ゼロの調和</h3>
+        <p>甘みは果実のものだけ。愛媛県産みかん、瀬戸内産レモン、エクアドル産有機バナナ。生産者から直送される果実どうしの調和だけで、味わいを仕上げています。</p>
+      </div>
+      <div>
+        <div class="crop crop--texture"><img src="img/3ecead64d3.png" alt="果肉と種の粒感が残る完全果実の寄り写真"></div>
+        <span class="aes__n">04 ／ HANDCRAFTED TEXTURE</span>
+        <h3>手仕事の粒感</h3>
+        <p>機械で均一にせず、手作業ですり潰すことで残る、果肉と食物繊維の粒。飲むのではなく「食べる」果実の食感です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 4. 宮本健の物語 ═════════ -->
+  <section class="sec story">
+    <span class="eyebrow">OUR STORY</span>
+    <h2>命を救われた果実の力を、<br>あなたへ。</h2>
+    <!-- ★要アップロード：images/founder_miyamoto.jpg をBASEにアップロードし、そのURLに差し替えてください -->
+    <figure class="founder" style="margin-left:auto; margin-right:auto;">
+      <img src="img/founder.jpg" alt="完全果実のパウチを籠に入れて持つ、deltaフルーツ研究所 所長 宮本健">
+      <figcaption>deltaフルーツ研究所 所長　宮本 健</figcaption>
+    </figure>
+    <p>2012年、deltaフルーツ研究所の所長・宮本健は、生死をさまよう大病――急性血液がんを経験しました。</p>
+    <p>闘病の中で食のあり方を模索していたとき、親しい動物研究者から、ひとつの事実を知らされます。</p>
+    <p class="quote">「葉や実、根を生食する<br>野生のニホンザルには、<br>病気がない。」</p>
+    <div class="monkey">
+      <img src="img/01e208080d.jpg" alt="大分県・高崎山のニホンザルの子ども">
+      <p class="caption">高崎山（大分県）のニホンザル<br>所長・宮本 撮影</p>
+    </div>
+    <p>自ら生の果物や野菜を摂り入れる中で、とりわけ果実を食べたときに、身体の奥底から込み上げるような歓びを実感し、健康を取り戻していきました。</p>
+    <p class="quote" style="font-size:16px;">「自分を救ってくれた果実の力で、<br>体調に悩む方から、<br>極限のコンディションを求める方まで、<br>本物の栄養を届けたい。」</p>
+    <p>この原点があるからこそ、私たちは原料の一粒、一滴の製法に至るまで、一切の妥協を許さないのです。</p>
+    <div class="sign">deltaフルーツ研究所 所長<b>宮本 健</b></div>
+  </section>
+
+  <!-- ═════════ 5. 本物を知る人々の実感 ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">VOICES</span>
+    <h2>本物を知る人々の<br>実感を添えて。</h2>
+    <div class="voices">
+      <article class="voice" style="text-align:left;">
+        <div class="voice__cat">MEDICAL ／ 内科医</div>
+        <div style="display:flex; gap:18px; align-items:center; margin-bottom:16px;">
+          <div class="expert__photo" style="margin:0; flex-shrink:0; width:80px; height:80px;"><img src="img/3fad2d758c.png" alt="内科医 川瀬泰弘 先生" style="width:348%; max-width:none; height:auto; margin-top:-24%;"></div>
+          <div class="voice__name" style="margin:0;">川瀬 泰弘 先生<span>内科医 ／ 甲信越地方の総合病院 副院長</span></div>
+        </div>
+        <blockquote>「完全果実」を1ヶ月間毎日食べ続け、腸内環境の変化をご自身の身体で検証。腸内環境の健康度総合評価は「B」から「A」へ、腸内細菌の多様性スコアは6.38から6.55へ。ビフィズス菌は54%、フィーカリバクテリウムは7%増加しました。</blockquote>
+        <p class="note" style="margin:0;">※医師ご本人1名による検証結果です。効果には個人差があります。</p>
+      </article>
+      <article class="voice voice--photo">
+        <div class="voice__photo"><img src="img/77e6e68a22.jpg" alt="試合に勝利し手を挙げられる藤田炎村選手"></div>
+        <div class="voice__cat">PRO ATHLETES</div>
+        <div class="voice__name">プロボクサーの減量期に<span>比嘉大吾選手 ／ 藤田炎村選手</span></div>
+        <blockquote>過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を補給できるものとして活用されています。</blockquote>
+      </article>
+      <article class="voice">
+        <div class="voice__cat">FOOD PROFESSIONALS</div>
+        <div class="voice__name">町田成一 氏<span>うまいもん筆頭目利き人</span></div>
+        <blockquote>初夏の鹿児島で二日酔いと暑さに参っていた際、完全果実の鮮烈な美味しさに心身ともに蘇るのを実感しました。カラダ中に生気がみなぎる感覚を今も鮮明に覚えています。</blockquote>
+        <div class="voice__name">一流料理人による命名</div>
+        <blockquote>「これは飲むジュースではなく、『食べるフルーツジュース』である」</blockquote>
+      </article>
+      <article class="voice">
+        <div class="voice__cat">REGULAR CUSTOMERS</div>
+        <div class="voice__name">続けてくださる方々の声</div>
+        <ul class="vlist">
+          <li>「朝の目覚めがスッキリし、身体が軽くなった」</li>
+          <li>「睡眠の質が上がり、日中のパフォーマンスが安定した」</li>
+          <li>「長年悩んでいた便秘が解消され、お腹の調子が整った」</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note" style="margin-top:20px;">※個人の感想であり、効果・効能を保証するものではありません。</p>
+  </section>
+
+  <!-- ═════════ 6. 身体へのやさしさ ═════════ -->
+  <section class="sec">
+    <span class="eyebrow">NUTRITION</span>
+    <h2>身体へのやさしさを、<br>数字で添えて。</h2>
+    <dl class="spec">
+      <div><dt>内容量</dt><dd>180<small>g</small></dd></div>
+      <div><dt>エネルギー</dt><dd>106.2<small>kcal</small></dd></div>
+      <div><dt>脂質（100gあたり）</dt><dd>0.2<small>g</small></dd></div>
+      <div><dt>食塩相当量</dt><dd>0<small>g</small></dd></div>
+    </dl>
+    <div class="prose">
+      <p>果肉と皮に由来する不溶性・水溶性の食物繊維を、そのまま残しています。液体のジュースとは異なり、スプーンでゆっくりと召し上がれる果実です。</p>
+      <p>熱を加えないため、酵素や熱に弱い微量栄養素も、果実のままの姿で。数字は、身体が素直に喜ぶ感覚の、静かな裏付けにすぎません。</p>
+    </div>
+    <p class="note" style="margin-top:20px;">※エネルギーは1袋（180g）あたりの値です。本品は食品であり、医薬品ではありません。</p>
+  </section>
+
+  <!-- ═════════ 7. 日常への取り入れ方 ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">RITUAL</span>
+    <h2>日々の中に、<br>静かな習慣として。</h2>
+    <div class="figure" style="margin-top:0;"><div class="crop crop--sq"><img src="img/fa0d89d75d.jpg" alt="グラスに注いだ完全果実とスプーン"></div></div>
+    <div class="scenes">
+      <div class="scene"><h3>一日の始まりに</h3><p>前夜に冷蔵庫へ移しておけば、朝にはちょうどよい状態に。包丁も水も使わず、器に移すだけです。</p></div>
+      <div class="scene"><h3>静かな夜のリフレッシュに</h3><p>一日を終えたあとの、果実だけのやさしい甘み。</p></div>
+      <div class="scene"><h3>器に装う「すり流し」として</h3><p>お気に入りの器に装えば、食卓の一品に。果肉の粒感と香りを、スプーンでお愉しみください。</p></div>
+    </div>
+  </section>
+
+  <!-- ═════════ 8. 手仕事と定員制の理由 ═════════ -->
+  <section class="sec prose" id="subscription">
+    <span class="eyebrow">CRAFT &amp; MEMBERSHIP</span>
+    <h2>「定員制」で<br>お届けする理由。</h2>
+    <div class="figure" style="margin-top:0;"><div class="crop crop--wide"><img src="img/8d8f03a787.jpg" alt="シーズンメニューに使う完熟摘みたていちご"></div></div>
+    <p>「完全果実」は、機械による大量生産ができません。果実ひとつひとつの状態を人の目と手で見極め、手作業で丁寧に仕上げているため、毎月お作りできる数には限りがございます。</p>
+    <p>そのため、毎月お届けする「定期便」は、定員制（1年間のご継続枠）とさせていただいております。それは、大切な原料を育てる生産者様と、長く続けてくださるお客様との信頼を守るための決断です。</p>
+    <!-- 料金表：従来版の「定期便のご案内」をそのまま使用 -->
+    <div style="margin-top:36px;"></div>
+    <div class="terms">
+      <h3>基本システムと契約期間</h3>
+      <p>定期便は品質維持と手作業生産のため「定員制」となっております。</p>
+      <p>契約期間は<strong>1年間（全12回お届け）</strong>の継続コースです。<br><span class="note">※途中解約は原則としてお受けしておりません。</span></p>
+    </div>
+    <div class="terms">
+      <h3>万一の途中解約時の解約精算金</h3>
+      <p>やむを得ない事情で途中解約される場合は、お届け月数に応じた解約精算金が発生します。</p>
+      <table class="fee">
+        <tr><th>毎月24個コース</th><td>480円 × お届け月数</td></tr>
+        <tr><th>毎月30個コース</th><td>600円 × お届け月数</td></tr>
+        <tr><th>毎月36個コース</th><td>720円 × お届け月数</td></tr>
+      </table>
+      <p class="note" style="margin:0;">例：36個コースを10ヶ月目まで受け取って途中解約する場合<br>720円 × 10ヶ月 ＝ 7,200円の精算</p>
+    </div>
+    <div class="terms" style="margin-bottom:0;">
+      <h3>定期便限定の4つの特典</h3>
+      <ol class="perks">
+        <li><b>シーズンメニュー自動割り振り</b>いちご入り、桃入り、柿入り、ブルーベリー入り等の限定品が入荷した際、追加料金なしで優先同梱いたします。</li>
+        <li><b>2年目以降の更新割引</b>1年間継続後の更新時は、初年度より割安な継続価格（24個 10,800円/月〜）でご利用いただけます。</li>
+        <li><b>追加購入の特別価格</b>「家庭用12個パック」を定期便会員限定の特別価格（5,400円）でいつでも追加注文いただけます。</li>
+        <li><b>全国一律 送料サービス</b>何点ご購入いただいても追加送料はかかりません。<span class="note">（※北海道・九州・沖縄の地域別送料を除く）</span></li>
+      </ol>
+    </div>
+    <p class="price-line">ご紹介でお越しの皆さまには、まずはお手元で<br>その違いをお確かめいただけるよう、<br>初回限りの「はじめてセット」をご用意しております。</p>
+  </section>
+
+  <!-- ═════════ 9. FAQ ═════════ -->
+  <section class="sec sec--cream">
+    <span class="eyebrow">Q &amp; A</span>
+    <h2>よくあるご質問</h2>
+    <div class="faq">
+      <details>
+        <summary>どうやって解凍すればよいですか？</summary>
+        <div class="ans"><p>召し上がる前夜に冷蔵庫へ移していただくのがおすすめです。お急ぎの場合は、袋のまま流水に10〜15分ほど浸してください。電子レンジでの加熱解凍はお控えください。</p></div>
+      </details>
+      <details>
+        <summary>賞味期限はどのくらいですか？</summary>
+        <div class="ans"><p>冷凍（-18℃以下）保存で18ヶ月です。解凍後は冷蔵で保存し、当日中にお召し上がりください。</p></div>
+      </details>
+      <details>
+        <summary>果物の糖分が気になります。</summary>
+        <div class="ans"><p>砂糖は一切加えておらず、甘みは果実由来のものだけです。1袋（180g）あたり106.2kcalです。糖分の摂取に制限がある方は、かかりつけ医にご相談ください。</p></div>
+      </details>
+      <details>
+        <summary>はじめてセットの内容を教えてください。</summary>
+        <div class="ans"><p>8個入りで3,800円（税込）です。初回限定のため、お一人様1回限りのご購入とさせていただいております。</p></div>
+      </details>
+      <details>
+        <summary>定期便の途中解約はできますか？</summary>
+        <div class="ans"><p>定期便は1年間（全12回お届け）の継続コースのため、途中解約は原則としてお受けしておりません。やむを得ない事情で途中解約される場合は、コースに応じた解約精算金（24個コース480円／30個コース600円／36個コース720円 × お届け月数）が発生します。詳しくは上記「定期便のご案内」をご確認ください。</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ═════════ 10. 結び ═════════ -->
+  <section class="sec sec--dark">
+    <div class="figure" style="margin-top:-88px; margin-bottom:56px;"><div class="crop crop--wide"><img src="img/31c15dc8e3.jpg" alt="グラスに注いだ3種の完全果実"></div></div>
+    <span class="eyebrow">BEGIN</span>
+    <h2>まずは、あなたのお手元で。</h2>
+    <p class="lead">ご紹介くださった方が感じた違いを、<br>ご自身の舌と身体でお確かめください。</p>
+    <div class="cta">
+      <div class="cta__label">― 初回限定 ―</div>
+      <div class="cta__price">はじめてセット 3,800<small>円（税込）</small></div>
+      <div class="cta__sub" style="color:#D9D4C7;">8個入 ／ お一人様1回限り</div>
+      <a class="btn" href="https://fruitspuree.official.ec/items/95724894" target="_blank" rel="noopener">はじめてセットを試す</a>
+    </div>
+  </section>
+
+  <div class="foot note">
+    ※本品は食品であり、疾病の診断・治療・予防を目的としたものではありません。<br>
+    ※お客様の声・専門家のコメントは個人の見解であり、効果を保証するものではありません。
+  </div>
+
+</div>
+</body></html>
