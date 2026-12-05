@@ -200,6 +200,13 @@
 .lx-lp .result li{padding:12px 0; border-bottom:1px solid rgba(197,160,89,.4); font-size:13px; line-height:1.8; color:#E9E4D8;}
 .lx-lp .result b{color:var(--gold); font-weight:400; font-family:var(--serif); margin-right:6px;}
 
+.lx-lp .caption{font-size:11px; color:var(--muted); text-align:center; letter-spacing:.08em; margin-top:10px; line-height:1.7;}
+.lx-lp .crop--sq{aspect-ratio:4/3;}
+.lx-lp .crop--sq img{top:50%; transform:translateY(-50%);}
+.lx-lp .voice__photo{margin:-36px -28px 22px;}
+.lx-lp .voice--photo::before{display:none;}
+.lx-lp .monkey{max-width:420px; margin:0 auto 36px;}
+
 /* ── PC ── */
 @media (min-width:768px){
   .lx-lp{font-size:16px;}
@@ -279,7 +286,9 @@
     <span class="eyebrow">VOICES</span>
     <h2>食と身体を知る人たちに、<br>選ばれています。</h2>
     <div class="voices">
-      <article class="voice">
+      <article class="voice voice--photo">
+        <!-- 公式ブログ「プロボクサー藤田炎村選手」(2025/09/26)より（撮影クレジット入り） -->
+        <div class="voice__photo"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/f183ea76414085436ab0810422e8c5c5.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="試合に勝利し手を挙げられる藤田炎村選手"></div>
         <div class="voice__cat">PRO ATHLETES</div>
         <div class="voice__name">プロボクサーの減量期に採用<span>比嘉大吾選手 ／ 藤田炎村選手</span></div>
         <blockquote>過酷な減量期でも胃腸に負担をかけず、質の高いエネルギーと水分を即座に補給できる必須ツールとして活用されています。</blockquote>
@@ -338,15 +347,15 @@
     <h2>産地を選び、<br>ひとつずつ、手で仕込む。</h2>
     <div class="craft">
       <div class="craft__item">
-        <!-- ★差し替え：林檎の産地・畑の写真 -->
-        <img src="https://placehold.co/800x520/E4DCCB/8A7A5A?text=Apple" alt="長野県の林檎畑で実るサンふじ">
+        <!-- 公式ブログ「リンゴ」(2025/01/24)より -->
+        <div class="crop crop--sq" style="margin-bottom:20px;"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/be405a73a3c33ea95192d4e7e07310b0.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="ファクトリーに届いた林檎のコンテナ"></div>
         <span class="craft__tag">NAGANO ／ APPLE</span>
         <h3>長野県産サンふじを、皮も種も丸ごと</h3>
         <p>寒暖差が育む蜜入りのサンふじを、皮と種まで丸ごと使用。果実が持つ恵みを余すことなく閉じ込めます。</p>
       </div>
       <div class="craft__item">
-        <!-- ★差し替え：柑橘の写真 -->
-        <img src="https://placehold.co/800x520/E9DFC6/8A7A5A?text=Citrus" alt="愛媛のみかんと瀬戸内のレモン">
+        <!-- 公式ブログ「今シーズンのみかん」(2025/01/13)より -->
+        <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/4268b6e4616af5d89139b1585a259fad.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="海を望む斜面に実るみかん畑" style="margin-bottom:20px;">
         <span class="craft__tag">EHIME ／ SETOUCHI</span>
         <h3>愛媛みかんと、瀬戸内レモン</h3>
         <p>陽光を浴びた愛媛のみかんのやさしい甘みに、瀬戸内レモンの澄んだ酸味を重ねて。後味まで凛とした味わいに仕上げました。</p>
@@ -411,6 +420,8 @@
   <section class="sec sec--cream">
     <span class="eyebrow">DELIVERY</span>
     <h2>ご自宅に届いてから、<br>召し上がるまで。</h2>
+    <!-- 公式ブログ「いつも感想を教えてくださらないお客さま」(2026/11/05)より -->
+    <div class="figure" style="margin-top:0;"><div class="crop crop--sq"><img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/0f2226b9e2571aea78654132dfed57f8.jpg?imformat=generic&q=90&im=Resize,width=1280,type=normal" alt="グラスに注いだ完全果実とスプーン"></div></div>
     <ol class="flow">
       <li><div><h3>冷凍クール便でお届け</h3><p>仕込み後すぐに急速冷凍し、鮮度を保ったまま冷凍クール便でお届けします。</p></div></li>
       <li><div><h3>冷凍庫で保管</h3><p>届いたらそのまま冷凍庫へ。個包装なので場所を取りません。</p></div></li>
@@ -498,13 +509,15 @@
   <section class="sec story">
     <span class="eyebrow">OUR STORY</span>
     <h2>大病を経て、<br>果物に救われた。</h2>
-    <div class="figure">
-      <!-- ★差し替え：代表のポートレート -->
-      <img src="https://placehold.co/800x900/E4DCCB/8A7A5A?text=Founder" alt="deltaフルーツ研究所 代表 宮本健のポートレート">
-    </div>
+
     <p>2012年。deltaフルーツ研究所の宮本健は、生死をさまよう大病――急性血液がんを患いました。</p>
     <p>闘病の中で食の大切さを痛感していたとき、親しい動物研究学者から、ひとつの事実を知らされます。</p>
     <p class="quote">「葉・実・根を生食する<br>野生の日本猿には、<br>病気がない。」</p>
+    <!-- 公式ブログ「フルーツの誤解」(2023/08/18)より -->
+    <div class="monkey">
+      <img src="https://baseec-img-mng.akamaized.net/images/user/blog/2266580/blog/94213a332af36b05f988c9c37f473ec3.jpg" alt="大分県・高崎山のニホンザルの子ども">
+      <p class="caption">高崎山（大分県）のニホンザル<br>代表・宮本 撮影</p>
+    </div>
     <p>自ら野菜や果物の生食を実践したところ、特に果物を食べたとき、身体が劇的に喜ぶのを実感。宮本は健康を取り戻しました。</p>
     <p>「自分を救ってくれた果物で、病気療養中の方からアスリートのコンディション向上まで、世の中のお役に立ちたい」――その強い想いが、完全果実の原点です。</p>
 
