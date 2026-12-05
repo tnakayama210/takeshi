@@ -53,7 +53,8 @@
 /* ── 1. FV ── */
 .lx-lp .fv{position:relative; text-align:center; padding:0 0 72px; background:var(--bg);}
 .lx-lp .fv__brand{font-family:var(--serif); font-size:12px; letter-spacing:.6em; padding:26px 0; color:var(--ink);}
-.lx-lp .fv__img{position:relative;}
+.lx-lp .fv__img{position:relative; overflow:hidden; aspect-ratio:825/1025; max-width:520px; margin:0 auto;}
+.lx-lp .fv__img img{width:130.91%; max-width:none; margin-left:-15.76%;}
 .lx-lp .fv__copy{padding:48px 28px 0;}
 .lx-lp .fv__pre{font-family:var(--serif); font-size:14px; letter-spacing:.4em; color:var(--gold); margin-bottom:18px;}
 .lx-lp .fv__title{font-family:var(--serif); font-weight:500; font-size:25px; line-height:1.85; letter-spacing:.1em; margin:0 0 28px;}
@@ -206,8 +207,8 @@
   <section class="fv">
     <div class="fv__brand">完 全 果 実</div>
     <div class="fv__img">
-      <!-- ★差し替え：メインビジュアル（縦長推奨 800×1000） -->
-      <img src="https://placehold.co/800x1000/EDE8DE/8A7A5A?text=Main+Visual" alt="朝の光の中、白い器に盛られた完全果実と丸ごとの林檎・柑橘">
+      <!-- メインビジュアル（公式ショップ fruitspuree.official.ec のメイン画像。左右の白余白はCSSでトリミング） -->
+      <img src="https://baseec-img-mng.akamaized.net/images/shop_front/fruitspuree-official-ec/568c77c74a489a497b4351b4c9f59686.png" alt="完全果実 食べるフルーツジュース 生搾り、果汁と果肉だけ">
     </div>
     <div class="fv__copy">
       <p class="fv__pre">本物を知る人へ。</p>
