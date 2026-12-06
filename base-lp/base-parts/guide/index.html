@@ -64,6 +64,10 @@ ol.steps li{margin:6px 0}
 footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
 @media(max-width:600px){.copybox.short{grid-template-columns:minmax(0,1fr) auto}.copybox.short .lbl{grid-column:1/-1}.part{grid-template-columns:1fr}.num{width:38px;height:38px}.img img{width:100%}}
 @media(prefers-reduced-motion:no-preference){.copybtn{transition:background .2s,color .2s}}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 4px}
+.dlbtn{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#4A5D4E;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.dlbtn:hover{background:#3d4e41}.dlbtn:focus-visible{outline:3px solid #C5A059;outline-offset:2px}.dlbtn:disabled{opacity:.6;cursor:wait}
+#dlmsg{font-size:14px}
 </style>
 </head>
 <body>
@@ -87,7 +91,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
   <ul>
     <li>パソコン（スマートフォンでも作業できますが、パソコンのほうが確実です）</li>
     <li>BASE管理画面のログイン情報</li>
-    <li>画像ファイル一式「<span class="fname">完全果実_BASE用画像.zip</span>」（担当者から受け取ってください）
+    <li>画像ファイル一式「<span class="fname">完全果実_BASE用画像.zip</span>」
+      <div class="dl"><button type="button" id="dlzip" class="dlbtn">画像一式（zip）をダウンロード</button><span id="dlmsg" role="status"></span></div>
       <div class="tip">zipを開くと「01_メインビジュアル.jpg」〜「11_グラス3つ.jpg」の11枚が入っています。デスクトップなど、わかりやすい場所に置いてください。文字が入っている部分や余白は、あらかじめ切り落としてあります。</div></li>
   </ul>
 </section>
@@ -313,6 +318,31 @@ for(const s of S){
   }
   list.append(sec);
 }
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const NAMES=["01_メインビジュアル.jpg","02_美学1_パウチを持つ手.jpg","03_美学2_林檎.jpg","04_美学3_みかん畑.jpg","05_美学4_果肉の粒感.jpg","06_ニホンザル.jpg","07_川瀬先生.jpg","08_藤田選手.jpg","09_グラス.jpg","10_いちご.jpg","11_グラス3つ.jpg"];
+const btn=document.getElementById('dlzip'),msg=document.getElementById('dlmsg');
+const say=t=>{msg.textContent=t};
+let dl=null;
+btn.addEventListener('click',async()=>{
+  if(!window.JSZip){say('準備中です。少し待ってからもう一度押してください。');return}
+  btn.disabled=true;say('zipを作成しています…');
+  try{
+    if(!dl&&window.claude)dl=await window.claude.use('downloads');
+    if(!dl){say('この画面ではダウンロードできません。担当者からzipを受け取ってください。');return}
+    const z=new JSZip(),f=z.folder('完全果実_BASE用画像');
+    for(let i=0;i<NAMES.length;i++){const r=await fetch('full/'+NAMES[i].slice(0,2)+'.jpg');if(!r.ok)throw new Error('img');f.file(NAMES[i],await r.blob());say('zipを作成しています…（'+(i+1)+'/'+NAMES.length+'）')}
+    const blob=await z.generateAsync({type:'blob'});
+    await dl.save({filename:'完全果実_BASE用画像.zip',data:blob});
+    say('保存しました。');
+  }catch(e){
+    const c=e&&e.code;
+    say(c==='declined'?'保存をキャンセルしました。':c==='rate_limited'?'少し待ってから、もう一度押してください。':c==='host_unavailable'?'このアプリでは保存できません。パソコンのブラウザで開いてください。':'ダウンロードできませんでした。担当者からzipを受け取ってください。');
+  }finally{btn.disabled=false}
+});
 }
 </script>
 </body>
